@@ -1,0 +1,103 @@
+
+<div class="modal-header">
+  <h5 class="modal-title"><i class="fas fa-server me-2"></i>{{ bulkHosts.length > 1 ? 'Edit Credentials' : (editMode ? 'Edit Host' : 'Add New Host') }}</h5>
+  <button class="btn-close" (click)="cancel()"></button>
+</div>
+<div class="modal-body">
+  <div class="alert alert-warning" *ngIf="!vaultEnabled"><i class="fas fa-exclamation-triangle me-2"></i>Vault is not enabled, so passwords and private keys will not be saved.
+
+    Enable it in Settings → Vault.
+  </div>
+  <form>
+    <div class="alert alert-info" *ngIf="bulkHosts.length > 1"><i class="fas fa-layer-group me-2"></i>Username and credentials will be applied to {{ bulkHosts.length }} selected SSH hosts. Other host fields stay unchanged.</div>
+    <div class="row g-3 mb-3" *ngIf="bulkHosts.length > 1">
+      <div class="col-12">
+        <label class="form-label">Username</label>
+        <input class="form-control" type="text" [(ngModel)]="host.username" name="bulkHostUser" [placeholder]="usernamePlaceholder">
+      </div>
+    </div>
+    <div class="row g-3" *ngIf="bulkHosts.length <= 1">
+      <div class="col-12">
+        <label class="form-label">Name *</label>
+        <input class="form-control" type="text" [(ngModel)]="host.name" name="hostName" placeholder="e.g. Production Server" required>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Type *</label>
+        <select class="form-select" [(ngModel)]="host.type" name="hostType" (ngModelChange)="onTypeChange()">
+          <option *ngFor="let t of availableTypes" [value]="t.id">{{ t.label }}</option>
+        </select>
+      </div>
+      <div class="col-md-5">
+        <label class="form-label">{{ hostLabel }} *</label>
+        <input class="form-control" type="text" [(ngModel)]="host.host" name="hostAddr" [placeholder]="host.type === 'serial' ? 'COM3 or /dev/ttyUSB0' : '192.168.1.1'" required>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">{{ portLabel }}</label>
+        <input class="form-control" type="number" [(ngModel)]="host.port" name="hostPort" min="1">
+      </div>
+      <div class="col-12">
+        <label class="form-label">Username</label>
+        <input class="form-control" type="text" [(ngModel)]="host.username" name="hostUser" [placeholder]="usernamePlaceholder">
+      </div>
+    </div>
+    <hr class="my-3" *ngIf="host.type === 'ssh' && bulkHosts.length <= 1">
+    <div class="row g-3" *ngIf="host.type === 'ssh' && bulkHosts.length <= 1"><div class="col-12"><label class="form-label">Connection Type</label><select class="form-select" [ngModel]="host.jumpHost?.enabled ? 'jump' : 'direct'" name="connectionMode" (ngModelChange)="setJumpHostEnabled($event === 'jump')"><option value="direct">Direct connection</option><option value="jump">Via Jump Host</option></select></div><ng-container *ngIf="host.jumpHost?.enabled"><div class="col-12"><label class="form-label">Connect through<small class="jump-hint ms-2">(in this order — the first one is reached first)</small></label><div class="jump-hop" *ngFor="let hop of jumpHops; let i = index; let first = first; let last = last; trackBy: trackHop"><div class="jump-hop-head"><span class="jump-hop-num" [title]="'Hop ' + (i + 1)">{{ i + 1 }}</span><select class="form-select form-select-sm jump-hop-mode" [(ngModel)]="hop.mode" [name]="'hopMode' + i" (ngModelChange)="onHopModeChange(hop)"><option value="existing">Host from the list</option><option value="manual">Enter manually</option></select><select class="form-select form-select-sm jump-hop-host" *ngIf="hop.mode === 'existing'" [(ngModel)]="hop.hostId" [name]="'hopHost' + i"><option [ngValue]="null">Select a host…</option><option *ngFor="let h of hopCandidates(hop)" [ngValue]="h.id">{{ h.name }} — {{ h.username || 'user' }}@{{ h.host }}{{ h.port && h.port !== 22 ? ':' + h.port : '' }}</option></select><span class="jump-hop-spacer" *ngIf="hop.mode === 'manual'"></span><div class="btn-group btn-group-sm jump-hop-actions"><button class="btn btn-outline-secondary" type="button" title="Move up (reach it earlier)" aria-label="Move up" [disabled]="first" (click)="moveJumpHop(i, -1)"><i class="fas fa-arrow-up"></i></button><button class="btn btn-outline-secondary" type="button" title="Move down (reach it later)" aria-label="Move down" [disabled]="last" (click)="moveJumpHop(i, 1)"><i class="fas fa-arrow-down"></i></button><button class="btn btn-outline-danger" type="button" title="Remove this jump host" aria-label="Remove jump host" (click)="removeJumpHop(i)"><i class="fas fa-times"></i></button></div></div><div class="row g-2 mt-1" *ngIf="hop.mode === 'manual'"><div class="col-md-5"><label class="form-label">Host / IP *</label><input class="form-control form-control-sm" type="text" [(ngModel)]="hop.host" [name]="'hopAddr' + i" placeholder="bastion.example.com"></div><div class="col-md-3"><label class="form-label">Port</label><input class="form-control form-control-sm" type="number" [(ngModel)]="hop.port" [name]="'hopPort' + i" min="1" placeholder="22"></div><div class="col-md-4"><label class="form-label">Username</label><input class="form-control form-control-sm" type="text" [(ngModel)]="hop.username" [name]="'hopUser' + i" placeholder="jumpuser"></div><div class="col-md-5"><label class="form-label">Auth type</label><select class="form-select form-select-sm" [(ngModel)]="hop.creds.authType" [name]="'hopAuth' + i"><option value="none">None (ask at connect time)</option><option value="password">Password</option><option value="privateKey">Private Key</option><option value="agent">Agent</option></select></div><div class="col-md-7" *ngIf="hop.creds.authType === 'password'"><label class="form-label">Password</label><div class="input-group input-group-sm"><input class="form-control" [type]="hop.showPassword ? 'text' : 'password'" [(ngModel)]="hop.creds.password" [name]="'hopPassword' + i" placeholder="Enter password" [disabled]="!vaultEnabled"><button class="btn btn-outline-secondary" type="button" (click)="hop.showPassword = !hop.showPassword" [title]="hop.showPassword ? 'Hide password' : 'Show password'"><i [class]="hop.showPassword ? 'fas fa-eye-slash' : 'fas fa-eye'"></i></button></div></div><ng-container *ngIf="hop.creds.authType === 'privateKey'"><div class="col-md-7"><label class="form-label">Private key file</label><input class="form-control form-control-sm" type="file" [name]="'hopKey' + i" (change)="onHopKeyFileChange(hop, $event)" [disabled]="!vaultEnabled" *ngIf="!hop.creds.privateKey"><div class="input-group input-group-sm" *ngIf="hop.creds.privateKey"><input class="form-control" type="text" [value]="hop.creds.privateKey" readonly><button class="btn btn-outline-secondary" type="button" title="Choose another key" (click)="hop.creds.privateKey = undefined"><i class="fas fa-times"></i></button></div></div><div class="col-12"><label class="form-label">Passphrase</label><input class="form-control form-control-sm" type="password" [(ngModel)]="hop.creds.passphrase" [name]="'hopPassphrase' + i" placeholder="Leave empty if key has no passphrase" [disabled]="!vaultEnabled"></div></ng-container></div></div><button class="btn btn-sm btn-outline-primary mt-1" type="button" (click)="addJumpHop()"><i class="fas fa-plus me-1"></i>Add jump host</button></div><div class="col-12"><div class="jump-chain" title="Connection path: the first host is reached first"><span class="jump-chain-you"><i class="fas fa-laptop me-1"></i>You</span><i class="fas fa-arrow-right"></i><ng-container *ngFor="let hop of jumpChain.hops"><span [class.jump-chain-hop--inline]="hop.inline" [class.jump-chain-hop--inherited]="hop.inherited">{{ hop.label }}</span><i class="fas fa-arrow-right"></i></ng-container><span class="jump-chain-target">{{ targetHostLabel }}</span></div><small class="text-warning d-block mt-1" *ngIf="jumpChain.loop"><i class="fas fa-exclamation-triangle me-1"></i>Jump hosts point to each other in a loop at "{{ jumpChain.loop }}" — the chain stops there.</small><small class="jump-hint d-block mt-1" *ngIf="jumpChain.inheritedFrom"><i class="fas fa-info-circle me-1"></i>Faded hops come from the jump host settings of "{{ jumpChain.inheritedFrom }}".</small></div></ng-container></div>
+    <hr class="my-3">
+    <h6 class="mb-3"><i class="fas fa-key me-2"></i>Authentication<span class="badge bg-success ms-2" *ngIf="vaultEnabled">Encrypted</span><span class="badge bg-secondary ms-2" *ngIf="!vaultEnabled">Vault disabled</span></h6>
+    <div class="row g-3" *ngIf="host.type === 'ssh'">
+      <div class="col-12">
+        <label class="form-label">Auth type</label>
+        <select class="form-select" [(ngModel)]="credentials.authType" name="authType">
+          <option value="none">None (ask at connect time)</option>
+          <option value="password">Password</option>
+          <option value="privateKey">Private Key</option>
+          <option value="agent">Agent</option>
+        </select>
+      </div>
+      <div class="col-12" *ngIf="credentials.authType === 'password'">
+        <label class="form-label">Password</label>
+        <div class="input-group">
+          <input class="form-control" [type]="showPassword ? &quot;text&quot; : &quot;password&quot;" [(ngModel)]="credentials.password" name="hostPassword" placeholder="Enter password" [disabled]="!vaultEnabled">
+          <button class="btn btn-outline-secondary" type="button" (click)="showPassword = !showPassword" [title]="showPassword ? &quot;Hide password&quot; : &quot;Show password&quot;"><i [class]="showPassword ? &quot;fas fa-eye-slash&quot; : &quot;fas fa-eye&quot;"></i></button>
+        </div>
+      </div>
+      <ng-container *ngIf="credentials.authType === 'privateKey'">
+        <div class="col-12">
+          <label class="form-label">Private Key File</label>
+          <input class="form-control" type="file" name="privateKeyFile" (change)="onPrivateKeyFileChange($event)" [disabled]="!vaultEnabled" *ngIf="!credentials.privateKey"><input class="form-control" type="text" value="Key loaded" readonly *ngIf="credentials.privateKey"><small class="text-secondary mt-1 d-block" *ngIf="credentials.privateKey"><i class="fas fa-check-circle text-success me-1"></i>Key loaded</small>
+        </div>
+        <div class="col-12">
+          <label class="form-label">Passphrase</label><small class="text-secondary ms-2">(optional)</small>
+          <div class="input-group">
+            <input class="form-control" [type]="showPassphrase ? &quot;text&quot; : &quot;password&quot;" [(ngModel)]="credentials.passphrase" name="hostPassphrase" placeholder="Leave empty if key has no passphrase" [disabled]="!vaultEnabled">
+            <button class="btn btn-outline-secondary" type="button" (click)="showPassphrase = !showPassphrase" [title]="showPassphrase ? &quot;Hide passphrase&quot; : &quot;Show passphrase&quot;"><i [class]="showPassphrase ? &quot;fas fa-eye-slash&quot; : &quot;fas fa-eye&quot;"></i></button>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+    <div class="text-secondary small" *ngIf="host.type !== 'ssh'"><i class="fas fa-info-circle me-1"></i>Authentication applies to SSH only.</div>
+    <hr class="my-3" *ngIf="bulkHosts.length <= 1">
+    <div class="row g-3" *ngIf="bulkHosts.length <= 1">
+      <div class="col-md-6">
+        <label class="form-label">Group</label>
+        <select class="form-select" [(ngModel)]="host.groupId" name="hostGroup">
+          <option [ngValue]="null">— No group —</option>
+          <option *ngFor="let g of groups" [ngValue]="g.id">{{ g.name }}</option>
+        </select>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Tags<small class="text-secondary ms-2">(comma separated)</small></label>
+        <input class="form-control" type="text" [(ngModel)]="tagsText" name="hostTags" placeholder="production, linux, web">
+        <small class="text-secondary d-block mt-1" *ngIf="groupTags.length"><i class="fas fa-folder me-1"></i>From group: {{ groupTags.join(', ') }}</small>
+      </div>
+      <div class="col-12">
+        <label class="form-label">Notes</label>
+        <textarea class="form-control" rows="2" [(ngModel)]="host.notes" name="hostNotes" placeholder="Optional notes..."></textarea>
+      </div>
+    </div>
+  </form>
+</div>
+<div class="modal-footer">
+  <button class="btn btn-secondary" (click)="cancel()">Cancel</button>
+  <button class="btn btn-primary" (click)="save()" [disabled]="!isValid"><i class="fas fa-save me-1"></i>{{ bulkHosts.length > 1 ? 'Apply Credentials' : (editMode ? 'Save Changes' : 'Add Host') }}</button>
+</div>

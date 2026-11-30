@@ -35,6 +35,14 @@ jobs:
           # текст релиза — раздел "## What's new in <версия>" из README
           awk -v v="$VERSION" '$0 ~ ("^## What.s new in " v "$") { f = 1; next } f && /^## / { exit } f' README.md > release-notes.md
           [ -s release-notes.md ] || echo "Release $GITHUB_REF_NAME" > release-notes.md
+          # русская часть — раздел "## Что нового в <версия>" из README.ru.md
+          if [ -f README.ru.md ]; then
+            awk -v v="$VERSION" '$0 ~ ("^## Что нового в " v "$") { f = 1; next } f && /^## / { exit } f' README.ru.md > release-notes-ru.md
+            if [ -s release-notes-ru.md ]; then
+              printf '\n---\n\n## На русском\n' >> release-notes.md
+              cat release-notes-ru.md >> release-notes.md
+            fi
+          fi
           gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 \
             || gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file release-notes.md
         env:

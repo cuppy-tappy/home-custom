@@ -1,205 +1,16 @@
-﻿(function webpackUniversalModuleDefinition(root, factory) {
+(function webpackUniversalModuleDefinition(root, factory) {
 	if(typeof exports === 'object' && typeof module === 'object')
-		module.exports = factory(require("@angular/core"), require("@angular/common"), require("@angular/forms"), require("@ng-bootstrap/ng-bootstrap"), require("tabby-core"), (function webpackLoadOptionalExternalModule() { try { return require("net"); } catch(e) {} }()), (function webpackLoadOptionalExternalModule() { try { return require("fs"); } catch(e) {} }()));
+		module.exports = factory(require("@angular/common"), require("@angular/core"), require("@angular/forms"), require("@ng-bootstrap/ng-bootstrap"), (function webpackLoadOptionalExternalModule() { try { return require("net"); } catch(e) {} }()), require("tabby-core"));
 	else if(typeof define === 'function' && define.amd)
-		define(["@angular/core", "@angular/common", "@angular/forms", "@ng-bootstrap/ng-bootstrap", "tabby-core", "net", "fs"], factory);
+		define(["@angular/common", "@angular/core", "@angular/forms", "@ng-bootstrap/ng-bootstrap", "net", "tabby-core"], factory);
 	else {
-		var a = typeof exports === 'object' ? factory(require("@angular/core"), require("@angular/common"), require("@angular/forms"), require("@ng-bootstrap/ng-bootstrap"), require("tabby-core"), (function webpackLoadOptionalExternalModule() { try { return require("net"); } catch(e) {} }()), (function webpackLoadOptionalExternalModule() { try { return require("fs"); } catch(e) {} }())) : factory(root["@angular/core"], root["@angular/common"], root["@angular/forms"], root["@ng-bootstrap/ng-bootstrap"], root["tabby-core"], root["net"], root["fs"]);
+		var a = typeof exports === 'object' ? factory(require("@angular/common"), require("@angular/core"), require("@angular/forms"), require("@ng-bootstrap/ng-bootstrap"), (function webpackLoadOptionalExternalModule() { try { return require("net"); } catch(e) {} }()), require("tabby-core")) : factory(root["@angular/common"], root["@angular/core"], root["@angular/forms"], root["@ng-bootstrap/ng-bootstrap"], root["net"], root["tabby-core"]);
 		for(var i in a) (typeof exports === 'object' ? exports : root)[i] = a[i];
 	}
-})(global, (__WEBPACK_EXTERNAL_MODULE__860__, __WEBPACK_EXTERNAL_MODULE__358__, __WEBPACK_EXTERNAL_MODULE__182__, __WEBPACK_EXTERNAL_MODULE__765__, __WEBPACK_EXTERNAL_MODULE__650__, __WEBPACK_EXTERNAL_MODULE__403__, __WEBPACK_EXTERNAL_MODULE__947__) => {
+})(global, (__WEBPACK_EXTERNAL_MODULE__358__, __WEBPACK_EXTERNAL_MODULE__860__, __WEBPACK_EXTERNAL_MODULE__182__, __WEBPACK_EXTERNAL_MODULE__765__, __WEBPACK_EXTERNAL_MODULE__403__, __WEBPACK_EXTERNAL_MODULE__650__) => {
 return /******/ (() => { // webpackBootstrap
+/******/ 	"use strict";
 /******/ 	var __webpack_modules__ = ({
-
-/***/ 71
-/*!*********************************************************************************************************************************!*\
-  !*** ../node_modules/css-loader/dist/cjs.js!../node_modules/sass-loader/dist/cjs.js!./src/components/hostEditor.component.scss ***!
-  \*********************************************************************************************************************************/
-(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var _node_modules_css_loader_dist_runtime_sourceMaps_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../node_modules/css-loader/dist/runtime/sourceMaps.js */ 161);
-/* harmony import */ var _node_modules_css_loader_dist_runtime_sourceMaps_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_css_loader_dist_runtime_sourceMaps_js__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../node_modules/css-loader/dist/runtime/api.js */ 975);
-/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1__);
-// Imports
-
-
-var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1___default()((_node_modules_css_loader_dist_runtime_sourceMaps_js__WEBPACK_IMPORTED_MODULE_0___default()));
-// Module
-___CSS_LOADER_EXPORT___.push([module.id, ".modal-body{padding:20px}.modal-body .form-label{font-size:12px;font-weight:600;margin-bottom:4px}.jump-chain{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid color-mix(in srgb,var(--bs-body-color) 25%,transparent);border-radius:6px;background:color-mix(in srgb,var(--bs-body-color) 8%,transparent);font-size:12px;color:color-mix(in srgb,var(--bs-body-color) 80%,transparent)}.jump-chain span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.jump-chain i{font-size:11px;color:var(--bs-primary);flex-shrink:0}", "",{"version":3,"sources":["webpack://./src/components/hostEditor.component.scss"],"names":[],"mappings":"AAAA,YACI,YAAA,CAEA,wBACI,cAAA,CACA,eAAA,CACA,iBAAA","sourcesContent":[".modal-body {\r\n    padding: 20px;\r\n\r\n    .form-label {\r\n        font-size: 12px;\r\n        font-weight: 600;\r\n        margin-bottom: 4px;\r\n    }\r\n}\r\n"],"sourceRoot":""}]);
-// Exports
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
-
-
-/***/ },
-
-/***/ 132
-/*!******************************************************!*\
-  !*** ./src/components/connectionPanel.component.pug ***!
-  \******************************************************/
-(module, __unused_webpack_exports, __webpack_require__) {
-
-var req = __webpack_require__(/*! !!../node_modules/pug-loader/index.js??ruleSet[1].rules[3].use[1]!./src/components/connectionPanel.component.pug */ 801);
-module.exports = (req['default'] || req).apply(req, [])
-
-/***/ },
-
-/***/ 141
-/*!***************************************************!*\
-  !*** ./src/components/multiExecTab.component.pug ***!
-  \***************************************************/
-(module, __unused_webpack_exports, __webpack_require__) {
-
-var req = __webpack_require__(/*! !!../node_modules/pug-loader/index.js??ruleSet[1].rules[3].use[1]!./src/components/multiExecTab.component.pug */ 318);
-module.exports = (req['default'] || req).apply(req, [])
-
-/***/ },
-
-/***/ 161
-/*!*************************************************************!*\
-  !*** ../node_modules/css-loader/dist/runtime/sourceMaps.js ***!
-  \*************************************************************/
-(module) {
-
-"use strict";
-
-
-module.exports = function (item) {
-  var content = item[1];
-  var cssMapping = item[3];
-  if (!cssMapping) {
-    return content;
-  }
-  if (typeof btoa === "function") {
-    var base64 = btoa(unescape(encodeURIComponent(JSON.stringify(cssMapping))));
-    var data = "sourceMappingURL=data:application/json;charset=utf-8;base64,".concat(base64);
-    var sourceMapping = "/*# ".concat(data, " */");
-    return [content].concat([sourceMapping]).join("\n");
-  }
-  return [content].join("\n");
-};
-
-/***/ },
-
-/***/ 182
-/*!*********************************!*\
-  !*** external "@angular/forms" ***!
-  \*********************************/
-(module) {
-
-"use strict";
-module.exports = __WEBPACK_EXTERNAL_MODULE__182__;
-
-/***/ },
-
-/***/ 283
-/*!***********************************************************************************************************************************!*\
-  !*** ../node_modules/css-loader/dist/cjs.js!../node_modules/sass-loader/dist/cjs.js!./src/components/multiExecTab.component.scss ***!
-  \***********************************************************************************************************************************/
-(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var _node_modules_css_loader_dist_runtime_sourceMaps_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../node_modules/css-loader/dist/runtime/sourceMaps.js */ 161);
-/* harmony import */ var _node_modules_css_loader_dist_runtime_sourceMaps_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_css_loader_dist_runtime_sourceMaps_js__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../node_modules/css-loader/dist/runtime/api.js */ 975);
-/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1__);
-// Imports
-
-
-var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1___default()((_node_modules_css_loader_dist_runtime_sourceMaps_js__WEBPACK_IMPORTED_MODULE_0___default()));
-// Module
-___CSS_LOADER_EXPORT___.push([module.id, ":host{display:flex;flex-direction:column;height:100%;min-height:0;overflow:hidden;background:var(--bs-body-bg)}.me-layout{display:flex;flex-direction:column;height:100%;min-height:0;overflow:hidden;position:relative}.me-layout--drag-over{outline:2px dashed var(--bs-primary);outline-offset:-3px}.me-drag-overlay{position:absolute;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:rgba(var(--bs-primary-rgb),.15);border:2px dashed var(--bs-primary);font-size:1.1rem;font-weight:600;color:var(--bs-primary);pointer-events:none}.me-drop-hint,.me-loading{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;color:color-mix(in srgb,var(--bs-body-color) 80%,transparent);min-height:0}.me-drop-hint{font-size:.85rem;gap:4px;border:2px dashed color-mix(in srgb,var(--bs-body-color) 30%,transparent);margin:12px;border-radius:8px}.me-panes{flex:1 1 auto;display:grid;gap:3px;overflow:hidden;background:var(--bs-body-bg);min-width:0;min-height:0;width:100%;height:100%;align-items:stretch;align-content:stretch;grid-auto-rows:minmax(0,1fr);grid-auto-columns:minmax(0,1fr)}.me-pane{display:flex;flex-direction:column;overflow:hidden;min-width:0;min-height:0;width:100%;height:100%;border-top:3px solid color-mix(in srgb,var(--bs-body-color) 20%,transparent);transition:border-top-color .15s}.me-pane--active{border-top-color:var(--bs-primary)}.me-pane--drag-over{border-top-color:var(--bs-warning);outline:1px dashed var(--bs-warning)}.me-pane-header{display:flex;align-items:center;gap:5px;padding:2px 6px;background:color-mix(in srgb,var(--bs-body-color) 8%,transparent);font-size:.7rem;color:var(--bs-body-color);flex:0 0 auto;cursor:grab;border-bottom:1px solid color-mix(in srgb,var(--bs-body-color) 30%,transparent)}.me-pane-header:active{cursor:grabbing}.me-pane-header i{font-size:.65rem}.me-pane-title{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.me-pane-close{display:inline-flex;align-items:center;justify-content:center;flex:0 0 20px;width:20px;height:20px;margin-left:4px;background:color-mix(in srgb,var(--bs-body-color) 16%,transparent);border:1px solid color-mix(in srgb,var(--bs-body-color) 45%,transparent);border-radius:4px;color:var(--bs-body-color);cursor:pointer;padding:0;font-size:.68rem;line-height:1;opacity:1;transition:opacity .15s,background .15s,border-color .15s,color .15s}.me-pane-close:hover{background:color-mix(in srgb,var(--bs-danger) 15%,transparent);border-color:color-mix(in srgb,var(--bs-danger) 50%,transparent);color:var(--bs-danger);opacity:1}.me-pane-body{display:contents}.me-pane ::ng-deep ssh-tab,.me-pane ::ng-deep telnet-tab,.me-pane ::ng-deep serial-tab,.me-pane ::ng-deep base-terminal-tab,.me-pane ::ng-deep [class*=-tab]{flex:1 1 auto;min-width:0;min-height:0;width:100%;height:100%;overflow:hidden;display:flex;flex-direction:column}.me-pane ::ng-deep .content{flex:1 1 auto;min-width:0;min-height:0;width:100%;overflow:hidden}.me-pane ::ng-deep terminal-toolbar{flex-shrink:0}.me-pane ::ng-deep .terminal-toolbar-spacer{display:none}.me-cmdbar{flex:0 0 auto;border-top:1px solid color-mix(in srgb,var(--bs-body-color) 20%,transparent);background:var(--bs-body-bg);padding:8px 12px;display:flex;flex-direction:column;gap:7px}.me-cmdbar-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.me-cmdbar-label{font-size:.75rem;font-weight:700;color:color-mix(in srgb,var(--bs-body-color) 80%,transparent);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;flex-shrink:0}.me-chips{display:flex;flex-wrap:wrap;gap:4px;flex:1 1 auto;min-width:0}.me-chip-wrap{display:inline-flex;align-items:center}.me-chip-wrap:hover .me-chip-remove{opacity:1}.me-chip-remove{display:inline-flex;align-items:center;justify-content:center;flex:0 0 20px;width:20px;height:20px;box-sizing:border-box;background:color-mix(in srgb,var(--bs-body-color) 8%,transparent);border:1px solid color-mix(in srgb,var(--bs-body-color) 30%,transparent);border-radius:4px;color:var(--bs-body-color);cursor:pointer;padding:0;font-size:.62rem;line-height:1;opacity:.9;transition:opacity .15s,color .15s,background .15s,border-color .15s;margin-left:4px}.me-chip-remove:hover{color:var(--bs-danger);background:color-mix(in srgb,var(--bs-danger) 15%,transparent);border-color:color-mix(in srgb,var(--bs-danger) 50%,transparent);opacity:1}.me-chip-remove i{pointer-events:none}.me-chip{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:100px;font-size:.75rem;font-weight:650;border:1px solid color-mix(in srgb,var(--bs-body-color) 45%,transparent);background:color-mix(in srgb,var(--bs-body-color) 8%,transparent);color:var(--bs-body-color);opacity:1;cursor:pointer;transition:all .15s;user-select:none}.me-chip i{font-size:.6rem}.me-group-dot{display:inline-block;width:7px;height:7px;border-radius:50%;flex-shrink:0}.me-chip--on{border-color:var(--bs-primary);background:rgba(var(--bs-primary-rgb),.24);color:var(--bs-body-color);opacity:1;box-shadow:0 0 0 2px rgba(var(--bs-primary-rgb),.14)}.me-chip:hover:not(.me-chip--on){border-color:rgba(var(--bs-primary-rgb),.5);color:var(--bs-primary);opacity:1}.me-addhost-wrap{position:relative;flex-shrink:0}.me-addhost-input-wrap{display:flex;align-items:center;gap:5px;background:color-mix(in srgb,var(--bs-body-color) 8%,transparent);border:1px solid color-mix(in srgb,var(--bs-body-color) 45%,transparent);border-radius:4px;padding:2px 7px;transition:border-color .15s,box-shadow .15s}.me-addhost-input-wrap:hover{border-color:color-mix(in srgb,var(--bs-body-color) 70%,transparent)}.me-addhost-input-wrap:focus-within{border-color:var(--bs-primary)}.me-addhost-icon{font-size:.65rem;color:color-mix(in srgb,var(--bs-body-color) 85%,transparent);flex-shrink:0}.me-addhost-input{background:none;border:none;outline:none;color:var(--bs-body-color);font-size:.72rem;font-weight:600;width:90px;min-width:0;transition:width .15s}.me-addhost-input:focus{width:160px}.me-addhost-input::placeholder{color:color-mix(in srgb,var(--bs-body-color) 80%,transparent);opacity:1}.me-addhost-clear{font-size:.6rem;color:color-mix(in srgb,var(--bs-body-color) 80%,transparent);cursor:pointer;flex-shrink:0;transition:color .1s}.me-addhost-clear:hover{color:var(--bs-body-color)}.me-addhost-results{position:absolute;bottom:calc(100% + 6px);right:0;min-width:210px;max-height:240px;overflow-y:auto;background:var(--bs-body-bg);border:1px solid color-mix(in srgb,var(--bs-body-color) 25%,transparent);border-radius:6px;box-shadow:0 -6px 20px rgba(0,0,0,.45);z-index:200;padding:4px 0}.me-addhost-item{display:flex;align-items:center;width:100%;padding:5px 12px;background:none;border:none;color:var(--bs-body-color);font-size:.8rem;text-align:left;cursor:pointer;transition:background .1s,color .1s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.me-addhost-item:hover,.me-addhost-item--active{background:rgba(var(--bs-primary-rgb),.15);color:var(--bs-primary)}.me-addhost-empty{padding:6px 12px;font-size:.75rem;color:color-mix(in srgb,var(--bs-body-color) 80%,transparent)}.me-btn{padding:2px 9px;border-radius:4px;font-size:.72rem;font-weight:650;border:1px solid color-mix(in srgb,var(--bs-body-color) 45%,transparent);background:color-mix(in srgb,var(--bs-body-color) 8%,transparent);color:var(--bs-body-color);opacity:1;cursor:pointer;white-space:nowrap;transition:all .15s}.me-btn:focus-visible{outline:2px solid var(--bs-primary);outline-offset:1px}.me-btn:hover{background:var(--bs-primary);border-color:var(--bs-primary);color:var(--theme-primary-fg,var(--bs-white));opacity:1}.me-broadcast-row{display:flex;align-items:center;gap:7px;padding:5px 10px;border-radius:5px;border:1px solid color-mix(in srgb,var(--bs-body-color) 45%,transparent);background:color-mix(in srgb,var(--bs-body-color) 8%,transparent);color:var(--bs-body-color);font-size:.78rem;cursor:text;outline:none;transition:border-color .15s,background .15s,box-shadow .15s;user-select:none}.me-broadcast-row:focus,.me-broadcast-row--active{border-color:var(--bs-primary);background:rgba(var(--bs-primary-rgb),.12);color:var(--bs-body-color);box-shadow:0 0 0 2px rgba(var(--bs-primary-rgb),.14)}.me-broadcast-row--empty{opacity:.5;cursor:default}.me-broadcast-icon{font-size:.72rem;flex-shrink:0}.me-broadcast-hint{font-style:italic}.me-broadcast-typing{display:flex;align-items:center;gap:4px;color:var(--bs-primary);font-weight:600}.me-broadcast-cursor{animation:me-blink 1s step-end infinite}@keyframes me-blink{0%,100%{opacity:1}50%{opacity:0}}", ""]);
-// Exports
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
-
-
-/***/ },
-
-/***/ 310
-/*!*****************************************************************************************************************!*\
-  !*** ../node_modules/pug-loader/index.js??ruleSet[1].rules[3].use[1]!./src/components/hostEditor.component.pug ***!
-  \*****************************************************************************************************************/
-(module, __unused_webpack_exports, __webpack_require__) {
-
-var pug = __webpack_require__(/*! !../../../node_modules/pug-runtime/index.js */ 757);
-
-function template(locals) {var pug_html = "", pug_mixins = {}, pug_interp;var pug_indent = [];
-pug_html = pug_html + "\n\u003Cdiv class=\"modal-header\"\u003E\n  \u003Ch5 class=\"modal-title\"\u003E\u003Ci class=\"fas fa-server me-2\"\u003E\u003C\u002Fi\u003E{{ bulkHosts.length > 1 ? 'Edit Credentials' : (editMode ? 'Edit Host' : 'Add New Host') }}\u003C\u002Fh5\u003E\n  \u003Cbutton class=\"btn-close\" (click)=\"cancel()\"\u003E\u003C\u002Fbutton\u003E\n\u003C\u002Fdiv\u003E\n\u003Cdiv class=\"modal-body\"\u003E\n  \u003Cdiv class=\"alert alert-warning\" *ngIf=\"!vaultEnabled\"\u003E\u003Ci class=\"fas fa-exclamation-triangle me-2\"\u003E\u003C\u002Fi\u003EVault chưa được bật. Password và private key sẽ không được lưu.\n    \n    Vào Settings → Security → Vault để bật.\n  \u003C\u002Fdiv\u003E\n  \u003Cform\u003E\n    \u003Cdiv class=\"alert alert-info\" *ngIf=\"bulkHosts.length > 1\"\u003E\u003Ci class=\"fas fa-layer-group me-2\"\u003E\u003C\u002Fi\u003EUsername and credentials will be applied to {{ bulkHosts.length }} selected SSH hosts. Other host fields stay unchanged.\u003C\u002Fdiv\u003E\n    \u003Cdiv class=\"row g-3 mb-3\" *ngIf=\"bulkHosts.length > 1\"\u003E\n      \u003Cdiv class=\"col-12\"\u003E\n        \u003Clabel class=\"form-label\"\u003EUsername\u003C\u002Flabel\u003E\n        \u003Cinput class=\"form-control\" type=\"text\" [(ngModel)]=\"host.username\" name=\"bulkHostUser\" [placeholder]=\"usernamePlaceholder\"\u003E\n      \u003C\u002Fdiv\u003E\n    \u003C\u002Fdiv\u003E\n    \u003Cdiv class=\"row g-3\" *ngIf=\"bulkHosts.length <= 1\"\u003E\n      \u003Cdiv class=\"col-12\"\u003E\n        \u003Clabel class=\"form-label\"\u003EName *\u003C\u002Flabel\u003E\n        \u003Cinput class=\"form-control\" type=\"text\" [(ngModel)]=\"host.name\" name=\"hostName\" placeholder=\"e.g. Production Server\" required\u003E\n      \u003C\u002Fdiv\u003E\n      \u003Cdiv class=\"col-md-4\"\u003E\n        \u003Clabel class=\"form-label\"\u003EType *\u003C\u002Flabel\u003E\n        \u003Cselect class=\"form-select\" [(ngModel)]=\"host.type\" name=\"hostType\" (ngModelChange)=\"onTypeChange()\"\u003E\n          \u003Coption *ngFor=\"let t of availableTypes\" [value]=\"t.id\"\u003E{{ t.label }}\u003C\u002Foption\u003E\n        \u003C\u002Fselect\u003E\n      \u003C\u002Fdiv\u003E\n      \u003Cdiv class=\"col-md-5\"\u003E\n        \u003Clabel class=\"form-label\"\u003E{{ hostLabel }} *\u003C\u002Flabel\u003E\n        \u003Cinput class=\"form-control\" type=\"text\" [(ngModel)]=\"host.host\" name=\"hostAddr\" [placeholder]=\"host.type === 'serial' ? 'COM3 or \u002Fdev\u002FttyUSB0' : '192.168.1.1'\" required\u003E\n      \u003C\u002Fdiv\u003E\n      \u003Cdiv class=\"col-md-3\"\u003E\n        \u003Clabel class=\"form-label\"\u003E{{ portLabel }}\u003C\u002Flabel\u003E\n        \u003Cinput class=\"form-control\" type=\"number\" [(ngModel)]=\"host.port\" name=\"hostPort\" min=\"1\"\u003E\n      \u003C\u002Fdiv\u003E\n      \u003Cdiv class=\"col-12\"\u003E\n        \u003Clabel class=\"form-label\"\u003EUsername\u003C\u002Flabel\u003E\n        \u003Cinput class=\"form-control\" type=\"text\" [(ngModel)]=\"host.username\" name=\"hostUser\" [placeholder]=\"usernamePlaceholder\"\u003E\n      \u003C\u002Fdiv\u003E\n    \u003C\u002Fdiv\u003E\n    <hr class=\"my-3\" *ngIf=\"host.type === 'ssh' && bulkHosts.length <= 1\">\n    <div class=\"row g-3\" *ngIf=\"host.type === 'ssh' && bulkHosts.length <= 1\"><div class=\"col-12\"><label class=\"form-label\">Connection Type</label><select class=\"form-select\" [ngModel]=\"host.jumpHost?.enabled ? 'jump' : 'direct'\" name=\"connectionMode\" (ngModelChange)=\"setJumpHostEnabled($event === 'jump')\"><option value=\"direct\">Direct connection</option><option value=\"jump\">Via Jump Host</option></select></div><ng-container *ngIf=\"host.jumpHost?.enabled\"><div class=\"col-12\"><label class=\"form-label\">Jump host</label><select class=\"form-select\" [(ngModel)]=\"host.jumpHost.mode\" name=\"jumpHostMode\" (ngModelChange)=\"onJumpModeChange()\"><option value=\"existing\">Select existing jump host</option><option value=\"manual\">Create inline jump host config</option></select></div><div class=\"col-12\" *ngIf=\"host.jumpHost.mode !== 'manual'\"><select class=\"form-select\" [(ngModel)]=\"host.jumpHost.hostId\" name=\"jumpHostId\"><option [ngValue]=\"null\">Select</option><option *ngFor=\"let h of jumpHostCandidates\" [ngValue]=\"h.id\">{{ h.name }} - {{ h.username || 'user' }}@{{ h.host }}:{{ h.port || 22 }}</option></select></div><ng-container *ngIf=\"host.jumpHost.mode === 'manual'\"><div class=\"col-md-5\"><label class=\"form-label\">Jump Host/IP *</label><input class=\"form-control\" type=\"text\" [(ngModel)]=\"host.jumpHost.host\" name=\"jumpHostAddr\" placeholder=\"172.22.19.20\"></div><div class=\"col-md-3\"><label class=\"form-label\">Port</label><input class=\"form-control\" type=\"number\" [(ngModel)]=\"host.jumpHost.port\" name=\"jumpHostPort\" min=\"1\" placeholder=\"22\"></div><div class=\"col-md-4\"><label class=\"form-label\">Username</label><input class=\"form-control\" type=\"text\" [(ngModel)]=\"host.jumpHost.username\" name=\"jumpHostUser\" placeholder=\"jumpuser\"></div><div class=\"col-12\"><label class=\"form-label\">Jump auth type</label><select class=\"form-select\" [(ngModel)]=\"jumpHostCredentials.authType\" name=\"jumpAuthType\"><option value=\"none\">None (ask at connect time)</option><option value=\"password\">Password</option><option value=\"privateKey\">Private Key</option><option value=\"agent\">Agent</option></select></div><div class=\"col-12\" *ngIf=\"jumpHostCredentials.authType === 'password'\"><label class=\"form-label\">Jump password</label><input class=\"form-control\" type=\"password\" [(ngModel)]=\"jumpHostCredentials.password\" name=\"jumpPassword\" placeholder=\"Enter password\" [disabled]=\"!vaultEnabled\"></div><ng-container *ngIf=\"jumpHostCredentials.authType === 'privateKey'\"><div class=\"col-12\"><label class=\"form-label\">Jump Private Key File</label><input class=\"form-control\" type=\"file\" name=\"jumpPrivateKeyFile\" (change)=\"onJumpPrivateKeyFileChange($event)\" [disabled]=\"!vaultEnabled\" *ngIf=\"!jumpHostCredentials.privateKey\"><input class=\"form-control\" type=\"text\" value=\"Key loaded\" readonly *ngIf=\"jumpHostCredentials.privateKey\"><small class=\"text-secondary mt-1 d-block\" *ngIf=\"jumpHostCredentials.privateKey\"><i class=\"fas fa-check-circle text-success me-1\"></i>Key loaded</small></div><div class=\"col-12\"><label class=\"form-label\">Jump passphrase</label><input class=\"form-control\" type=\"password\" [(ngModel)]=\"jumpHostCredentials.passphrase\" name=\"jumpPassphrase\" placeholder=\"Leave empty if key has no passphrase\" [disabled]=\"!vaultEnabled\"></div></ng-container></ng-container><div class=\"col-12\"><div class=\"jump-chain\"><span>{{ jumpHostLabel }}</span><i class=\"fas fa-arrow-right\"></i><span>{{ targetHostLabel }}</span></div></div></ng-container></div>\n    <hr class=\"my-3\">\n    <h6 class=\"mb-3\"><i class=\"fas fa-key me-2\"></i>Authentication\u003Cspan class=\"badge bg-success ms-2\" *ngIf=\"vaultEnabled\"\u003EEncrypted\u003C\u002Fspan\u003E\u003Cspan class=\"badge bg-secondary ms-2\" *ngIf=\"!vaultEnabled\"\u003EVault disabled\u003C\u002Fspan\u003E\u003C\u002Fh6\u003E\n    \u003Cdiv class=\"row g-3\" *ngIf=\"host.type === 'ssh'\"\u003E\n      \u003Cdiv class=\"col-12\"\u003E\n        \u003Clabel class=\"form-label\"\u003EAuth type\u003C\u002Flabel\u003E\n        \u003Cselect class=\"form-select\" [(ngModel)]=\"credentials.authType\" name=\"authType\"\u003E\n          \u003Coption value=\"none\"\u003ENone (ask at connect time)\u003C\u002Foption\u003E\n          \u003Coption value=\"password\"\u003EPassword\u003C\u002Foption\u003E\n          \u003Coption value=\"privateKey\"\u003EPrivate Key\u003C\u002Foption\u003E\n          \u003Coption value=\"agent\"\u003EAgent\u003C\u002Foption\u003E\n        \u003C\u002Fselect\u003E\n      \u003C\u002Fdiv\u003E\n      \u003Cdiv class=\"col-12\" *ngIf=\"credentials.authType === 'password'\"\u003E\n        \u003Clabel class=\"form-label\"\u003EPassword\u003C\u002Flabel\u003E\n        \u003Cdiv class=\"input-group\"\u003E\n          \u003Cinput class=\"form-control\" [type]=\"showPassword ? &quot;text&quot; : &quot;password&quot;\" [(ngModel)]=\"credentials.password\" name=\"hostPassword\" placeholder=\"Enter password\" [disabled]=\"!vaultEnabled\"\u003E\n          \u003Cbutton class=\"btn btn-outline-secondary\" type=\"button\" (click)=\"showPassword = !showPassword\" [title]=\"showPassword ? &quot;Hide password&quot; : &quot;Show password&quot;\"\u003E\u003Ci [class]=\"showPassword ? &quot;fas fa-eye-slash&quot; : &quot;fas fa-eye&quot;\"\u003E\u003C\u002Fi\u003E\u003C\u002Fbutton\u003E\n        \u003C\u002Fdiv\u003E\n      \u003C\u002Fdiv\u003E\n      \u003Cng-container *ngIf=\"credentials.authType === 'privateKey'\"\u003E\n        \u003Cdiv class=\"col-12\"\u003E\n          \u003Clabel class=\"form-label\"\u003EPrivate Key File\u003C\u002Flabel\u003E\n          \u003Cinput class=\"form-control\" type=\"file\" name=\"privateKeyFile\" (change)=\"onPrivateKeyFileChange($event)\" [disabled]=\"!vaultEnabled\" *ngIf=\"!credentials.privateKey\"\u003E\u003Cinput class=\"form-control\" type=\"text\" value=\"Key loaded\" readonly *ngIf=\"credentials.privateKey\"\u003E\u003Csmall class=\"text-secondary mt-1 d-block\" *ngIf=\"credentials.privateKey\"\u003E\u003Ci class=\"fas fa-check-circle text-success me-1\"\u003E\u003C\u002Fi\u003EKey loaded\u003C\u002Fsmall\u003E\n        \u003C\u002Fdiv\u003E\n        \u003Cdiv class=\"col-12\"\u003E\n          \u003Clabel class=\"form-label\"\u003EPassphrase\u003C\u002Flabel\u003E\u003Csmall class=\"text-secondary ms-2\"\u003E(optional)\u003C\u002Fsmall\u003E\n          \u003Cdiv class=\"input-group\"\u003E\n            \u003Cinput class=\"form-control\" [type]=\"showPassphrase ? &quot;text&quot; : &quot;password&quot;\" [(ngModel)]=\"credentials.passphrase\" name=\"hostPassphrase\" placeholder=\"Leave empty if key has no passphrase\" [disabled]=\"!vaultEnabled\"\u003E\n            \u003Cbutton class=\"btn btn-outline-secondary\" type=\"button\" (click)=\"showPassphrase = !showPassphrase\" [title]=\"showPassphrase ? &quot;Hide passphrase&quot; : &quot;Show passphrase&quot;\"\u003E\u003Ci [class]=\"showPassphrase ? &quot;fas fa-eye-slash&quot; : &quot;fas fa-eye&quot;\"\u003E\u003C\u002Fi\u003E\u003C\u002Fbutton\u003E\n          \u003C\u002Fdiv\u003E\n        \u003C\u002Fdiv\u003E\n      \u003C\u002Fng-container\u003E\n    \u003C\u002Fdiv\u003E\n    \u003Cdiv class=\"text-secondary small\" *ngIf=\"host.type !== 'ssh'\"\u003E\u003Ci class=\"fas fa-info-circle me-1\"\u003E\u003C\u002Fi\u003EAuthentication chỉ áp dụng cho SSH.\u003C\u002Fdiv\u003E\n    \u003Chr class=\"my-3\" *ngIf=\"bulkHosts.length <= 1\"\u003E\n    \u003Cdiv class=\"row g-3\" *ngIf=\"bulkHosts.length <= 1\"\u003E\n      \u003Cdiv class=\"col-12\"\u003E\n        \u003Clabel class=\"form-label\"\u003EGroup\u003C\u002Flabel\u003E\n        \u003Cselect class=\"form-select\" [(ngModel)]=\"host.groupId\" name=\"hostGroup\"\u003E\n          \u003Coption [ngValue]=\"null\"\u003E— No group —\u003C\u002Foption\u003E\n          \u003Coption *ngFor=\"let g of groups\" [ngValue]=\"g.id\"\u003E{{ g.name }}\u003C\u002Foption\u003E\n        \u003C\u002Fselect\u003E\n      \u003C\u002Fdiv\u003E\n      \u003Cdiv class=\"col-12\"\u003E\n        \u003Clabel class=\"form-label\"\u003ENotes\u003C\u002Flabel\u003E\n        \u003Ctextarea class=\"form-control\" rows=\"2\" [(ngModel)]=\"host.notes\" name=\"hostNotes\" placeholder=\"Optional notes...\"\u003E\u003C\u002Ftextarea\u003E\n      \u003C\u002Fdiv\u003E\n    \u003C\u002Fdiv\u003E\n  \u003C\u002Fform\u003E\n\u003C\u002Fdiv\u003E\n\u003Cdiv class=\"modal-footer\"\u003E\n  \u003Cbutton class=\"btn btn-secondary\" (click)=\"cancel()\"\u003ECancel\u003C\u002Fbutton\u003E\n  \u003Cbutton class=\"btn btn-primary\" (click)=\"save()\" [disabled]=\"!isValid\"\u003E\u003Ci class=\"fas fa-save me-1\"\u003E\u003C\u002Fi\u003E{{ bulkHosts.length > 1 ? 'Apply Credentials' : (editMode ? 'Save Changes' : 'Add Host') }}\u003C\u002Fbutton\u003E\n\u003C\u002Fdiv\u003E";;return pug_html;};
-module.exports = template;
-
-/***/ },
-
-/***/ 318
-/*!*******************************************************************************************************************!*\
-  !*** ../node_modules/pug-loader/index.js??ruleSet[1].rules[3].use[1]!./src/components/multiExecTab.component.pug ***!
-  \*******************************************************************************************************************/
-(module, __unused_webpack_exports, __webpack_require__) {
-
-var pug = __webpack_require__(/*! !../../../node_modules/pug-runtime/index.js */ 757);
-
-function template(locals) {var pug_html = "", pug_mixins = {}, pug_interp;var pug_indent = [];
-pug_html = pug_html + "\n\u003Cdiv class=\"me-layout\" (dragover)=\"onLayoutDragOver($event)\" (dragleave)=\"onLayoutDragLeave($event)\" (drop)=\"onLayoutDrop($event)\" [class.me-layout--drag-over]=\"isDragOver\"\u003E\n  \u003C!-- Loading state--\u003E\n  \u003Cdiv class=\"me-loading\" *ngIf=\"isConnecting\"\u003E\u003Ci class=\"fas fa-circle-notch fa-spin fa-2x mb-3\"\u003E\u003C\u002Fi\u003E\n    \u003Cp\u003EConnecting to {{ hosts.length }} host{{ hosts.length !== 1 ? 's' : '' }}...\u003C\u002Fp\u003E\n  \u003C\u002Fdiv\u003E\n  \u003C!-- Drop hint when no panes--\u003E\n  \u003Cdiv class=\"me-drop-hint\" *ngIf=\"!isConnecting &amp;&amp; panes.length === 0\"\u003E\u003Ci class=\"fas fa-arrow-down fa-2x mb-2\"\u003E\u003C\u002Fi\u003E\n    \u003Cp\u003EDrop a host here or use Add button below\u003C\u002Fp\u003E\n  \u003C\u002Fdiv\u003E\n  \u003C!-- Drag over overlay--\u003E\n  \u003Cdiv class=\"me-drag-overlay\" *ngIf=\"isDragOver\"\u003E\u003Ci class=\"fas fa-plus-circle me-2\"\u003E\u003C\u002Fi\u003EDrop to add host\u003C\u002Fdiv\u003E\n  \u003C!-- Panes grid--\u003E\n  \u003Cdiv class=\"me-panes\" *ngIf=\"!isConnecting &amp;&amp; panes.length &gt; 0\" [ngStyle]=\"gridStyle\"\u003E\n    \u003Cdiv class=\"me-pane\" *ngFor=\"let pane of panes; let i = index; trackBy: trackByPane\" [class.me-pane--active]=\"isTarget(pane.host)\" [class.me-pane--drag-over]=\"dragOverPaneIndex === i\" (dragover)=\"onPaneDragOver($event, i)\" (dragleave)=\"onPaneDragLeave()\" (drop)=\"onPaneDrop($event, i)\"\u003E\n      \u003Cdiv class=\"me-pane-header\" draggable=\"true\" (dragstart)=\"onPaneHeaderDragStart($event, i)\" (dragend)=\"onPaneDragEnd()\" ngbTooltip=\"Drag to reorder\" [openDelay]=\"40\" container=\"body\"\u003E\u003Ci class=\"me-1\" [class]=\"getHostIcon(pane.host)\"\u003E\u003C\u002Fi\u003E\u003Cspan class=\"me-pane-title\"\u003E{{ pane.host.name }}\u003C\u002Fspan\u003E\n        \u003Cbutton class=\"me-pane-close\" (mousedown)=\"$event.stopPropagation()\" (click)=\"$event.stopPropagation(); removePane(pane)\" ngbTooltip=\"Remove host\" [openDelay]=\"40\" container=\"body\"\u003E\u003Ci class=\"fas fa-times\"\u003E\u003C\u002Fi\u003E\u003C\u002Fbutton\u003E\n      \u003C\u002Fdiv\u003E\n      \u003Cdiv class=\"me-pane-body\" #paneBody\u003E\u003C\u002Fdiv\u003E\n    \u003C\u002Fdiv\u003E\n  \u003C\u002Fdiv\u003E\n  \u003C!-- Command bar--\u003E\n  \u003Cdiv class=\"me-cmdbar\" *ngIf=\"!isConnecting\"\u003E\n    \u003Cdiv class=\"me-broadcast-row\" #broadcastCapture tabindex=\"0\" (keydown)=\"onBroadcastKeyDown($event)\" (focus)=\"broadcastFocused = true\" (blur)=\"broadcastFocused = false\" [class.me-broadcast-row--active]=\"broadcastFocused &amp;&amp; targetIds.size &gt; 0\" [class.me-broadcast-row--empty]=\"targetIds.size === 0\"\u003E\u003Ci class=\"fas fa-keyboard me-broadcast-icon\"\u003E\u003C\u002Fi\u003E\u003Cspan class=\"me-broadcast-hint\" *ngIf=\"targetIds.size === 0\"\u003ESelect targets below...\u003C\u002Fspan\u003E\u003Cspan class=\"me-broadcast-hint\" *ngIf=\"targetIds.size &gt; 0 &amp;&amp; !broadcastFocused\"\u003EClick to broadcast to {{ targetIds.size }} terminal{{ targetIds.size !== 1 ? 's' : '' }}...\u003C\u002Fspan\u003E\u003Cspan class=\"me-broadcast-typing\" *ngIf=\"targetIds.size &gt; 0 &amp;&amp; broadcastFocused\"\u003EBroadcasting to {{ targetIds.size }} terminal{{ targetIds.size !== 1 ? 's' : '' }}\u003Cspan class=\"me-broadcast-cursor\"\u003E▌\u003C\u002Fspan\u003E\u003C\u002Fspan\u003E\u003C\u002Fdiv\u003E\n    \u003Cdiv class=\"me-cmdbar-top\"\u003E\u003Cspan class=\"me-cmdbar-label\"\u003E\u003Ci class=\"fas fa-broadcast-tower me-1\"\u003E\u003C\u002Fi\u003EBroadcast\u003C\u002Fspan\u003E\n      \u003Cdiv class=\"me-chips\"\u003E\n        \u003Cdiv class=\"me-chip-wrap\" *ngFor=\"let pane of panes; trackBy: trackByPane\"\u003E\n          \u003Cbutton class=\"me-chip\" [class.me-chip--on]=\"isTarget(pane.host)\" (click)=\"toggleTarget(pane.host)\"\u003E\u003Ci class=\"fas fa-check me-1\" *ngIf=\"isTarget(pane.host)\"\u003E\u003C\u002Fi\u003E\u003Cspan class=\"me-group-dot\" *ngIf=\"getHostGroupColor(pane.host)\" [style.background]=\"getHostGroupColor(pane.host)\" [title]=\"getHostGroupName(pane.host)\"\u003E\u003C\u002Fspan\u003E{{ pane.host.name }}\u003C\u002Fbutton\u003E\n          \u003Cbutton class=\"me-chip-remove\" (mousedown)=\"$event.stopPropagation()\" (click)=\"$event.stopPropagation(); removePane(pane)\" title=\"Remove host\" aria-label=\"Remove host\"\u003E\u003Ci class=\"fas fa-times\"\u003E\u003C\u002Fi\u003E\u003C\u002Fbutton\u003E\n        \u003C\u002Fdiv\u003E\n      \u003C\u002Fdiv\u003E\n      \u003Cdiv class=\"ms-auto d-flex gap-1\"\u003E\n        \u003Cbutton class=\"me-btn\" (click)=\"toggleToolbar()\" [ngbTooltip]=\"toolbarPinned ? &quot;Hide toolbar&quot; : &quot;Show toolbar&quot;\" [openDelay]=\"40\" container=\"body\"\u003E\u003Ci class=\"fas fa-thumbtack me-1\"\u003E\u003C\u002Fi\u003E{{ toolbarPinned ? 'Unpin' : 'Pin' }}\u003C\u002Fbutton\u003E\n        \u003Cbutton class=\"me-btn\" (click)=\"selectAll()\"\u003EAll\u003C\u002Fbutton\u003E\n        \u003Cbutton class=\"me-btn\" (click)=\"deselectAll()\"\u003ENone\u003C\u002Fbutton\u003E\n        \u003Cdiv class=\"me-addhost-wrap\"\u003E\n          \u003Cdiv class=\"me-addhost-input-wrap\"\u003E\u003Ci class=\"fas fa-plus me-addhost-icon\"\u003E\u003C\u002Fi\u003E\n            \u003Cinput class=\"me-addhost-input\" type=\"text\" placeholder=\"Add host...\" [(ngModel)]=\"addHostQuery\" (focus)=\"addHostFocused = true\" (blur)=\"onAddHostBlur()\" (keydown)=\"onAddHostKeyDown($event)\"\u003E\u003Ci class=\"fas fa-times me-addhost-clear\" *ngIf=\"addHostQuery\" (mousedown)=\"$event.preventDefault()\" (click)=\"addHostQuery = &quot;&quot;; addHostFocused = true\"\u003E\u003C\u002Fi\u003E\n          \u003C\u002Fdiv\u003E\n          \u003Cdiv class=\"me-addhost-results\" *ngIf=\"addHostFocused &amp;&amp; addHostQuery\"\u003E\n            \u003Cbutton class=\"me-addhost-item\" *ngFor=\"let h of addHostResults; let i = index\" [class.me-addhost-item--active]=\"i === addHostHighlightIndex\" (mousedown)=\"$event.preventDefault()\" (click)=\"selectAddHost(h)\"\u003E\u003Ci class=\"me-2\" [class]=\"getHostIcon(h)\"\u003E\u003C\u002Fi\u003E{{ h.name }}\u003C\u002Fbutton\u003E\n            \u003Cdiv class=\"me-addhost-empty\" *ngIf=\"addHostResults.length === 0\"\u003ENo matches\u003C\u002Fdiv\u003E\n          \u003C\u002Fdiv\u003E\n        \u003C\u002Fdiv\u003E\n      \u003C\u002Fdiv\u003E\n    \u003C\u002Fdiv\u003E\n  \u003C\u002Fdiv\u003E\n\u003C\u002Fdiv\u003E";;return pug_html;};
-module.exports = template;
-
-/***/ },
-
-/***/ 324
-/*!**************************************************************************************************************************************!*\
-  !*** ../node_modules/css-loader/dist/cjs.js!../node_modules/sass-loader/dist/cjs.js!./src/components/connectionPanel.component.scss ***!
-  \**************************************************************************************************************************************/
-(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var _node_modules_css_loader_dist_runtime_sourceMaps_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../node_modules/css-loader/dist/runtime/sourceMaps.js */ 161);
-/* harmony import */ var _node_modules_css_loader_dist_runtime_sourceMaps_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_css_loader_dist_runtime_sourceMaps_js__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../node_modules/css-loader/dist/runtime/api.js */ 975);
-/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1__);
-// Imports
-
-
-var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1___default()((_node_modules_css_loader_dist_runtime_sourceMaps_js__WEBPACK_IMPORTED_MODULE_0___default()));
-// Module
-___CSS_LOADER_EXPORT___.push([module.id, ":host{display:flex;flex:auto;flex-direction:column;height:100%;width:100%;min-width:0;overflow:hidden}.content{display:flex;flex-direction:column;height:100%;padding:1.5rem 2rem;overflow:hidden;width:100%;box-sizing:border-box}.header-section{flex-shrink:0;width:100%;margin-bottom:.5rem}.header-section .header-top{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between;margin-bottom:.75rem}.header-section .header-left{display:flex;align-items:center;gap:.5rem}.header-section .header-right{display:flex;flex-wrap:wrap;align-items:center;gap:4px}.header-section h3{font-size:1.5rem;font-weight:800;color:var(--bs-body-color);margin:0}.header-section .search-wrap{position:relative;display:flex;align-items:center}.header-section .search-clear{position:absolute;right:12px;background:none;border:none;color:color-mix(in srgb,var(--bs-body-color) 80%,transparent);cursor:pointer;font-size:12px;padding:4px}.header-section .search-clear:hover{color:var(--bs-body-color)}.header-section .form-control{border-radius:8px;padding:.75rem 1.25rem;transition:all .3s;background:color-mix(in srgb,var(--bs-body-color) 8%,transparent);border-color:color-mix(in srgb,var(--bs-body-color) 45%,transparent);color:var(--bs-body-color)}.header-section .form-control:focus{border-color:var(--bs-primary);box-shadow:0 0 0 .2rem rgba(var(--bs-primary-rgb), 0.15)}.header-section .form-control::placeholder{color:color-mix(in srgb,var(--bs-body-color) 80%,transparent)}.back-btn{width:32px;height:32px;border:none;background:color-mix(in srgb,var(--bs-body-color) 8%,transparent);border-radius:6px;color:var(--bs-body-color);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px}.back-btn:hover{background:color-mix(in srgb,var(--bs-body-color) 16%,transparent)}.view-btn{width:32px;height:32px;border:1px solid color-mix(in srgb,var(--bs-body-color) 45%,transparent);background:color-mix(in srgb,var(--bs-body-color) 8%,transparent);border-radius:6px;color:var(--bs-body-color);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;transition:all .15s}.view-btn.active{background:var(--bs-primary);border-color:var(--bs-primary);color:var(--theme-primary-fg,var(--bs-white))}.view-btn:not(.active):hover{background:color-mix(in srgb,var(--bs-body-color) 16%,transparent);border-color:rgba(var(--bs-primary-rgb),.45);color:var(--bs-primary)}.view-btn:focus-visible,.btn-new:focus-visible,.btn-dots:focus-visible,.back-btn:focus-visible{outline:2px solid var(--bs-primary);outline-offset:1px}.scroll-container{flex-grow:1;flex-shrink:1;overflow-y:auto;overflow-x:hidden;margin-top:1rem;padding-right:8px}.scroll-container::-webkit-scrollbar{width:6px}.scroll-container::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--bs-body-color) 35%,transparent);border-radius:10px}.group-title{position:sticky;top:0;z-index:5;display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;justify-content:space-between;font-size:1.2rem;font-weight:700;color:var(--bs-body-color);background:var(--bs-body-bg);padding-bottom:.5rem;border-bottom:2px solid color-mix(in srgb,var(--bs-body-color) 45%,transparent);margin-bottom:1rem}.btn-new{display:flex;align-items:center;gap:6px;padding:5px 12px;background:color-mix(in srgb,var(--bs-body-color) 8%,transparent);border:1px solid color-mix(in srgb,var(--bs-body-color) 45%,transparent);border-radius:6px;font-size:.8rem;font-weight:650;color:var(--bs-body-color);cursor:pointer;transition:all .15s;white-space:nowrap;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--bs-body-color) 4%,transparent)}.btn-new i{font-size:.75rem;color:inherit}.btn-new:hover{background:var(--bs-primary);border-color:var(--bs-primary);color:var(--theme-primary-fg,var(--bs-white));box-shadow:0 0 0 2px rgba(var(--bs-primary-rgb),.18)}.connection-group{display:grid;gap:12px;margin-bottom:2.5rem;grid-template-columns:repeat(auto-fill, minmax(min(280px, 100%), 1fr))}@media(max-width: 400px){.connection-group{grid-template-columns:1fr}}.connection-group--recent{max-height:90px;overflow:hidden}.card{position:relative;overflow:visible;z-index:1;height:90px;box-sizing:border-box;width:100%;border:1px solid color-mix(in srgb,var(--bs-body-color) 45%,transparent);border-radius:8px;background:color-mix(in srgb,var(--bs-body-color) 5%,var(--bs-body-bg));cursor:pointer;transition:background .15s,border-color .15s}.card:hover,.card.show{background-color:color-mix(in srgb,var(--bs-body-color) 12%,transparent);border-color:var(--bs-primary)}.card:focus-visible,.list-item:focus-visible{outline:2px solid var(--bs-primary);outline-offset:1px}.card:hover .btn-dots,.card.show .btn-dots{opacity:1}.card:has(.show){z-index:100}.card .card-body{padding:1rem .75rem;height:100%;display:flex;flex-direction:column;justify-content:space-between}.card .card-top{display:flex;align-items:center;gap:8px;min-width:0}.card .icon{width:1.25rem;height:1.25rem;display:inline-flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;color:color-mix(in srgb,var(--bs-body-color) 80%,transparent)}.card h6{font-size:1.1rem;font-weight:600;margin:0;padding-right:28px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--bs-body-color)}.card .info-text p{font-size:.85rem;margin:0;color:var(--bs-body-color);opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card .card-options{position:absolute;top:.4rem;right:.4rem;z-index:5}.list-group{display:flex;flex-direction:column;gap:2px;margin-bottom:2.5rem;border-radius:0;border:none}.list-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;cursor:pointer;position:relative;transition:background .1s}.list-item:hover{background:color-mix(in srgb,var(--bs-body-color) 12%,transparent)}.list-item:hover .btn-dots{opacity:1}.list-item .icon{width:1.25rem;height:1.25rem;display:inline-flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;color:color-mix(in srgb,var(--bs-body-color) 80%,transparent)}.list-item .list-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.list-item .list-title{font-size:1rem;font-weight:600;color:var(--bs-body-color);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.list-item .list-sub{font-size:.8rem;color:var(--bs-body-color);opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.list-item .card-options{position:relative;flex-shrink:0}.list-group-tag{display:inline-flex;align-items:center;margin-top:3px;font-size:.75rem;color:var(--bs-primary);opacity:.8;cursor:pointer}.list-group-tag:hover{opacity:1;text-decoration:underline}.btn-dots{width:28px;height:28px;border:1px solid color-mix(in srgb,var(--bs-body-color) 45%,transparent);background:color-mix(in srgb,var(--bs-body-color) 8%,transparent);border-radius:5px;color:var(--bs-body-color);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px;opacity:1;transition:opacity .15s,background .15s,border-color .15s,color .15s}.btn-dots:hover,.btn-dots[aria-expanded=true]{background:color-mix(in srgb,var(--bs-body-color) 16%,transparent);border-color:rgba(var(--bs-primary-rgb),.55);color:var(--bs-primary);opacity:1 !important}::ng-deep .dropdown-menu{z-index:1050;box-shadow:0 5px 15px rgba(0,0,0,.2);border:none;min-width:120px}.cm-submenu-toggle{display:flex;align-items:center;width:100%;padding:var(--bs-dropdown-item-padding-y) var(--bs-dropdown-item-padding-x);border:0;background:transparent;color:var(--bs-dropdown-link-color);text-align:start;white-space:nowrap;cursor:pointer}.cm-submenu-toggle:hover,.cm-submenu-toggle[aria-expanded=true]{background:var(--bs-dropdown-link-hover-bg);color:var(--bs-dropdown-link-hover-color)}.cm-submenu-toggle:focus-visible{outline:2px solid var(--bs-primary);outline-offset:-2px}.cm-submenu-chevron{margin-left:auto;padding-left:12px;font-size:.7em}.cm-submenu{max-height:min(240px, 40vh);overflow-y:auto;padding-left:12px;border-left:2px solid color-mix(in srgb,var(--bs-body-color) 20%,transparent);margin-left:12px}.cm-submenu .dropdown-item{display:flex;align-items:center;max-width:260px}.cm-submenu-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.cm-submenu-empty{padding:4px 12px;font-size:.85rem;color:color-mix(in srgb,var(--bs-body-color) 80%,transparent)}.group-dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex-shrink:0}.group-dot--inline{margin-right:6px;vertical-align:middle;position:relative;top:-1px}.cm-color-row{display:grid;grid-template-columns:repeat(5, 22px);gap:8px;padding:6px 12px 8px 26px}.cm-swatch{width:22px;height:22px;padding:0;border-radius:50%;border:2px solid transparent;display:inline-flex;align-items:center;justify-content:center;font-size:.6rem;color:var(--bs-body-bg);cursor:pointer;box-shadow:0 0 0 1px color-mix(in srgb,var(--bs-body-color) 30%,transparent);transition:box-shadow .15s}.cm-swatch:hover{box-shadow:0 0 0 2px color-mix(in srgb,var(--bs-body-color) 60%,transparent)}.cm-swatch--on{border-color:var(--bs-dropdown-bg, var(--bs-body-bg));box-shadow:0 0 0 2px var(--bs-body-color)}.cm-swatch:focus-visible{outline:2px solid var(--bs-primary);outline-offset:2px}.cm-swatch--none{background:transparent;color:color-mix(in srgb,var(--bs-body-color) 80%,transparent)}.empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3rem 1rem;color:color-mix(in srgb,var(--bs-body-color) 80%,transparent);text-align:center}.header-divider{width:1px;height:20px;background:color-mix(in srgb,var(--bs-body-color) 45%,transparent);margin:0 2px}.status-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;background:rgba(0,0,0,0)}.status-dot.status-online{background:var(--bs-success)}.status-dot.status-offline{background:var(--bs-danger)}.status-dot.status-checking{background:color-mix(in srgb,var(--bs-warning) 55%,var(--bs-body-color));animation:status-pulse 1s ease-in-out infinite}.card-status-dot{position:absolute;bottom:7px;left:9px}@keyframes status-pulse{0%,100%{opacity:1}50%{opacity:.3}}[draggable=true]{cursor:grab}[draggable=true]:active{cursor:grabbing}.card.drag-over,.list-item.drag-over{border-color:var(--bs-primary) !important;background:rgba(var(--bs-primary-rgb), 0.12) !important}.list-item.keyboard-selected{background:color-mix(in srgb,var(--bs-body-color) 12%,transparent);outline:1px solid var(--bs-primary);outline-offset:-1px}.connection-group--recent-list{max-height:90px;overflow:hidden;margin-bottom:1.5rem}.connection-group--recent.connection-group--expanded,.connection-group--recent-list.connection-group--expanded{max-height:none}.card--selectable{cursor:pointer !important;-webkit-user-select:none;user-select:none}.card--selected{border-color:var(--bs-primary) !important;background:rgba(var(--bs-primary-rgb), 0.15) !important}.list-item--selected{background:rgba(var(--bs-primary-rgb), 0.15) !important;outline:1px solid var(--bs-primary);outline-offset:-1px}.card--active{box-shadow:inset 3px 0 0 var(--bs-primary),0 0 0 1px rgba(var(--bs-primary-rgb), 0.25)}.list-item--active{box-shadow:inset 3px 0 0 var(--bs-primary)}.card--selected:hover,.list-item--selected:hover{background:rgba(var(--bs-primary-rgb), 0.22) !important}.host-context-menu{position:fixed;display:block;z-index:2000;min-width:190px;padding:6px 0;background:var(--bs-body-bg);color:var(--bs-body-color);border:1px solid color-mix(in srgb,var(--bs-body-color) 30%,transparent);border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.35);user-select:none}.host-context-menu .dropdown-item{display:flex;align-items:center;width:100%;gap:2px;padding:7px 12px;border:0;background:transparent;color:inherit;text-align:left;font-size:.86rem}.host-context-menu .dropdown-item:hover{background:color-mix(in srgb,var(--bs-body-color) 12%,transparent)}.host-context-menu .dropdown-divider{height:1px;margin:5px 0;background:color-mix(in srgb,var(--bs-body-color) 20%,transparent)}.host-checkbox{position:absolute;top:6px;left:8px;z-index:10;cursor:pointer;margin:0}.host-checkbox input[type=checkbox]{width:16px;height:16px;cursor:pointer;accent-color:var(--bs-primary)}.list-checkbox{width:16px;height:16px;flex-shrink:0;cursor:pointer;accent-color:var(--bs-primary)}.selection-count{font-size:.85rem;color:color-mix(in srgb,var(--bs-body-color) 80%,transparent);align-self:center;white-space:nowrap}.multiexec-bar{flex-shrink:0;border-top:1px solid color-mix(in srgb,var(--bs-body-color) 20%,transparent);padding:10px 0 0 0;margin-top:4px}.multiexec-bar .multiexec-header{display:flex;align-items:center;font-size:.8rem;font-weight:700;color:color-mix(in srgb,var(--bs-body-color) 80%,transparent);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}.multiexec-bar .multiexec-target-count{font-weight:400;text-transform:none;letter-spacing:0}.multiexec-bar .multiexec-targets{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}.multiexec-bar .multiexec-chip{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:100px;font-size:.78rem;font-weight:600;border:1px solid color-mix(in srgb,var(--bs-body-color) 45%,transparent);background:color-mix(in srgb,var(--bs-body-color) 8%,transparent);color:var(--bs-body-color);cursor:pointer;transition:all .15s;-webkit-user-select:none;user-select:none;opacity:.85}.multiexec-bar .multiexec-chip i{font-size:.65rem}.multiexec-bar .multiexec-chip.active{border-color:var(--bs-primary);background:rgba(var(--bs-primary-rgb), 0.18);color:var(--bs-body-color)}.multiexec-bar .multiexec-chip:hover:not(.active){border-color:color-mix(in srgb,var(--bs-body-color) 70%,transparent);color:var(--bs-body-color);opacity:1}.multiexec-bar .multiexec-empty{font-size:.8rem;color:color-mix(in srgb,var(--bs-body-color) 80%,transparent);font-style:italic;padding:4px 0 8px}.multiexec-bar .multiexec-input-row{display:flex;gap:8px}.multiexec-bar .multiexec-input-row .form-control{font-size:.85rem;padding:6px 12px;background:color-mix(in srgb,var(--bs-body-color) 8%,transparent);border-color:color-mix(in srgb,var(--bs-body-color) 45%,transparent);color:var(--bs-body-color);border-radius:6px}.multiexec-bar .multiexec-input-row .form-control:focus{border-color:var(--bs-primary);box-shadow:0 0 0 .15rem rgba(var(--bs-primary-rgb), 0.2)}.multiexec-bar .multiexec-input-row .form-control::placeholder{color:color-mix(in srgb,var(--bs-body-color) 80%,transparent)}.multiexec-bar .btn-send{flex-shrink:0;padding:6px 14px;background:var(--bs-primary);border:none;border-radius:6px;color:var(--theme-primary-fg,var(--bs-white));font-size:.82rem;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:5px;white-space:nowrap;transition:opacity .15s}.multiexec-bar .btn-send:hover:not(:disabled){opacity:.85}.multiexec-bar .btn-send:disabled{opacity:.4;cursor:default}.btn-new--primary{background:var(--bs-primary) !important;border-color:var(--bs-primary) !important;color:var(--theme-primary-fg,var(--bs-white)) !important}.btn-new--primary:hover{opacity:.85}.search-suggestions{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:1000;background:var(--bs-body-bg);border:1px solid color-mix(in srgb,var(--bs-body-color) 25%,transparent);border-radius:10px;box-shadow:0 8px 32px rgba(0,0,0,.35),0 2px 8px rgba(0,0,0,.2);overflow:hidden;will-change:opacity,transform;animation:suggestions-in .12s ease-out}.search-suggestions .suggestions-header{display:flex;align-items:center;gap:7px;padding:8px 12px 6px;font-size:.72rem;color:color-mix(in srgb,var(--bs-body-color) 80%,transparent);border-bottom:1px solid color-mix(in srgb,var(--bs-body-color) 15%,transparent)}.search-suggestions .suggestions-header .suggestions-trigger{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;background:var(--bs-primary);color:var(--theme-primary-fg,var(--bs-white));border-radius:3px;font-size:.7rem;font-weight:700;flex-shrink:0;line-height:1}.search-suggestions .suggestions-section-label{padding:6px 12px 2px;font-size:.63rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:color-mix(in srgb,var(--bs-body-color) 80%,transparent)}.search-suggestions .suggestion-item{display:flex;align-items:center;gap:10px;padding:7px 12px;cursor:pointer;border-left:2px solid rgba(0,0,0,0);transition:background .1s,border-color .1s}.search-suggestions .suggestion-item:hover{background:color-mix(in srgb,var(--bs-body-color) 12%,transparent)}.search-suggestions .suggestion-item.active{background:rgba(var(--bs-primary-rgb), 0.1);border-left-color:var(--bs-primary)}.search-suggestions .suggestion-item.active .suggestion-label{color:var(--bs-primary)}.search-suggestions .suggestion-item .suggestion-icon{width:18px;text-align:center;flex-shrink:0;font-size:.78rem;color:color-mix(in srgb,var(--bs-body-color) 80%,transparent)}.search-suggestions .suggestion-item .suggestion-body{flex:1;min-width:0;display:flex;align-items:baseline;gap:10px}.search-suggestions .suggestion-item .suggestion-label{font-family:\"Cascadia Code\",\"Fira Code\",\"Consolas\",monospace;font-size:.82rem;font-weight:600;color:var(--bs-body-color);white-space:nowrap;transition:color .1s}.search-suggestions .suggestion-item .suggestion-hint{font-size:.74rem;color:color-mix(in srgb,var(--bs-body-color) 80%,transparent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.search-suggestions .suggestions-footer{display:flex;align-items:center;gap:5px;padding:5px 12px 6px;border-top:1px solid color-mix(in srgb,var(--bs-body-color) 15%,transparent);font-size:.67rem;color:color-mix(in srgb,var(--bs-body-color) 80%,transparent)}.search-suggestions .suggestions-footer kbd{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:16px;padding:0 4px;background:color-mix(in srgb,var(--bs-body-color) 8%,transparent);border:1px solid color-mix(in srgb,var(--bs-body-color) 30%,transparent);border-radius:3px;font-size:.64rem;font-family:inherit;color:var(--bs-body-color);line-height:1}.search-suggestions .suggestions-footer span{margin-right:6px}@keyframes suggestions-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}", "",{"version":3,"sources":["webpack://./src/components/connectionPanel.component.scss"],"names":[],"mappings":"AAAA,MACI,YAAA,CACA,qBAAA,CACA,WAAA,CACA,eAAA,CAGJ,SACI,YAAA,CACA,qBAAA,CACA,WAAA,CACA,mBAAA,CACA,eAAA,CACA,UAAA,CACA,qBAAA,CAIJ,gBACI,aAAA,CACA,UAAA,CACA,mBAAA,CAEA,4BACI,YAAA,CACA,kBAAA,CACA,6BAAA,CACA,oBAAA,CAGJ,6BACI,YAAA,CACA,kBAAA,CACA,SAAA,CAGJ,8BACI,YAAA,CACA,kBAAA,CACA,OAAA,CAGJ,mBACI,gBAAA,CACA,eAAA,CACA,0BAAA,CACA,QAAA,CAGJ,6BACI,iBAAA,CACA,YAAA,CACA,kBAAA,CAGJ,8BACI,iBAAA,CACA,UAAA,CACA,eAAA,CACA,WAAA,CACA,yBAAA,CACA,cAAA,CACA,cAAA,CACA,WAAA,CACA,oCAAA,0BAAA,CAGJ,8BACI,iBAAA,CACA,sBAAA,CACA,kBAAA,CACA,iCAAA,CACA,kCAAA,CACA,0BAAA,CAEA,oCACI,8BAAA,CACA,wDAAA,CAGJ,2CAAA,yBAAA,CAIR,UACI,UAAA,CACA,WAAA,CACA,WAAA,CACA,iCAAA,CACA,iBAAA,CACA,0BAAA,CACA,cAAA,CACA,YAAA,CACA,kBAAA,CACA,sBAAA,CACA,cAAA,CACA,gBAAA,gCAAA,CAGJ,UACI,UAAA,CACA,WAAA,CACA,WAAA,CACA,wBAAA,CACA,iBAAA,CACA,yBAAA,CACA,cAAA,CACA,YAAA,CACA,kBAAA,CACA,sBAAA,CACA,cAAA,CACA,mBAAA,CAEA,iBACI,4BAAA,CACA,UAAA,CAEJ,6BAAA,iCAAA,CAIJ,kBACI,WAAA,CACA,aAAA,CACA,eAAA,CACA,iBAAA,CACA,eAAA,CACA,iBAAA,CAEA,qCAAA,SAAA,CACA,2CACI,kBAAA,CACA,kBAAA,CAKR,aACI,eAAA,CACA,KAAA,CACA,SAAA,CACA,YAAA,CACA,kBAAA,CACA,6BAAA,CACA,gBAAA,CACA,eAAA,CACA,0BAAA,CACA,4BAAA,CACA,oBAAA,CACA,6CAAA,CACA,kBAAA,CAGJ,SACI,YAAA,CACA,kBAAA,CACA,OAAA,CACA,gBAAA,CACA,iCAAA,CACA,sCAAA,CACA,iBAAA,CACA,eAAA,CACA,eAAA,CACA,0BAAA,CACA,cAAA,CACA,mBAAA,CACA,kBAAA,CAEA,WAAA,eAAA,CACA,eACI,4BAAA,CACA,8BAAA,CACA,UAAA,CAKR,kBACI,YAAA,CACA,QAAA,CACA,oBAAA,CACA,6DAAA,CAEA,yBANJ,kBAOQ,yBAAA,CAAA,CAKR,0BACI,eAAA,CACA,eAAA,CAIJ,MACI,iBAAA,CACA,gBAAA,CACA,SAAA,CACA,WAAA,CACA,qBAAA,CACA,UAAA,CACA,sCAAA,CACA,iBAAA,CACA,4BAAA,CACA,cAAA,CACA,0BAAA,CAEA,uBACI,uCAAA,CACA,2CAAA,SAAA,CAGJ,iBACI,WAAA,CAGJ,iBACI,mBAAA,CACA,WAAA,CACA,YAAA,CACA,qBAAA,CACA,6BAAA,CAGJ,gBACI,YAAA,CACA,kBAAA,CACA,OAAA,CACA,WAAA,CAGJ,YACI,aAAA,CACA,cAAA,CACA,mBAAA,CACA,kBAAA,CACA,sBAAA,CACA,gBAAA,CACA,aAAA,CACA,yBAAA,CAGJ,SACI,gBAAA,CACA,eAAA,CACA,QAAA,CACA,kBAAA,CACA,kBAAA,CACA,eAAA,CACA,sBAAA,CACA,0BAAA,CAGJ,mBACI,gBAAA,CACA,QAAA,CACA,0BAAA,CACA,UAAA,CACA,kBAAA,CACA,eAAA,CACA,sBAAA,CAGJ,oBACI,iBAAA,CACA,SAAA,CACA,WAAA,CACA,SAAA,CAKR,YACI,YAAA,CACA,qBAAA,CACA,OAAA,CACA,oBAAA,CACA,eAAA,CACA,WAAA,CAGJ,WACI,YAAA,CACA,kBAAA,CACA,QAAA,CACA,iBAAA,CACA,iBAAA,CACA,cAAA,CACA,iBAAA,CACA,yBAAA,CAEA,iBACI,iCAAA,CACA,2BAAA,SAAA,CAGJ,iBACI,aAAA,CACA,cAAA,CACA,mBAAA,CACA,kBAAA,CACA,sBAAA,CACA,gBAAA,CACA,aAAA,CACA,yBAAA,CAGJ,sBACI,MAAA,CACA,WAAA,CACA,YAAA,CACA,qBAAA,CACA,OAAA,CAGJ,uBACI,cAAA,CACA,eAAA,CACA,0BAAA,CACA,kBAAA,CACA,eAAA,CACA,sBAAA,CAGJ,qBACI,eAAA,CACA,0BAAA,CACA,UAAA,CACA,kBAAA,CACA,eAAA,CACA,sBAAA,CAGJ,yBACI,iBAAA,CACA,aAAA,CAIR,gBACI,mBAAA,CACA,kBAAA,CACA,cAAA,CACA,gBAAA,CACA,uBAAA,CACA,UAAA,CACA,cAAA,CAEA,sBACI,SAAA,CACA,yBAAA,CAKR,UACI,UAAA,CACA,WAAA,CACA,WAAA,CACA,wBAAA,CACA,iBAAA,CACA,yBAAA,CACA,cAAA,CACA,YAAA,CACA,kBAAA,CACA,sBAAA,CACA,cAAA,CACA,SAAA,CACA,uCAAA,CAEA,8CACI,iCAAA,CACA,0BAAA,CACA,oBAAA,CAKR,yBACI,YAAA,CACA,oCAAA,CACA,WAAA,CACA,eAAA,CAIJ,aACI,YAAA,CACA,qBAAA,CACA,kBAAA,CACA,sBAAA,CACA,iBAAA,CACA,yBAAA,CACA,iBAAA,CAIJ,gBACI,SAAA,CACA,WAAA,CACA,+BAAA,CACA,YAAA,CAIJ,YACI,SAAA,CACA,UAAA,CACA,iBAAA,CACA,aAAA,CACA,wBAAA,CAEA,0BAAA,kBAAA,CACA,2BAAA,kBAAA,CACA,4BACI,kBAAA,CACA,8CAAA,CAIR,iBACI,iBAAA,CACA,UAAA,CACA,QAAA,CAGJ,wBACI,QAAA,SAAA,CACA,IAAA,UAAA,CAAA,CAIJ,iBAAA,WAAA,CACA,wBAAA,eAAA,CAEA,qCAEI,yCAAA,CACA,uDAAA,CAIJ,6BACI,iCAAA,CACA,mCAAA,CACA,mBAAA,CAIJ,+BACI,eAAA,CACA,eAAA,CACA,oBAAA,CAIJ,kBACI,yBAAA,CACA,wBAAA,CACA,gBAAA,CAGJ,gBACI,yCAAA,CACA,uDAAA,CAGJ,qBACI,uDAAA,CACA,mCAAA,CACA,mBAAA,CAGJ,eACI,iBAAA,CACA,OAAA,CACA,QAAA,CACA,UAAA,CACA,cAAA,CACA,QAAA,CAEA,oCACI,UAAA,CACA,WAAA,CACA,cAAA,CACA,8BAAA,CAIR,eACI,UAAA,CACA,WAAA,CACA,aAAA,CACA,cAAA,CACA,8BAAA,CAGJ,iBACI,gBAAA,CACA,yBAAA,CACA,iBAAA,CACA,kBAAA,CAIJ,eACI,aAAA,CACA,0CAAA,CACA,kBAAA,CACA,cAAA,CAEA,iCACI,YAAA,CACA,kBAAA,CACA,eAAA,CACA,eAAA,CACA,yBAAA,CACA,wBAAA,CACA,oBAAA,CACA,iBAAA,CAGJ,uCACI,eAAA,CACA,mBAAA,CACA,gBAAA,CAGJ,kCACI,YAAA,CACA,cAAA,CACA,OAAA,CACA,iBAAA,CAGJ,+BACI,mBAAA,CACA,kBAAA,CACA,OAAA,CACA,gBAAA,CACA,mBAAA,CACA,gBAAA,CACA,eAAA,CACA,sCAAA,CACA,iCAAA,CACA,yBAAA,CACA,cAAA,CACA,mBAAA,CACA,wBAAA,CACA,gBAAA,CAEA,iCAAA,gBAAA,CAEA,sCACI,8BAAA,CACA,4CAAA,CACA,0BAAA,CAGJ,kDACI,iCAAA,CACA,0BAAA,CAIR,gCACI,eAAA,CACA,yBAAA,CACA,iBAAA,CACA,iBAAA,CAGJ,oCACI,YAAA,CACA,OAAA,CAEA,kDACI,gBAAA,CACA,gBAAA,CACA,iCAAA,CACA,iCAAA,CACA,0BAAA,CACA,iBAAA,CAEA,wDACI,8BAAA,CACA,wDAAA,CAGJ,+DAAA,yBAAA,CAIR,yBACI,aAAA,CACA,gBAAA,CACA,4BAAA,CACA,WAAA,CACA,iBAAA,CACA,UAAA,CACA,gBAAA,CACA,eAAA,CACA,cAAA,CACA,YAAA,CACA,kBAAA,CACA,OAAA,CACA,kBAAA,CACA,uBAAA,CAEA,8CAAA,WAAA,CACA,kCAAA,UAAA,CAAA,cAAA,CAIR,kBACI,uCAAA,CACA,yCAAA,CACA,qBAAA,CAEA,wBACI,WAAA,CAKR,oBACI,iBAAA,CACA,oBAAA,CACA,MAAA,CACA,OAAA,CACA,YAAA,CACA,4BAAA,CACA,sCAAA,CACA,kBAAA,CACA,8DAAA,CACA,eAAA,CACA,6BAAA,CACA,sCAAA,CAEA,wCACI,YAAA,CACA,kBAAA,CACA,OAAA,CACA,oBAAA,CACA,gBAAA,CACA,yBAAA,CACA,6CAAA,CAEA,6DACI,mBAAA,CACA,kBAAA,CACA,sBAAA,CACA,UAAA,CACA,WAAA,CACA,4BAAA,CACA,UAAA,CACA,iBAAA,CACA,eAAA,CACA,eAAA,CACA,aAAA,CACA,aAAA,CAIR,+CACI,oBAAA,CACA,gBAAA,CACA,eAAA,CACA,oBAAA,CACA,wBAAA,CACA,yBAAA,CACA,WAAA,CAGJ,qCACI,YAAA,CACA,kBAAA,CACA,QAAA,CACA,gBAAA,CACA,cAAA,CACA,mCAAA,CACA,0CAAA,CAEA,2CACI,iCAAA,CAGJ,4CACI,2CAAA,CACA,mCAAA,CAEA,8DAAA,uBAAA,CAGJ,sDACI,UAAA,CACA,iBAAA,CACA,aAAA,CACA,gBAAA,CACA,yBAAA,CACA,UAAA,CAGJ,sDACI,MAAA,CACA,WAAA,CACA,YAAA,CACA,oBAAA,CACA,QAAA,CAGJ,uDACI,4DAAA,CACA,gBAAA,CACA,eAAA,CACA,0BAAA,CACA,kBAAA,CACA,oBAAA,CAGJ,sDACI,gBAAA,CACA,yBAAA,CACA,WAAA,CACA,kBAAA,CACA,eAAA,CACA,sBAAA,CAIR,wCACI,YAAA,CACA,kBAAA,CACA,OAAA,CACA,oBAAA,CACA,0CAAA,CACA,gBAAA,CACA,yBAAA,CACA,UAAA,CAEA,4CACI,mBAAA,CACA,kBAAA,CACA,sBAAA,CACA,cAAA,CACA,WAAA,CACA,aAAA,CACA,iCAAA,CACA,sCAAA,CACA,iBAAA,CACA,gBAAA,CACA,mBAAA,CACA,0BAAA,CACA,aAAA,CAGJ,6CACI,gBAAA,CAKZ,0BACI,KAAA,SAAA,CAAA,0BAAA,CACA,GAAA,SAAA,CAAA,uBAAA,CAAA","sourcesContent":[":host {\r\n    display: flex;\r\n    flex-direction: column;\r\n    height: 100%;\r\n    overflow: hidden;\r\n}\r\n\r\n.content {\r\n    display: flex;\r\n    flex-direction: column;\r\n    height: 100%;\r\n    padding: 1.5rem 2rem;\r\n    overflow: hidden;\r\n    width: 100%;\r\n    box-sizing: border-box;\r\n}\r\n\r\n// ── Header ────────────────────────────────────────────────────────────────────\r\n.header-section {\r\n    flex-shrink: 0;\r\n    width: 100%;\r\n    margin-bottom: 0.5rem;\r\n\r\n    .header-top {\r\n        display: flex;\r\n        align-items: center;\r\n        justify-content: space-between;\r\n        margin-bottom: 0.75rem;\r\n    }\r\n\r\n    .header-left {\r\n        display: flex;\r\n        align-items: center;\r\n        gap: 0.5rem;\r\n    }\r\n\r\n    .header-right {\r\n        display: flex;\r\n        align-items: center;\r\n        gap: 4px;\r\n    }\r\n\r\n    h3 {\r\n        font-size: 1.8rem;\r\n        font-weight: 800;\r\n        color: var(--bs-body-color);\r\n        margin: 0;\r\n    }\r\n\r\n    .search-wrap {\r\n        position: relative;\r\n        display: flex;\r\n        align-items: center;\r\n    }\r\n\r\n    .search-clear {\r\n        position: absolute;\r\n        right: 12px;\r\n        background: none;\r\n        border: none;\r\n        color: var(--bs-secondary);\r\n        cursor: pointer;\r\n        font-size: 12px;\r\n        padding: 4px;\r\n        &:hover { color: var(--bs-body-color); }\r\n    }\r\n\r\n    .form-control {\r\n        border-radius: 8px;\r\n        padding: 0.75rem 1.25rem;\r\n        transition: all 0.3s;\r\n        background: var(--bs-secondary-bg);\r\n        border-color: rgba(255,255,255,0.35);\r\n        color: var(--bs-body-color);\r\n\r\n        &:focus {\r\n            border-color: var(--bs-primary);\r\n            box-shadow: 0 0 0 0.2rem rgba(var(--bs-primary-rgb), 0.15);\r\n        }\r\n\r\n        &::placeholder { color: var(--bs-secondary); }\r\n    }\r\n}\r\n\r\n.back-btn {\r\n    width: 32px;\r\n    height: 32px;\r\n    border: none;\r\n    background: var(--bs-secondary-bg);\r\n    border-radius: 6px;\r\n    color: var(--bs-body-color);\r\n    cursor: pointer;\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    font-size: 14px;\r\n    &:hover { background: var(--bs-tertiary-bg); }\r\n}\r\n\r\n.view-btn {\r\n    width: 32px;\r\n    height: 32px;\r\n    border: none;\r\n    background: transparent;\r\n    border-radius: 6px;\r\n    color: var(--bs-secondary);\r\n    cursor: pointer;\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    font-size: 13px;\r\n    transition: all 0.15s;\r\n\r\n    &.active {\r\n        background: var(--bs-primary);\r\n        color: #fff;\r\n    }\r\n    &:not(.active):hover { background: var(--bs-secondary-bg); }\r\n}\r\n\r\n// ── Scroll container ──────────────────────────────────────────────────────────\r\n.scroll-container {\r\n    flex-grow: 1;\r\n    flex-shrink: 1;\r\n    overflow-y: auto;\r\n    overflow-x: hidden;\r\n    margin-top: 1rem;\r\n    padding-right: 8px;\r\n\r\n    &::-webkit-scrollbar { width: 6px; }\r\n    &::-webkit-scrollbar-thumb {\r\n        background: #ced4da;\r\n        border-radius: 10px;\r\n    }\r\n}\r\n\r\n// ── Group title ───────────────────────────────────────────────────────────────\r\n.group-title {\r\n    position: sticky;\r\n    top: 0;\r\n    z-index: 5;\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: space-between;\r\n    font-size: 1.5rem;\r\n    font-weight: 700;\r\n    color: var(--bs-body-color);\r\n    background: var(--bs-body-bg);\r\n    padding-bottom: 0.5rem;\r\n    border-bottom: 2px solid rgba(255,255,255,0.35);\r\n    margin-bottom: 1rem;\r\n}\r\n\r\n.btn-new {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 6px;\r\n    padding: 5px 12px;\r\n    background: var(--bs-secondary-bg);\r\n    border: 1px solid rgba(255,255,255,0.35);\r\n    border-radius: 6px;\r\n    font-size: 0.8rem;\r\n    font-weight: 600;\r\n    color: var(--bs-body-color);\r\n    cursor: pointer;\r\n    transition: all 0.15s;\r\n    white-space: nowrap;\r\n\r\n    i { font-size: 0.7rem; }\r\n    &:hover {\r\n        background: var(--bs-primary);\r\n        border-color: var(--bs-primary);\r\n        color: #fff;\r\n    }\r\n}\r\n\r\n// ── Grid ──────────────────────────────────────────────────────────────────────\r\n.connection-group {\r\n    display: grid;\r\n    gap: 12px;\r\n    margin-bottom: 2.5rem;\r\n    grid-template-columns: repeat(auto-fill, minmax(160px, 280px));\r\n\r\n    @media (max-width: 400px) {\r\n        grid-template-columns: 1fr;\r\n    }\r\n}\r\n\r\n// Recent: giới hạn đúng 1 hàng bất kể màn hình\r\n.connection-group--recent {\r\n    max-height: 90px;\r\n    overflow: hidden;\r\n}\r\n\r\n// ── Card ──────────────────────────────────────────────────────────────────────\r\n.card {\r\n    position: relative;\r\n    overflow: visible;\r\n    z-index: 1;\r\n    height: 90px;\r\n    box-sizing: border-box;\r\n    width: 100%;\r\n    border: 1px solid rgba(255,255,255,0.35);\r\n    border-radius: 8px;\r\n    background: var(--bs-body-bg);\r\n    cursor: pointer;\r\n    transition: background 0.15s;\r\n\r\n    &:hover, &.show {\r\n        background-color: var(--bs-secondary-bg);\r\n        .btn-dots { opacity: 1; }\r\n    }\r\n\r\n    &:has(.show) {\r\n        z-index: 100;\r\n    }\r\n\r\n    .card-body {\r\n        padding: 1rem 0.75rem;\r\n        height: 100%;\r\n        display: flex;\r\n        flex-direction: column;\r\n        justify-content: space-between;\r\n    }\r\n\r\n    .card-top {\r\n        display: flex;\r\n        align-items: center;\r\n        gap: 8px;\r\n        min-width: 0;\r\n    }\r\n\r\n    .icon {\r\n        width: 1.25rem;\r\n        height: 1.25rem;\r\n        display: inline-flex;\r\n        align-items: center;\r\n        justify-content: center;\r\n        font-size: 1.1rem;\r\n        flex-shrink: 0;\r\n        color: var(--bs-secondary);\r\n    }\r\n\r\n    h6 {\r\n        font-size: 1.1rem;\r\n        font-weight: 600;\r\n        margin: 0;\r\n        padding-right: 24px;\r\n        white-space: nowrap;\r\n        overflow: hidden;\r\n        text-overflow: ellipsis;\r\n        color: var(--bs-body-color);\r\n    }\r\n\r\n    .info-text p {\r\n        font-size: 0.85rem;\r\n        margin: 0;\r\n        color: var(--bs-body-color);\r\n        opacity: 0.5;\r\n        white-space: nowrap;\r\n        overflow: hidden;\r\n        text-overflow: ellipsis;\r\n    }\r\n\r\n    .card-options {\r\n        position: absolute;\r\n        top: 0.4rem;\r\n        right: 0.4rem;\r\n        z-index: 5;\r\n    }\r\n}\r\n\r\n// ── List ──────────────────────────────────────────────────────────────────────\r\n.list-group {\r\n    display: flex;\r\n    flex-direction: column;\r\n    gap: 2px;\r\n    margin-bottom: 2.5rem;\r\n    border-radius: 0;\r\n    border: none;\r\n}\r\n\r\n.list-item {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 12px;\r\n    padding: 10px 12px;\r\n    border-radius: 8px;\r\n    cursor: pointer;\r\n    position: relative;\r\n    transition: background 0.1s;\r\n\r\n    &:hover {\r\n        background: var(--bs-secondary-bg);\r\n        .btn-dots { opacity: 1; }\r\n    }\r\n\r\n    .icon {\r\n        width: 1.25rem;\r\n        height: 1.25rem;\r\n        display: inline-flex;\r\n        align-items: center;\r\n        justify-content: center;\r\n        font-size: 1.1rem;\r\n        flex-shrink: 0;\r\n        color: var(--bs-secondary);\r\n    }\r\n\r\n    .list-body {\r\n        flex: 1;\r\n        min-width: 0;\r\n        display: flex;\r\n        flex-direction: column;\r\n        gap: 2px;\r\n    }\r\n\r\n    .list-title {\r\n        font-size: 1rem;\r\n        font-weight: 600;\r\n        color: var(--bs-body-color);\r\n        white-space: nowrap;\r\n        overflow: hidden;\r\n        text-overflow: ellipsis;\r\n    }\r\n\r\n    .list-sub {\r\n        font-size: 0.8rem;\r\n        color: var(--bs-body-color);\r\n        opacity: 0.5;\r\n        white-space: nowrap;\r\n        overflow: hidden;\r\n        text-overflow: ellipsis;\r\n    }\r\n\r\n    .card-options {\r\n        position: relative;\r\n        flex-shrink: 0;\r\n    }\r\n}\r\n\r\n.list-group-tag {\r\n    display: inline-flex;\r\n    align-items: center;\r\n    margin-top: 3px;\r\n    font-size: 0.75rem;\r\n    color: var(--bs-primary);\r\n    opacity: 0.8;\r\n    cursor: pointer;\r\n\r\n    &:hover {\r\n        opacity: 1;\r\n        text-decoration: underline;\r\n    }\r\n}\r\n\r\n// ── Menu button ───────────────────────────────────────────────────────────────\r\n.btn-dots {\r\n    width: 24px;\r\n    height: 24px;\r\n    border: none;\r\n    background: transparent;\r\n    border-radius: 4px;\r\n    color: var(--bs-secondary);\r\n    cursor: pointer;\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    font-size: 12px;\r\n    opacity: 0;\r\n    transition: opacity 0.15s, background 0.15s;\r\n\r\n    &:hover, &[aria-expanded='true'] {\r\n        background: var(--bs-secondary-bg);\r\n        color: var(--bs-body-color);\r\n        opacity: 1 !important;\r\n    }\r\n}\r\n\r\n// ── Dropdown ──────────────────────────────────────────────────────────────────\r\n::ng-deep .dropdown-menu {\r\n    z-index: 1050;\r\n    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);\r\n    border: none;\r\n    min-width: 120px;\r\n}\r\n\r\n// ── Empty state ───────────────────────────────────────────────────────────────\r\n.empty-state {\r\n    display: flex;\r\n    flex-direction: column;\r\n    align-items: center;\r\n    justify-content: center;\r\n    padding: 3rem 1rem;\r\n    color: var(--bs-secondary);\r\n    text-align: center;\r\n}\r\n\r\n// ── Header divider ─────────────────────────────────────────────────────────────\r\n.header-divider {\r\n    width: 1px;\r\n    height: 20px;\r\n    background: rgba(255, 255, 255, 0.2);\r\n    margin: 0 2px;\r\n}\r\n\r\n// ── Status dots ────────────────────────────────────────────────────────────────\r\n.status-dot {\r\n    width: 8px;\r\n    height: 8px;\r\n    border-radius: 50%;\r\n    flex-shrink: 0;\r\n    background: transparent;\r\n\r\n    &.status-online  { background: #a3be8c; }\r\n    &.status-offline { background: #bf616a; }\r\n    &.status-checking {\r\n        background: #ebcb8b;\r\n        animation: status-pulse 1s ease-in-out infinite;\r\n    }\r\n}\r\n\r\n.card-status-dot {\r\n    position: absolute;\r\n    bottom: 7px;\r\n    left: 9px;\r\n}\r\n\r\n@keyframes status-pulse {\r\n    0%, 100% { opacity: 1; }\r\n    50%       { opacity: 0.3; }\r\n}\r\n\r\n// ── Drag & drop ────────────────────────────────────────────────────────────────\r\n[draggable='true'] { cursor: grab; }\r\n[draggable='true']:active { cursor: grabbing; }\r\n\r\n.card.drag-over,\r\n.list-item.drag-over {\r\n    border-color: var(--bs-primary) !important;\r\n    background: rgba(var(--bs-primary-rgb), 0.12) !important;\r\n}\r\n\r\n// ── Keyboard-selected search result ────────────────────────────────────────────\r\n.list-item.keyboard-selected {\r\n    background: var(--bs-secondary-bg);\r\n    outline: 1px solid var(--bs-primary);\r\n    outline-offset: -1px;\r\n}\r\n\r\n// ── Recent list mode (limit height) ───────────────────────────────────────────\r\n.connection-group--recent-list {\r\n    max-height: 90px;\r\n    overflow: hidden;\r\n    margin-bottom: 1.5rem;\r\n}\r\n\r\n// ── Selection mode ─────────────────────────────────────────────────────────────\r\n.card--selectable {\r\n    cursor: pointer !important;\r\n    -webkit-user-select: none;\r\n    user-select: none;\r\n}\r\n\r\n.card--selected {\r\n    border-color: var(--bs-primary) !important;\r\n    background: rgba(var(--bs-primary-rgb), 0.15) !important;\r\n}\r\n\r\n.list-item--selected {\r\n    background: rgba(var(--bs-primary-rgb), 0.15) !important;\r\n    outline: 1px solid var(--bs-primary);\r\n    outline-offset: -1px;\r\n}\r\n\r\n.host-checkbox {\r\n    position: absolute;\r\n    top: 6px;\r\n    left: 8px;\r\n    z-index: 10;\r\n    cursor: pointer;\r\n    margin: 0;\r\n\r\n    input[type='checkbox'] {\r\n        width: 16px;\r\n        height: 16px;\r\n        cursor: pointer;\r\n        accent-color: var(--bs-primary);\r\n    }\r\n}\r\n\r\n.list-checkbox {\r\n    width: 16px;\r\n    height: 16px;\r\n    flex-shrink: 0;\r\n    cursor: pointer;\r\n    accent-color: var(--bs-primary);\r\n}\r\n\r\n.selection-count {\r\n    font-size: 0.85rem;\r\n    color: var(--bs-secondary);\r\n    align-self: center;\r\n    white-space: nowrap;\r\n}\r\n\r\n// ── MultiExec Bar ──────────────────────────────────────────────────────────────\r\n.multiexec-bar {\r\n    flex-shrink: 0;\r\n    border-top: 1px solid rgba(255, 255, 255, 0.12);\r\n    padding: 10px 0 0 0;\r\n    margin-top: 4px;\r\n\r\n    .multiexec-header {\r\n        display: flex;\r\n        align-items: center;\r\n        font-size: 0.8rem;\r\n        font-weight: 700;\r\n        color: var(--bs-secondary);\r\n        text-transform: uppercase;\r\n        letter-spacing: 0.04em;\r\n        margin-bottom: 8px;\r\n    }\r\n\r\n    .multiexec-target-count {\r\n        font-weight: 400;\r\n        text-transform: none;\r\n        letter-spacing: 0;\r\n    }\r\n\r\n    .multiexec-targets {\r\n        display: flex;\r\n        flex-wrap: wrap;\r\n        gap: 5px;\r\n        margin-bottom: 8px;\r\n    }\r\n\r\n    .multiexec-chip {\r\n        display: inline-flex;\r\n        align-items: center;\r\n        gap: 4px;\r\n        padding: 4px 10px;\r\n        border-radius: 100px;\r\n        font-size: 0.78rem;\r\n        font-weight: 600;\r\n        border: 1px solid rgba(255, 255, 255, 0.15);\r\n        background: var(--bs-secondary-bg);\r\n        color: var(--bs-secondary);\r\n        cursor: pointer;\r\n        transition: all 0.15s;\r\n        -webkit-user-select: none;\r\n        user-select: none;\r\n\r\n        i { font-size: 0.65rem; }\r\n\r\n        &.active {\r\n            border-color: var(--bs-primary);\r\n            background: rgba(var(--bs-primary-rgb), 0.18);\r\n            color: var(--bs-body-color);\r\n        }\r\n\r\n        &:hover:not(.active) {\r\n            border-color: rgba(255, 255, 255, 0.3);\r\n            color: var(--bs-body-color);\r\n        }\r\n    }\r\n\r\n    .multiexec-empty {\r\n        font-size: 0.8rem;\r\n        color: var(--bs-secondary);\r\n        font-style: italic;\r\n        padding: 4px 0 8px;\r\n    }\r\n\r\n    .multiexec-input-row {\r\n        display: flex;\r\n        gap: 8px;\r\n\r\n        .form-control {\r\n            font-size: 0.85rem;\r\n            padding: 6px 12px;\r\n            background: var(--bs-secondary-bg);\r\n            border-color: rgba(255, 255, 255, 0.2);\r\n            color: var(--bs-body-color);\r\n            border-radius: 6px;\r\n\r\n            &:focus {\r\n                border-color: var(--bs-primary);\r\n                box-shadow: 0 0 0 0.15rem rgba(var(--bs-primary-rgb), 0.2);\r\n            }\r\n\r\n            &::placeholder { color: var(--bs-secondary); }\r\n        }\r\n    }\r\n\r\n    .btn-send {\r\n        flex-shrink: 0;\r\n        padding: 6px 14px;\r\n        background: var(--bs-primary);\r\n        border: none;\r\n        border-radius: 6px;\r\n        color: #fff;\r\n        font-size: 0.82rem;\r\n        font-weight: 600;\r\n        cursor: pointer;\r\n        display: flex;\r\n        align-items: center;\r\n        gap: 5px;\r\n        white-space: nowrap;\r\n        transition: opacity 0.15s;\r\n\r\n        &:hover:not(:disabled) { opacity: 0.85; }\r\n        &:disabled { opacity: 0.4; cursor: default; }\r\n    }\r\n}\r\n\r\n.btn-new--primary {\r\n    background: var(--bs-primary) !important;\r\n    border-color: var(--bs-primary) !important;\r\n    color: #fff !important;\r\n\r\n    &:hover {\r\n        opacity: 0.85;\r\n    }\r\n}\r\n\r\n// ── Search suggestions (autocomplete) ──────────────────────────────────────────\r\n.search-suggestions {\r\n    position: absolute;\r\n    top: calc(100% + 6px);\r\n    left: 0;\r\n    right: 0;\r\n    z-index: 1000;\r\n    background: var(--bs-body-bg);\r\n    border: 1px solid rgba(255, 255, 255, 0.13);\r\n    border-radius: 10px;\r\n    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), 0 2px 8px rgba(0, 0, 0, 0.2);\r\n    overflow: hidden;\r\n    will-change: opacity, transform;\r\n    animation: suggestions-in 0.12s ease-out;\r\n\r\n    .suggestions-header {\r\n        display: flex;\r\n        align-items: center;\r\n        gap: 7px;\r\n        padding: 8px 12px 6px;\r\n        font-size: 0.72rem;\r\n        color: var(--bs-secondary);\r\n        border-bottom: 1px solid rgba(255, 255, 255, 0.07);\r\n\r\n        .suggestions-trigger {\r\n            display: inline-flex;\r\n            align-items: center;\r\n            justify-content: center;\r\n            width: 16px;\r\n            height: 16px;\r\n            background: var(--bs-primary);\r\n            color: #fff;\r\n            border-radius: 3px;\r\n            font-size: 0.7rem;\r\n            font-weight: 700;\r\n            flex-shrink: 0;\r\n            line-height: 1;\r\n        }\r\n    }\r\n\r\n    .suggestions-section-label {\r\n        padding: 6px 12px 2px;\r\n        font-size: 0.63rem;\r\n        font-weight: 700;\r\n        letter-spacing: 0.07em;\r\n        text-transform: uppercase;\r\n        color: var(--bs-secondary);\r\n        opacity: 0.55;\r\n    }\r\n\r\n    .suggestion-item {\r\n        display: flex;\r\n        align-items: center;\r\n        gap: 10px;\r\n        padding: 7px 12px;\r\n        cursor: pointer;\r\n        border-left: 2px solid transparent;\r\n        transition: background 0.1s, border-color 0.1s;\r\n\r\n        &:hover {\r\n            background: var(--bs-secondary-bg);\r\n        }\r\n\r\n        &.active {\r\n            background: rgba(var(--bs-primary-rgb), 0.1);\r\n            border-left-color: var(--bs-primary);\r\n\r\n            .suggestion-label { color: var(--bs-primary); }\r\n        }\r\n\r\n        .suggestion-icon {\r\n            width: 18px;\r\n            text-align: center;\r\n            flex-shrink: 0;\r\n            font-size: 0.78rem;\r\n            color: var(--bs-secondary);\r\n            opacity: 0.7;\r\n        }\r\n\r\n        .suggestion-body {\r\n            flex: 1;\r\n            min-width: 0;\r\n            display: flex;\r\n            align-items: baseline;\r\n            gap: 10px;\r\n        }\r\n\r\n        .suggestion-label {\r\n            font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;\r\n            font-size: 0.82rem;\r\n            font-weight: 600;\r\n            color: var(--bs-body-color);\r\n            white-space: nowrap;\r\n            transition: color 0.1s;\r\n        }\r\n\r\n        .suggestion-hint {\r\n            font-size: 0.74rem;\r\n            color: var(--bs-secondary);\r\n            opacity: 0.65;\r\n            white-space: nowrap;\r\n            overflow: hidden;\r\n            text-overflow: ellipsis;\r\n        }\r\n    }\r\n\r\n    .suggestions-footer {\r\n        display: flex;\r\n        align-items: center;\r\n        gap: 5px;\r\n        padding: 5px 12px 6px;\r\n        border-top: 1px solid rgba(255, 255, 255, 0.07);\r\n        font-size: 0.67rem;\r\n        color: var(--bs-secondary);\r\n        opacity: 0.6;\r\n\r\n        kbd {\r\n            display: inline-flex;\r\n            align-items: center;\r\n            justify-content: center;\r\n            min-width: 20px;\r\n            height: 16px;\r\n            padding: 0 4px;\r\n            background: var(--bs-secondary-bg);\r\n            border: 1px solid rgba(255, 255, 255, 0.15);\r\n            border-radius: 3px;\r\n            font-size: 0.64rem;\r\n            font-family: inherit;\r\n            color: var(--bs-body-color);\r\n            line-height: 1;\r\n        }\r\n\r\n        span {\r\n            margin-right: 6px;\r\n        }\r\n    }\r\n}\r\n\r\n@keyframes suggestions-in {\r\n    from { opacity: 0; transform: translateY(-4px); }\r\n    to   { opacity: 1; transform: translateY(0); }\r\n}\r\n"],"sourceRoot":""}]);
-// Exports
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
-
-
-/***/ },
-
-/***/ 348
-/*!****************************************************!*\
-  !*** ./src/components/multiExecTab.component.scss ***!
-  \****************************************************/
-(module, __unused_webpack_exports, __webpack_require__) {
-
-
-        var result = __webpack_require__(/*! !!../../../node_modules/css-loader/dist/cjs.js!../../../node_modules/sass-loader/dist/cjs.js!./multiExecTab.component.scss */ 283);
-
-        if (result && result.__esModule) {
-            result = result.default;
-        }
-
-        if (typeof result === "string") {
-            module.exports = result;
-        } else {
-            module.exports = result.toString();
-        }
-    
-
-/***/ },
 
 /***/ 358
 /*!**********************************!*\
@@ -207,434 +18,7 @@ ___CSS_LOADER_EXPORT___.push([module.id, ":host{display:flex;flex:auto;flex-dire
   \**********************************/
 (module) {
 
-"use strict";
 module.exports = __WEBPACK_EXTERNAL_MODULE__358__;
-
-/***/ },
-
-/***/ 380
-/*!**************************************************!*\
-  !*** ./src/components/hostEditor.component.scss ***!
-  \**************************************************/
-(module, __unused_webpack_exports, __webpack_require__) {
-
-
-        var result = __webpack_require__(/*! !!../../../node_modules/css-loader/dist/cjs.js!../../../node_modules/sass-loader/dist/cjs.js!./hostEditor.component.scss */ 71);
-
-        if (result && result.__esModule) {
-            result = result.default;
-        }
-
-        if (typeof result === "string") {
-            module.exports = result;
-        } else {
-            module.exports = result.toString();
-        }
-    
-
-/***/ },
-
-/***/ 403
-/*!**********************!*\
-  !*** external "net" ***!
-  \**********************/
-(module) {
-
-"use strict";
-if(typeof __WEBPACK_EXTERNAL_MODULE__403__ === 'undefined') { var e = new Error("Cannot find module 'net'"); e.code = 'MODULE_NOT_FOUND'; throw e; }
-
-module.exports = __WEBPACK_EXTERNAL_MODULE__403__;
-
-/***/ },
-
-/***/ 425
-/*!*******************************************************!*\
-  !*** ./src/components/connectionPanel.component.scss ***!
-  \*******************************************************/
-(module, __unused_webpack_exports, __webpack_require__) {
-
-
-        var result = __webpack_require__(/*! !!../../../node_modules/css-loader/dist/cjs.js!../../../node_modules/sass-loader/dist/cjs.js!./connectionPanel.component.scss */ 324);
-
-        if (result && result.__esModule) {
-            result = result.default;
-        }
-
-        if (typeof result === "string") {
-            module.exports = result;
-        } else {
-            module.exports = result.toString();
-        }
-    
-
-/***/ },
-
-/***/ 565
-/*!******************************************************************************************************************!*\
-  !*** ../node_modules/pug-loader/index.js??ruleSet[1].rules[3].use[1]!./src/components/groupEditor.component.pug ***!
-  \******************************************************************************************************************/
-(module, __unused_webpack_exports, __webpack_require__) {
-
-var pug = __webpack_require__(/*! !../../../node_modules/pug-runtime/index.js */ 757);
-
-function template(locals) {var pug_html = "", pug_mixins = {}, pug_interp;var pug_indent = [];
-pug_html = pug_html + "\n\u003Cdiv class=\"modal-header\"\u003E\n  \u003Ch5 class=\"modal-title\"\u003E\u003Ci class=\"fas fa-folder me-2\"\u003E\u003C\u002Fi\u003E{{ editMode ? 'Edit Group' : 'New Group' }}\u003C\u002Fh5\u003E\n  \u003Cbutton class=\"btn-close\" (click)=\"cancel()\"\u003E\u003C\u002Fbutton\u003E\n\u003C\u002Fdiv\u003E\n\u003Cdiv class=\"modal-body\"\u003E\n  \u003Cform\u003E\n    \u003Cdiv class=\"mb-3\"\u003E\n      \u003Clabel class=\"form-label\"\u003EGroup Name *\u003C\u002Flabel\u003E\n      \u003Cinput class=\"form-control\" type=\"text\" [(ngModel)]=\"group.name\" name=\"groupName\" placeholder=\"e.g. Production Servers\" required autofocus\u003E\n    \u003C\u002Fdiv\u003E\n    \u003Cdiv class=\"mb-3\"\u003E\n      \u003Clabel class=\"form-label\"\u003EColor\u003C\u002Flabel\u003E\n      \u003Cdiv class=\"d-flex flex-wrap align-items-center gap-2\" role=\"radiogroup\" aria-label=\"Group color\"\u003E\u003Cbutton class=\"btn p-0 d-inline-flex align-items-center justify-content-center\" type=\"button\" role=\"radio\" *ngFor=\"let c of palette\" [title]=\"c.label\" [attr.aria-label]=\"c.label\" [attr.aria-checked]=\"group.color === c.key\" (click)=\"group.color = c.key\" style=\"width:26px;height:26px;border-radius:50%;border:2px solid transparent\" [style.background]=\"c.css\" [style.border-color]=\"group.color === c.key ? 'var(--bs-body-color)' : 'transparent'\"\u003E\u003Ci class=\"fas fa-check\" style=\"font-size:.7rem;color:var(--bs-body-bg)\" *ngIf=\"group.color === c.key\"\u003E\u003C\u002Fi\u003E\u003C\u002Fbutton\u003E\u003Cbutton class=\"btn btn-sm btn-outline-secondary ms-1\" type=\"button\" role=\"radio\" [attr.aria-checked]=\"!isPaletteColor(group.color)\" [class.active]=\"!isPaletteColor(group.color)\" (click)=\"group.color = ''\"\u003ENo color\u003C\u002Fbutton\u003E\u003C\u002Fdiv\u003E\n    \u003C\u002Fdiv\u003E\n  \u003C\u002Fform\u003E\n\u003C\u002Fdiv\u003E\n\u003Cdiv class=\"modal-footer\"\u003E\n  \u003Cbutton class=\"btn btn-secondary\" (click)=\"cancel()\"\u003ECancel\u003C\u002Fbutton\u003E\n  \u003Cbutton class=\"btn btn-primary\" (click)=\"save()\" [disabled]=\"!isValid\"\u003E\u003Ci class=\"fas fa-save me-1\"\u003E\u003C\u002Fi\u003E{{ editMode ? 'Save' : 'Create Group' }}\u003C\u002Fbutton\u003E\n\u003C\u002Fdiv\u003E";;return pug_html;};
-module.exports = template;
-
-/***/ },
-
-/***/ 585
-/*!*************************************************!*\
-  !*** ./src/components/hostEditor.component.pug ***!
-  \*************************************************/
-(module, __unused_webpack_exports, __webpack_require__) {
-
-var req = __webpack_require__(/*! !!../node_modules/pug-loader/index.js??ruleSet[1].rules[3].use[1]!./src/components/hostEditor.component.pug */ 310);
-module.exports = (req['default'] || req).apply(req, [])
-
-/***/ },
-
-/***/ 650
-/*!*****************************!*\
-  !*** external "tabby-core" ***!
-  \*****************************/
-(module) {
-
-"use strict";
-module.exports = __WEBPACK_EXTERNAL_MODULE__650__;
-
-/***/ },
-
-/***/ 757
-/*!********************************************!*\
-  !*** ../node_modules/pug-runtime/index.js ***!
-  \********************************************/
-(__unused_webpack_module, exports, __webpack_require__) {
-
-"use strict";
-
-
-var pug_has_own_property = Object.prototype.hasOwnProperty;
-
-/**
- * Merge two attribute objects giving precedence
- * to values in object `b`. Classes are special-cased
- * allowing for arrays and merging/joining appropriately
- * resulting in a string.
- *
- * @param {Object} a
- * @param {Object} b
- * @return {Object} a
- * @api private
- */
-
-exports.merge = pug_merge;
-function pug_merge(a, b) {
-  if (arguments.length === 1) {
-    var attrs = a[0];
-    for (var i = 1; i < a.length; i++) {
-      attrs = pug_merge(attrs, a[i]);
-    }
-    return attrs;
-  }
-
-  for (var key in b) {
-    if (key === 'class') {
-      var valA = a[key] || [];
-      a[key] = (Array.isArray(valA) ? valA : [valA]).concat(b[key] || []);
-    } else if (key === 'style') {
-      var valA = pug_style(a[key]);
-      valA = valA && valA[valA.length - 1] !== ';' ? valA + ';' : valA;
-      var valB = pug_style(b[key]);
-      valB = valB && valB[valB.length - 1] !== ';' ? valB + ';' : valB;
-      a[key] = valA + valB;
-    } else {
-      a[key] = b[key];
-    }
-  }
-
-  return a;
-}
-
-/**
- * Process array, object, or string as a string of classes delimited by a space.
- *
- * If `val` is an array, all members of it and its subarrays are counted as
- * classes. If `escaping` is an array, then whether or not the item in `val` is
- * escaped depends on the corresponding item in `escaping`. If `escaping` is
- * not an array, no escaping is done.
- *
- * If `val` is an object, all the keys whose value is truthy are counted as
- * classes. No escaping is done.
- *
- * If `val` is a string, it is counted as a class. No escaping is done.
- *
- * @param {(Array.<string>|Object.<string, boolean>|string)} val
- * @param {?Array.<string>} escaping
- * @return {String}
- */
-exports.classes = pug_classes;
-function pug_classes_array(val, escaping) {
-  var classString = '',
-    className,
-    padding = '',
-    escapeEnabled = Array.isArray(escaping);
-  for (var i = 0; i < val.length; i++) {
-    className = pug_classes(val[i]);
-    if (!className) continue;
-    escapeEnabled && escaping[i] && (className = pug_escape(className));
-    classString = classString + padding + className;
-    padding = ' ';
-  }
-  return classString;
-}
-function pug_classes_object(val) {
-  var classString = '',
-    padding = '';
-  for (var key in val) {
-    if (key && val[key] && pug_has_own_property.call(val, key)) {
-      classString = classString + padding + key;
-      padding = ' ';
-    }
-  }
-  return classString;
-}
-function pug_classes(val, escaping) {
-  if (Array.isArray(val)) {
-    return pug_classes_array(val, escaping);
-  } else if (val && typeof val === 'object') {
-    return pug_classes_object(val);
-  } else {
-    return val || '';
-  }
-}
-
-/**
- * Convert object or string to a string of CSS styles delimited by a semicolon.
- *
- * @param {(Object.<string, string>|string)} val
- * @return {String}
- */
-
-exports.style = pug_style;
-function pug_style(val) {
-  if (!val) return '';
-  if (typeof val === 'object') {
-    var out = '';
-    for (var style in val) {
-      /* istanbul ignore else */
-      if (pug_has_own_property.call(val, style)) {
-        out = out + style + ':' + val[style] + ';';
-      }
-    }
-    return out;
-  } else {
-    return val + '';
-  }
-}
-
-/**
- * Render the given attribute.
- *
- * @param {String} key
- * @param {String} val
- * @param {Boolean} escaped
- * @param {Boolean} terse
- * @return {String}
- */
-exports.attr = pug_attr;
-function pug_attr(key, val, escaped, terse) {
-  if (
-    val === false ||
-    val == null ||
-    (!val && (key === 'class' || key === 'style'))
-  ) {
-    return '';
-  }
-  if (val === true) {
-    return ' ' + (terse ? key : key + '="' + key + '"');
-  }
-  var type = typeof val;
-  if (
-    (type === 'object' || type === 'function') &&
-    typeof val.toJSON === 'function'
-  ) {
-    val = val.toJSON();
-  }
-  if (typeof val !== 'string') {
-    val = JSON.stringify(val);
-    if (!escaped && val.indexOf('"') !== -1) {
-      return ' ' + key + "='" + val.replace(/'/g, '&#39;') + "'";
-    }
-  }
-  if (escaped) val = pug_escape(val);
-  return ' ' + key + '="' + val + '"';
-}
-
-/**
- * Render the given attributes object.
- *
- * @param {Object} obj
- * @param {Object} terse whether to use HTML5 terse boolean attributes
- * @return {String}
- */
-exports.attrs = pug_attrs;
-function pug_attrs(obj, terse) {
-  var attrs = '';
-
-  for (var key in obj) {
-    if (pug_has_own_property.call(obj, key)) {
-      var val = obj[key];
-
-      if ('class' === key) {
-        val = pug_classes(val);
-        attrs = pug_attr(key, val, false, terse) + attrs;
-        continue;
-      }
-      if ('style' === key) {
-        val = pug_style(val);
-      }
-      attrs += pug_attr(key, val, false, terse);
-    }
-  }
-
-  return attrs;
-}
-
-/**
- * Escape the given string of `html`.
- *
- * @param {String} html
- * @return {String}
- * @api private
- */
-
-var pug_match_html = /["&<>]/;
-exports.escape = pug_escape;
-function pug_escape(_html) {
-  var html = '' + _html;
-  var regexResult = pug_match_html.exec(html);
-  if (!regexResult) return _html;
-
-  var result = '';
-  var i, lastIndex, escape;
-  for (i = regexResult.index, lastIndex = 0; i < html.length; i++) {
-    switch (html.charCodeAt(i)) {
-      case 34:
-        escape = '&quot;';
-        break;
-      case 38:
-        escape = '&amp;';
-        break;
-      case 60:
-        escape = '&lt;';
-        break;
-      case 62:
-        escape = '&gt;';
-        break;
-      default:
-        continue;
-    }
-    if (lastIndex !== i) result += html.substring(lastIndex, i);
-    lastIndex = i + 1;
-    result += escape;
-  }
-  if (lastIndex !== i) return result + html.substring(lastIndex, i);
-  else return result;
-}
-
-/**
- * Re-throw the given `err` in context to the
- * the pug in `filename` at the given `lineno`.
- *
- * @param {Error} err
- * @param {String} filename
- * @param {String} lineno
- * @param {String} str original source
- * @api private
- */
-
-exports.rethrow = pug_rethrow;
-function pug_rethrow(err, filename, lineno, str) {
-  if (!(err instanceof Error)) throw err;
-  if ((typeof window != 'undefined' || !filename) && !str) {
-    err.message += ' on line ' + lineno;
-    throw err;
-  }
-  var context, lines, start, end;
-  try {
-    str = str || (__webpack_require__(/*! fs */ 947).readFileSync)(filename, {encoding: 'utf8'});
-    context = 3;
-    lines = str.split('\n');
-    start = Math.max(lineno - context, 0);
-    end = Math.min(lines.length, lineno + context);
-  } catch (ex) {
-    err.message +=
-      ' - could not read from ' + filename + ' (' + ex.message + ')';
-    pug_rethrow(err, null, lineno);
-    return;
-  }
-
-  // Error context
-  context = lines
-    .slice(start, end)
-    .map(function(line, i) {
-      var curr = i + start + 1;
-      return (curr == lineno ? '  > ' : '    ') + curr + '| ' + line;
-    })
-    .join('\n');
-
-  // Alter exception message
-  err.path = filename;
-  try {
-    err.message =
-      (filename || 'Pug') +
-      ':' +
-      lineno +
-      '\n' +
-      context +
-      '\n\n' +
-      err.message;
-  } catch (e) {}
-  throw err;
-}
-
-
-/***/ },
-
-/***/ 764
-/*!**************************************************!*\
-  !*** ./src/components/groupEditor.component.pug ***!
-  \**************************************************/
-(module, __unused_webpack_exports, __webpack_require__) {
-
-var req = __webpack_require__(/*! !!../node_modules/pug-loader/index.js??ruleSet[1].rules[3].use[1]!./src/components/groupEditor.component.pug */ 565);
-module.exports = (req['default'] || req).apply(req, [])
-
-/***/ },
-
-/***/ 765
-/*!*********************************************!*\
-  !*** external "@ng-bootstrap/ng-bootstrap" ***!
-  \*********************************************/
-(module) {
-
-"use strict";
-module.exports = __WEBPACK_EXTERNAL_MODULE__765__;
-
-/***/ },
-
-/***/ 801
-/*!**********************************************************************************************************************!*\
-  !*** ../node_modules/pug-loader/index.js??ruleSet[1].rules[3].use[1]!./src/components/connectionPanel.component.pug ***!
-  \**********************************************************************************************************************/
-(module, __unused_webpack_exports, __webpack_require__) {
-
-var pug = __webpack_require__(/*! !../../../node_modules/pug-runtime/index.js */ 757);
-
-function template(locals) {var pug_html = "", pug_mixins = {}, pug_interp;var pug_indent = [];
-pug_html = pug_html + "\n\u003Cinput id=\"cm-import-file\" type=\"file\" accept=\".json\" style=\"display:none\" (change)=\"importConnections($event)\"\u003E\n\u003Cdiv class=\"content\" (mousedown)=\"onBlankAreaMouseDown($event)\" (click)=\"onBlankAreaClick($event)\"\u003E\n  \u003C!-- ── Header ──────────────────────────────────────────────────────────────--\u003E\n  \u003Cdiv class=\"header-section\"\u003E\n    \u003Cdiv class=\"header-top\"\u003E\n      \u003Cdiv class=\"header-left\"\u003E\n        \u003Cbutton class=\"back-btn\" *ngIf=\"selectedGroup\" title=\"Back\" aria-label=\"Back\" (click)=\"backToRoot()\"\u003E\u003Ci class=\"fas fa-arrow-left\"\u003E\u003C\u002Fi\u003E\u003C\u002Fbutton\u003E\n        \u003Ch3\u003E{{ selectedGroup ? selectedGroup.name : 'Tabby Home' }}\u003C\u002Fh3\u003E\n      \u003C\u002Fdiv\u003E\n      \u003Cdiv class=\"header-right\"\u003E\n        \u003Cbutton class=\"view-btn\" [ngbTooltip]=\"sortLabel\" [attr.aria-label]=\"sortLabel\" [openDelay]=\"40\" container=\"body\" (click)=\"cycleSortMode()\"\u003E\u003Ci [class]=\"sortIcon\"\u003E\u003C\u002Fi\u003E\u003C\u002Fbutton\u003E\n        \u003Cbutton class=\"view-btn\" ngbTooltip=\"Check connection status\" aria-label=\"Check connection status\" [openDelay]=\"40\" container=\"body\" (click)=\"checkAllStatuses()\" [class.active]=\"isCheckingStatus\"\u003E\u003Ci class=\"fas fa-wifi\"\u003E\u003C\u002Fi\u003E\u003C\u002Fbutton\u003E\n        \u003Cbutton class=\"view-btn\" ngbTooltip=\"Export connections\" aria-label=\"Export connections\" [openDelay]=\"40\" container=\"body\" (click)=\"exportConnections()\"\u003E\u003Ci class=\"fas fa-file-export\"\u003E\u003C\u002Fi\u003E\u003C\u002Fbutton\u003E\n        \u003Cbutton class=\"view-btn\" ngbTooltip=\"Import connections\" aria-label=\"Import connections\" [openDelay]=\"40\" container=\"body\" (click)=\"triggerImport()\"\u003E\u003Ci class=\"fas fa-file-import\"\u003E\u003C\u002Fi\u003E\u003C\u002Fbutton\u003E\n        \u003Cdiv class=\"header-divider\"\u003E\u003C\u002Fdiv\u003E\n        \u003Cbutton class=\"view-btn\" [class.active]=\"viewMode === 'grid'\" (click)=\"viewMode = 'grid'\" ngbTooltip=\"Grid\" aria-label=\"Grid view\" [openDelay]=\"40\" container=\"body\"\u003E\u003Ci class=\"fas fa-th-large\"\u003E\u003C\u002Fi\u003E\u003C\u002Fbutton\u003E\n        \u003Cbutton class=\"view-btn\" [class.active]=\"viewMode === 'list'\" (click)=\"viewMode = 'list'\" ngbTooltip=\"List\" aria-label=\"List view\" [openDelay]=\"40\" container=\"body\"\u003E\u003Ci class=\"fas fa-list\"\u003E\u003C\u002Fi\u003E\u003C\u002Fbutton\u003E\n      \u003C\u002Fdiv\u003E\n    \u003C\u002Fdiv\u003E\n    \u003Cdiv class=\"search-wrap\"\u003E\n      \u003Cinput class=\"form-control\" #searchInput type=\"text\" placeholder=\"Search connections... (press \u002F for commands)\" [(ngModel)]=\"searchQuery\" (keydown)=\"onSearchKeyDown($event)\" (input)=\"onSearchInput()\" (blur)=\"onSearchBlur()\"\u003E\n      \u003Cbutton class=\"search-clear\" *ngIf=\"searchQuery\" (click)=\"clearSearch()\"\u003E\u003Ci class=\"fas fa-times\"\u003E\u003C\u002Fi\u003E\u003C\u002Fbutton\u003E\n      \u003Cdiv class=\"search-suggestions\" *ngIf=\"showSuggestions\"\u003E\n        \u003Cdiv class=\"suggestions-header\"\u003E\u003Cspan class=\"suggestions-trigger\"\u003E\u002F\u003C\u002Fspan\u003E\u003Cspan\u003EFilter &amp; operator shortcuts\u003C\u002Fspan\u003E\u003C\u002Fdiv\u003E\n        \u003Cng-container *ngFor=\"let s of searchSuggestions; let i = index\"\u003E\n          \u003Cdiv class=\"suggestions-section-label\" *ngIf=\"i === 0 || s.section !== searchSuggestions[i - 1].section\"\u003E{{ s.section }}\u003C\u002Fdiv\u003E\n          \u003Cdiv class=\"suggestion-item\" [class.active]=\"i === suggestionIndex\" (mousedown)=\"applySuggestion(s)\"\u003E\n            \u003Cdiv class=\"suggestion-icon\"\u003E\u003Ci [class]=\"s.icon\"\u003E\u003C\u002Fi\u003E\u003C\u002Fdiv\u003E\n            \u003Cdiv class=\"suggestion-body\"\u003E\u003Ccode class=\"suggestion-label\"\u003E{{ s.label }}\u003C\u002Fcode\u003E\u003Cspan class=\"suggestion-hint\"\u003E{{ s.hint }}\u003C\u002Fspan\u003E\u003C\u002Fdiv\u003E\n          \u003C\u002Fdiv\u003E\n        \u003C\u002Fng-container\u003E\n        \u003Cdiv class=\"suggestions-footer\"\u003E\u003Ckbd\u003E↑↓\u003C\u002Fkbd\u003E\u003Cspan\u003Enavigate\u003C\u002Fspan\u003E\u003Ckbd\u003E↵\u003C\u002Fkbd\u003E\u003Cspan\u003Eapply\u003C\u002Fspan\u003E\u003Ckbd\u003EEsc\u003C\u002Fkbd\u003E\u003Cspan\u003Eclose\u003C\u002Fspan\u003E\u003C\u002Fdiv\u003E\n      \u003C\u002Fdiv\u003E\n    \u003C\u002Fdiv\u003E\n  \u003C\u002Fdiv\u003E\n  \u003C!-- ── Scroll body ──────────────────────────────────────────────────────────--\u003E\n  \u003Cdiv class=\"scroll-container\"\u003E\n    \u003C!-- SEARCH RESULTS--\u003E\n    \u003Cng-container *ngIf=\"searchQuery\"\u003E\n      \u003Cdiv class=\"group-title\"\u003E\u003Cspan\u003E{{ searchResults.length }} result{{ searchResults.length !== 1 ? 's' : '' }} for \"{{ searchQuery }}\"\u003C\u002Fspan\u003E\u003C\u002Fdiv\u003E\n      \u003Cdiv class=\"list-group\" *ngIf=\"searchResults.length\"\u003E\n        \u003Cdiv class=\"list-item\" *ngFor=\"let host of searchResults; let i = index\" [class.list-item--selected]=\"isHostSelected(host)\" [class.list-item--active]=\"isHostActive(host)\" [class.keyboard-selected]=\"i === selectedSearchIndex\" (click)=\"onSearchResultClick(host, i, $event)\" (contextmenu)=\"onHostContextMenu(host, $event)\" (dblclick)=\"onHostDoubleClick(host, $event)\" draggable=\"true\" (dragstart)=\"onDragStart(host, $event)\" (dragend)=\"onDragEnd($event)\" [class.drag-over]=\"dragOverHostId === host.id\" (dragover)=\"onDragOverHost($event, host.id)\" (dragleave)=\"onDragLeave()\" (drop)=\"onDropOnHost(host)\"\u003E\u003Cspan class=\"status-dot\" [attr.title]=\"getHostStatus(host) !== 'unknown' ? 'Status: ' + getHostStatus(host) : null\" [ngClass]=\"{'status-online': getHostStatus(host) === 'online', 'status-offline': getHostStatus(host) === 'offline', 'status-checking': getHostStatus(host) === 'checking'}\"\u003E\u003C\u002Fspan\u003E\u003Cspan class=\"icon\" [style.color]=\"getHostIconColor(host)\"\u003E\u003Ci [class]=\"getHostIcon(host)\"\u003E\u003C\u002Fi\u003E\u003C\u002Fspan\u003E\n          \u003Cdiv class=\"list-body\"\u003E\u003Cspan class=\"list-title\"\u003E\u003Cspan class=\"group-dot group-dot--inline\" *ngIf=\"!selectedGroup &amp;&amp; getHostGroupColor(host)\" [style.background]=\"getHostGroupColor(host)\" [title]=\"getHostGroup(host)?.name\"\u003E\u003C\u002Fspan\u003E{{ host.name }}\u003C\u002Fspan\u003E\u003Cspan class=\"list-sub\"\u003E{{ getHostDescription(host) }}\u003C\u002Fspan\u003E\u003Cspan class=\"list-group-tag\" *ngIf=\"getHostGroup(host)\" (click)=\"openGroupFromSearch(host, $event)\"\u003E\u003Ci class=\"fas fa-folder me-1\"\u003E\u003C\u002Fi\u003E{{ getHostGroup(host)?.name }}\u003C\u002Fspan\u003E\u003C\u002Fdiv\u003E\n          \u003Cdiv class=\"card-options\" ngbDropdown placement=\"bottom-end top-end\" (openChange)=\"submenuKey = null\"\u003E\n            \u003Cbutton class=\"btn-dots\" ngbDropdownToggle title=\"Actions\" aria-label=\"Actions\" (click)=\"$event.stopPropagation()\"\u003E\u003Ci class=\"fas fa-ellipsis-v\"\u003E\u003C\u002Fi\u003E\u003C\u002Fbutton\u003E\n            \u003Cdiv class=\"dropdown-menu\" ngbDropdownMenu\u003E\n              \u003Cbutton class=\"dropdown-item\" ngbDropdownItem (click)=\"connect(host); $event.stopPropagation()\"\u003E\u003Ci class=\"fas fa-play me-2\"\u003E\u003C\u002Fi\u003EConnect\u003C\u002Fbutton\u003E\n              \u003Cdiv class=\"dropdown-divider\"\u003E\u003C\u002Fdiv\u003E\n              \u003Cbutton class=\"dropdown-item\" ngbDropdownItem (click)=\"duplicateHost(host, $event)\"\u003E\u003Ci class=\"fas fa-copy me-2\"\u003E\u003C\u002Fi\u003EDuplicate\u003C\u002Fbutton\u003E\u003Cbutton class=\"dropdown-item\" ngbDropdownItem *ngIf=\"getMoveScope(host).length === 1\" (click)=\"copySshCommands([host]); $event.stopPropagation()\"\u003E\u003Ci class=\"fas fa-terminal me-2\"\u003E\u003C\u002Fi\u003ECopy SSH command\u003C\u002Fbutton\u003E\n              \u003Cbutton class=\"cm-submenu-toggle\" type=\"button\" (click)=\"toggleSubmenu('move:' + host.id, $event)\" [attr.aria-expanded]=\"submenuKey === 'move:' + host.id\"\u003E\u003Ci class=\"fas fa-folder-open me-2\"\u003E\u003C\u002Fi\u003EMove to{{ getMoveScope(host).length \u003E 1 ? ' (' + getMoveScope(host).length + ')' : '' }}\u003Ci class=\"fas cm-submenu-chevron\" [class.fa-chevron-down]=\"submenuKey === 'move:' + host.id\" [class.fa-chevron-right]=\"submenuKey !== 'move:' + host.id\"\u003E\u003C\u002Fi\u003E\u003C\u002Fbutton\u003E\u003Cdiv class=\"cm-submenu\" *ngIf=\"submenuKey === 'move:' + host.id\"\u003E\u003Cbutton class=\"dropdown-item\" ngbDropdownItem *ngFor=\"let g of groupsByName\" [disabled]=\"isMoveTargetCurrent(host, g.id)\" [title]=\"g.name\" (click)=\"moveToGroup(host, g.id, $event)\"\u003E\u003Ci class=\"fas fa-folder me-2\"\u003E\u003C\u002Fi\u003E\u003Cspan class=\"cm-submenu-label\"\u003E{{ g.name }}\u003C\u002Fspan\u003E\u003Ci class=\"fas fa-check ms-auto\" *ngIf=\"isMoveTargetCurrent(host, g.id)\"\u003E\u003C\u002Fi\u003E\u003C\u002Fbutton\u003E\u003Cdiv class=\"cm-submenu-empty\" *ngIf=\"!groupsByName.length\"\u003ENo groups\u003C\u002Fdiv\u003E\u003Cbutton class=\"dropdown-item\" ngbDropdownItem *ngIf=\"canMoveToNoGroup(host)\" (click)=\"moveToGroup(host, null, $event)\"\u003E\u003Ci class=\"fas fa-times-circle me-2\"\u003E\u003C\u002Fi\u003ENo group\u003C\u002Fbutton\u003E\u003C\u002Fdiv\u003E\u003Cbutton class=\"dropdown-item\" ngbDropdownItem (click)=\"editHost(host, $event)\"\u003E\u003Ci class=\"fas fa-pencil-alt me-2\"\u003E\u003C\u002Fi\u003EEdit\u003C\u002Fbutton\u003E\n              \u003Cbutton class=\"dropdown-item text-danger\" ngbDropdownItem (click)=\"deleteHost(host, $event)\"\u003E\u003Ci class=\"fas fa-trash me-2\"\u003E\u003C\u002Fi\u003EDelete\u003C\u002Fbutton\u003E\n            \u003C\u002Fdiv\u003E\n          \u003C\u002Fdiv\u003E\n        \u003C\u002Fdiv\u003E\n      \u003C\u002Fdiv\u003E\n      \u003Cdiv class=\"empty-state\" *ngIf=\"!searchResults.length\"\u003E\u003Ci class=\"fas fa-search fa-2x mb-2\"\u003E\u003C\u002Fi\u003E\n        \u003Cp\u003ENo results found\u003C\u002Fp\u003E\n      \u003C\u002Fdiv\u003E\n    \u003C\u002Fng-container\u003E\n    \u003C!-- ROOT VIEW--\u003E\n    \u003Cng-container *ngIf=\"!selectedGroup &amp;&amp; !searchQuery\"\u003E\n      \u003C!-- Recent--\u003E\n      \u003Cng-container *ngIf=\"recentHosts.length\"\u003E\n        \u003Cdiv class=\"group-title\"\u003E\u003Cspan\u003ERecent\u003C\u002Fspan\u003E\u003Cbutton class=\"btn-new\" *ngIf=\"recentHosts.length \u003E 1\" (click)=\"recentExpanded = !recentExpanded\" [attr.aria-expanded]=\"recentExpanded\"\u003E\u003Ci [class]=\"recentExpanded ? 'fas fa-chevron-up' : 'fas fa-chevron-down'\"\u003E\u003C\u002Fi\u003E{{ recentExpanded ? 'Show less' : 'Show more' }}\u003C\u002Fbutton\u003E\u003C\u002Fdiv\u003E\n        \u003Cdiv class=\"connection-group connection-group--recent\" [class.connection-group--expanded]=\"recentExpanded\" *ngIf=\"viewMode === 'grid'\"\u003E\n          \u003Cdiv class=\"card\" *ngFor=\"let host of recentHosts\" [class.card--selected]=\"isHostSelected(host)\" [class.card--active]=\"isHostActive(host)\" draggable=\"true\" (dragstart)=\"onDragStart(host, $event)\" (dragend)=\"onDragEnd($event)\" [class.drag-over]=\"dragOverHostId === host.id\" (dragover)=\"onDragOverHost($event, host.id)\" (dragleave)=\"onDragLeave()\" (drop)=\"onDropOnHost(host)\" (click)=\"onHostClick(host, $event)\" (contextmenu)=\"onHostContextMenu(host, $event)\" (dblclick)=\"onHostDoubleClick(host, $event)\"\u003E\n            \u003Cdiv class=\"card-body\"\u003E\n              \u003Cdiv class=\"card-top\"\u003E\u003Cspan class=\"icon\" [style.color]=\"getHostIconColor(host)\"\u003E\u003Ci [class]=\"getHostIcon(host)\"\u003E\u003C\u002Fi\u003E\u003C\u002Fspan\u003E\u003Cspan class=\"group-dot\" *ngIf=\"!selectedGroup &amp;&amp; getHostGroupColor(host)\" [style.background]=\"getHostGroupColor(host)\" [title]=\"getHostGroup(host)?.name\"\u003E\u003C\u002Fspan\u003E\n                \u003Ch6 [title]=\"host.name\"\u003E{{ host.name }}\u003C\u002Fh6\u003E\n              \u003C\u002Fdiv\u003E\n              \u003Cdiv class=\"info-text\"\u003E\n                \u003Cp [title]=\"getHostDescription(host)\"\u003E{{ getHostDescription(host) }}\u003C\u002Fp\u003E\n              \u003C\u002Fdiv\u003E\n            \u003C\u002Fdiv\u003E\u003Cspan class=\"status-dot card-status-dot\" [attr.title]=\"getHostStatus(host) !== 'unknown' ? 'Status: ' + getHostStatus(host) : null\" [ngClass]=\"{'status-online': getHostStatus(host) === 'online', 'status-offline': getHostStatus(host) === 'offline', 'status-checking': getHostStatus(host) === 'checking'}\"\u003E\u003C\u002Fspan\u003E\n            \u003Cdiv class=\"card-options\" ngbDropdown placement=\"bottom-end top-end\" (openChange)=\"submenuKey = null\"\u003E\n              \u003Cbutton class=\"btn-dots\" ngbDropdownToggle title=\"Actions\" aria-label=\"Actions\" (click)=\"$event.stopPropagation()\"\u003E\u003Ci class=\"fas fa-ellipsis-v\"\u003E\u003C\u002Fi\u003E\u003C\u002Fbutton\u003E\n              \u003Cdiv class=\"dropdown-menu\" ngbDropdownMenu\u003E\n                \u003Cbutton class=\"dropdown-item\" ngbDropdownItem (click)=\"connect(host); $event.stopPropagation()\"\u003E\u003Ci class=\"fas fa-play me-2\"\u003E\u003C\u002Fi\u003EConnect\u003C\u002Fbutton\u003E\n                \u003Cdiv class=\"dropdown-divider\"\u003E\u003C\u002Fdiv\u003E\n                \u003Cbutton class=\"dropdown-item\" ngbDropdownItem (click)=\"duplicateHost(host, $event)\"\u003E\u003Ci class=\"fas fa-copy me-2\"\u003E\u003C\u002Fi\u003EDuplicate\u003C\u002Fbutton\u003E\u003Cbutton class=\"dropdown-item\" ngbDropdownItem *ngIf=\"getMoveScope(host).length === 1\" (click)=\"copySshCommands([host]); $event.stopPropagation()\"\u003E\u003Ci class=\"fas fa-terminal me-2\"\u003E\u003C\u002Fi\u003ECopy SSH command\u003C\u002Fbutton\u003E\n                \u003Cbutton class=\"cm-submenu-toggle\" type=\"button\" (click)=\"toggleSubmenu('move:' + host.id, $event)\" [attr.aria-expanded]=\"submenuKey === 'move:' + host.id\"\u003E\u003Ci class=\"fas fa-folder-open me-2\"\u003E\u003C\u002Fi\u003EMove to{{ getMoveScope(host).length \u003E 1 ? ' (' + getMoveScope(host).length + ')' : '' }}\u003Ci class=\"fas cm-submenu-chevron\" [class.fa-chevron-down]=\"submenuKey === 'move:' + host.id\" [class.fa-chevron-right]=\"submenuKey !== 'move:' + host.id\"\u003E\u003C\u002Fi\u003E\u003C\u002Fbutton\u003E\u003Cdiv class=\"cm-submenu\" *ngIf=\"submenuKey === 'move:' + host.id\"\u003E\u003Cbutton class=\"dropdown-item\" ngbDropdownItem *ngFor=\"let g of groupsByName\" [disabled]=\"isMoveTargetCurrent(host, g.id)\" [title]=\"g.name\" (click)=\"moveToGroup(host, g.id, $event)\"\u003E\u003Ci class=\"fas fa-folder me-2\"\u003E\u003C\u002Fi\u003E\u003Cspan class=\"cm-submenu-label\"\u003E{{ g.name }}\u003C\u002Fspan\u003E\u003Ci class=\"fas fa-check ms-auto\" *ngIf=\"isMoveTargetCurrent(host, g.id)\"\u003E\u003C\u002Fi\u003E\u003C\u002Fbutton\u003E\u003Cdiv class=\"cm-submenu-empty\" *ngIf=\"!groupsByName.length\"\u003ENo groups\u003C\u002Fdiv\u003E\u003Cbutton class=\"dropdown-item\" ngbDropdownItem *ngIf=\"canMoveToNoGroup(host)\" (click)=\"moveToGroup(host, null, $event)\"\u003E\u003Ci class=\"fas fa-times-circle me-2\"\u003E\u003C\u002Fi\u003ENo group\u003C\u002Fbutton\u003E\u003C\u002Fdiv\u003E\u003Cbutton class=\"dropdown-item\" ngbDropdownItem (click)=\"editHost(host, $event)\"\u003E\u003Ci class=\"fas fa-pencil-alt me-2\"\u003E\u003C\u002Fi\u003EEdit\u003C\u002Fbutton\u003E\n                \u003Cbutton class=\"dropdown-item text-danger\" ngbDropdownItem (click)=\"deleteHost(host, $event)\"\u003E\u003Ci class=\"fas fa-trash me-2\"\u003E\u003C\u002Fi\u003EDelete\u003C\u002Fbutton\u003E\n              \u003C\u002Fdiv\u003E\n            \u003C\u002Fdiv\u003E\n          \u003C\u002Fdiv\u003E\n        \u003C\u002Fdiv\u003E\n        \u003Cdiv class=\"list-group connection-group--recent-list\" [class.connection-group--expanded]=\"recentExpanded\" *ngIf=\"viewMode === 'list'\"\u003E\n          \u003Cdiv class=\"list-item\" *ngFor=\"let host of recentHosts\" [class.list-item--selected]=\"isHostSelected(host)\" [class.list-item--active]=\"isHostActive(host)\" draggable=\"true\" (dragstart)=\"onDragStart(host, $event)\" (dragend)=\"onDragEnd($event)\" [class.drag-over]=\"dragOverHostId === host.id\" (dragover)=\"onDragOverHost($event, host.id)\" (dragleave)=\"onDragLeave()\" (drop)=\"onDropOnHost(host)\" (click)=\"onHostClick(host, $event)\" (contextmenu)=\"onHostContextMenu(host, $event)\" (dblclick)=\"onHostDoubleClick(host, $event)\"\u003E\u003Cspan class=\"status-dot\" [attr.title]=\"getHostStatus(host) !== 'unknown' ? 'Status: ' + getHostStatus(host) : null\" [ngClass]=\"{'status-online': getHostStatus(host) === 'online', 'status-offline': getHostStatus(host) === 'offline', 'status-checking': getHostStatus(host) === 'checking'}\"\u003E\u003C\u002Fspan\u003E\u003Cspan class=\"icon\" [style.color]=\"getHostIconColor(host)\"\u003E\u003Ci [class]=\"getHostIcon(host)\"\u003E\u003C\u002Fi\u003E\u003C\u002Fspan\u003E\n            \u003Cdiv class=\"list-body\"\u003E\u003Cspan class=\"list-title\"\u003E\u003Cspan class=\"group-dot group-dot--inline\" *ngIf=\"!selectedGroup &amp;&amp; getHostGroupColor(host)\" [style.background]=\"getHostGroupColor(host)\" [title]=\"getHostGroup(host)?.name\"\u003E\u003C\u002Fspan\u003E{{ host.name }}\u003C\u002Fspan\u003E\u003Cspan class=\"list-sub\"\u003E{{ getHostDescription(host) }}\u003C\u002Fspan\u003E\u003C\u002Fdiv\u003E\n            \u003Cdiv class=\"card-options\" ngbDropdown placement=\"bottom-end top-end\" (openChange)=\"submenuKey = null\"\u003E\n              \u003Cbutton class=\"btn-dots\" ngbDropdownToggle title=\"Actions\" aria-label=\"Actions\" (click)=\"$event.stopPropagation()\"\u003E\u003Ci class=\"fas fa-ellipsis-v\"\u003E\u003C\u002Fi\u003E\u003C\u002Fbutton\u003E\n              \u003Cdiv class=\"dropdown-menu\" ngbDropdownMenu\u003E\n                \u003Cbutton class=\"dropdown-item\" ngbDropdownItem (click)=\"connect(host); $event.stopPropagation()\"\u003E\u003Ci class=\"fas fa-play me-2\"\u003E\u003C\u002Fi\u003EConnect\u003C\u002Fbutton\u003E\n                \u003Cdiv class=\"dropdown-divider\"\u003E\u003C\u002Fdiv\u003E\n                \u003Cbutton class=\"dropdown-item\" ngbDropdownItem (click)=\"duplicateHost(host, $event)\"\u003E\u003Ci class=\"fas fa-copy me-2\"\u003E\u003C\u002Fi\u003EDuplicate\u003C\u002Fbutton\u003E\u003Cbutton class=\"dropdown-item\" ngbDropdownItem *ngIf=\"getMoveScope(host).length === 1\" (click)=\"copySshCommands([host]); $event.stopPropagation()\"\u003E\u003Ci class=\"fas fa-terminal me-2\"\u003E\u003C\u002Fi\u003ECopy SSH command\u003C\u002Fbutton\u003E\n                \u003Cbutton class=\"cm-submenu-toggle\" type=\"button\" (click)=\"toggleSubmenu('move:' + host.id, $event)\" [attr.aria-expanded]=\"submenuKey === 'move:' + host.id\"\u003E\u003Ci class=\"fas fa-folder-open me-2\"\u003E\u003C\u002Fi\u003EMove to{{ getMoveScope(host).length \u003E 1 ? ' (' + getMoveScope(host).length + ')' : '' }}\u003Ci class=\"fas cm-submenu-chevron\" [class.fa-chevron-down]=\"submenuKey === 'move:' + host.id\" [class.fa-chevron-right]=\"submenuKey !== 'move:' + host.id\"\u003E\u003C\u002Fi\u003E\u003C\u002Fbutton\u003E\u003Cdiv class=\"cm-submenu\" *ngIf=\"submenuKey === 'move:' + host.id\"\u003E\u003Cbutton class=\"dropdown-item\" ngbDropdownItem *ngFor=\"let g of groupsByName\" [disabled]=\"isMoveTargetCurrent(host, g.id)\" [title]=\"g.name\" (click)=\"moveToGroup(host, g.id, $event)\"\u003E\u003Ci class=\"fas fa-folder me-2\"\u003E\u003C\u002Fi\u003E\u003Cspan class=\"cm-submenu-label\"\u003E{{ g.name }}\u003C\u002Fspan\u003E\u003Ci class=\"fas fa-check ms-auto\" *ngIf=\"isMoveTargetCurrent(host, g.id)\"\u003E\u003C\u002Fi\u003E\u003C\u002Fbutton\u003E\u003Cdiv class=\"cm-submenu-empty\" *ngIf=\"!groupsByName.length\"\u003ENo groups\u003C\u002Fdiv\u003E\u003Cbutton class=\"dropdown-item\" ngbDropdownItem *ngIf=\"canMoveToNoGroup(host)\" (click)=\"moveToGroup(host, null, $event)\"\u003E\u003Ci class=\"fas fa-times-circle me-2\"\u003E\u003C\u002Fi\u003ENo group\u003C\u002Fbutton\u003E\u003C\u002Fdiv\u003E\u003Cbutton class=\"dropdown-item\" ngbDropdownItem (click)=\"editHost(host, $event)\"\u003E\u003Ci class=\"fas fa-pencil-alt me-2\"\u003E\u003C\u002Fi\u003EEdit\u003C\u002Fbutton\u003E\n                \u003Cbutton class=\"dropdown-item text-danger\" ngbDropdownItem (click)=\"deleteHost(host, $event)\"\u003E\u003Ci class=\"fas fa-trash me-2\"\u003E\u003C\u002Fi\u003EDelete\u003C\u002Fbutton\u003E\n              \u003C\u002Fdiv\u003E\n            \u003C\u002Fdiv\u003E\n          \u003C\u002Fdiv\u003E\n        \u003C\u002Fdiv\u003E\n      \u003C\u002Fng-container\u003E\n      \u003C!-- Groups--\u003E\n      \u003Cng-container *ngIf=\"visibleGroups.length || !searchQuery\"\u003E\n        \u003Cdiv class=\"group-title\"\u003E\u003Cspan\u003EGroups\u003C\u002Fspan\u003E\n          \u003Cbutton class=\"btn-new\" (click)=\"addGroup()\"\u003E\u003Ci class=\"fas fa-plus\"\u003E\u003C\u002Fi\u003ENew Group\u003C\u002Fbutton\u003E\n        \u003C\u002Fdiv\u003E\n        \u003C!-- Grid--\u003E\n        \u003Cdiv class=\"connection-group\" *ngIf=\"viewMode === 'grid'\"\u003E\n          \u003Cdiv class=\"card\" *ngFor=\"let group of visibleGroups\" [style.box-shadow]=\"getGroupColor(group) ? 'inset 3px 0 0 ' + getGroupColor(group) : null\" [class.drag-over]=\"dragOverGroupId === group.id\" (dragover)=\"onDragOverGroup($event, group.id)\" (dragleave)=\"onDragLeave()\" (drop)=\"onDropOnGroup(group)\" (click)=\"openGroup(group)\"\u003E\n            \u003Cdiv class=\"card-body\"\u003E\n              \u003Cdiv class=\"card-top\"\u003E\u003Cspan class=\"icon\" [style.color]=\"getGroupColor(group)\"\u003E\u003Ci class=\"fas fa-folder\"\u003E\u003C\u002Fi\u003E\u003C\u002Fspan\u003E\n                \u003Ch6 [title]=\"group.name\"\u003E{{ group.name }}\u003C\u002Fh6\u003E\n              \u003C\u002Fdiv\u003E\n              \u003Cdiv class=\"info-text\"\u003E\n                \u003Cp\u003E{{ hostCountInGroup(group.id) }} host{{ hostCountInGroup(group.id) !== 1 ? 's' : '' }}\u003C\u002Fp\u003E\n              \u003C\u002Fdiv\u003E\n            \u003C\u002Fdiv\u003E\n            \u003Cdiv class=\"card-options\" ngbDropdown placement=\"bottom-end top-end\" (openChange)=\"submenuKey = null\"\u003E\n              \u003Cbutton class=\"btn-dots\" ngbDropdownToggle title=\"Actions\" aria-label=\"Actions\" (click)=\"$event.stopPropagation()\"\u003E\u003Ci class=\"fas fa-ellipsis-v\"\u003E\u003C\u002Fi\u003E\u003C\u002Fbutton\u003E\n              \u003Cdiv class=\"dropdown-menu\" ngbDropdownMenu\u003E\n                \u003Cbutton class=\"cm-submenu-toggle\" type=\"button\" (click)=\"toggleSubmenu('color:' + group.id, $event)\" [attr.aria-expanded]=\"submenuKey === 'color:' + group.id\"\u003E\u003Ci class=\"fas fa-palette me-2\"\u003E\u003C\u002Fi\u003EColor\u003Ci class=\"fas cm-submenu-chevron\" [class.fa-chevron-down]=\"submenuKey === 'color:' + group.id\" [class.fa-chevron-right]=\"submenuKey !== 'color:' + group.id\"\u003E\u003C\u002Fi\u003E\u003C\u002Fbutton\u003E\u003Cdiv class=\"cm-color-row\" *ngIf=\"submenuKey === 'color:' + group.id\" role=\"radiogroup\" aria-label=\"Group color\"\u003E\u003Cbutton class=\"cm-swatch\" type=\"button\" role=\"radio\" *ngFor=\"let c of groupPalette\" [class.cm-swatch--on]=\"group.color === c.key\" [attr.aria-checked]=\"group.color === c.key\" [style.background]=\"c.css\" [title]=\"c.label\" [attr.aria-label]=\"c.label\" (click)=\"setGroupColor(group, c.key, $event)\"\u003E\u003Ci class=\"fas fa-check\" *ngIf=\"group.color === c.key\"\u003E\u003C\u002Fi\u003E\u003C\u002Fbutton\u003E\u003Cbutton class=\"cm-swatch cm-swatch--none\" type=\"button\" role=\"radio\" [class.cm-swatch--on]=\"!getGroupColor(group)\" [attr.aria-checked]=\"!getGroupColor(group)\" title=\"No color\" aria-label=\"No color\" (click)=\"setGroupColor(group, '', $event)\"\u003E\u003Ci class=\"fas fa-ban\"\u003E\u003C\u002Fi\u003E\u003C\u002Fbutton\u003E\u003C\u002Fdiv\u003E\u003Cbutton class=\"dropdown-item\" ngbDropdownItem (click)=\"editGroup(group, $event)\"\u003E\u003Ci class=\"fas fa-pencil-alt me-2\"\u003E\u003C\u002Fi\u003EEdit\u003C\u002Fbutton\u003E\n                \u003Cbutton class=\"dropdown-item text-danger\" ngbDropdownItem (click)=\"deleteGroup(group, $event)\"\u003E\u003Ci class=\"fas fa-trash me-2\"\u003E\u003C\u002Fi\u003EDelete\u003C\u002Fbutton\u003E\n              \u003C\u002Fdiv\u003E\n            \u003C\u002Fdiv\u003E\n          \u003C\u002Fdiv\u003E\n        \u003C\u002Fdiv\u003E\n        \u003C!-- List--\u003E\n        \u003Cdiv class=\"list-group\" *ngIf=\"viewMode === 'list'\"\u003E\n          \u003Cdiv class=\"list-item\" *ngFor=\"let group of visibleGroups\" [style.box-shadow]=\"getGroupColor(group) ? 'inset 3px 0 0 ' + getGroupColor(group) : null\" [class.drag-over]=\"dragOverGroupId === group.id\" (dragover)=\"onDragOverGroup($event, group.id)\" (dragleave)=\"onDragLeave()\" (drop)=\"onDropOnGroup(group)\" (click)=\"openGroup(group)\"\u003E\u003Cspan class=\"icon\" [style.color]=\"getGroupColor(group)\"\u003E\u003Ci class=\"fas fa-folder\"\u003E\u003C\u002Fi\u003E\u003C\u002Fspan\u003E\n            \u003Cdiv class=\"list-body\"\u003E\u003Cspan class=\"list-title\"\u003E{{ group.name }}\u003C\u002Fspan\u003E\u003Cspan class=\"list-sub\"\u003E{{ hostCountInGroup(group.id) }} host{{ hostCountInGroup(group.id) !== 1 ? 's' : '' }}\u003C\u002Fspan\u003E\u003C\u002Fdiv\u003E\n            \u003Cdiv class=\"card-options\" ngbDropdown placement=\"bottom-end top-end\" (openChange)=\"submenuKey = null\"\u003E\n              \u003Cbutton class=\"btn-dots\" ngbDropdownToggle title=\"Actions\" aria-label=\"Actions\" (click)=\"$event.stopPropagation()\"\u003E\u003Ci class=\"fas fa-ellipsis-v\"\u003E\u003C\u002Fi\u003E\u003C\u002Fbutton\u003E\n              \u003Cdiv class=\"dropdown-menu\" ngbDropdownMenu\u003E\n                \u003Cbutton class=\"cm-submenu-toggle\" type=\"button\" (click)=\"toggleSubmenu('color:' + group.id, $event)\" [attr.aria-expanded]=\"submenuKey === 'color:' + group.id\"\u003E\u003Ci class=\"fas fa-palette me-2\"\u003E\u003C\u002Fi\u003EColor\u003Ci class=\"fas cm-submenu-chevron\" [class.fa-chevron-down]=\"submenuKey === 'color:' + group.id\" [class.fa-chevron-right]=\"submenuKey !== 'color:' + group.id\"\u003E\u003C\u002Fi\u003E\u003C\u002Fbutton\u003E\u003Cdiv class=\"cm-color-row\" *ngIf=\"submenuKey === 'color:' + group.id\" role=\"radiogroup\" aria-label=\"Group color\"\u003E\u003Cbutton class=\"cm-swatch\" type=\"button\" role=\"radio\" *ngFor=\"let c of groupPalette\" [class.cm-swatch--on]=\"group.color === c.key\" [attr.aria-checked]=\"group.color === c.key\" [style.background]=\"c.css\" [title]=\"c.label\" [attr.aria-label]=\"c.label\" (click)=\"setGroupColor(group, c.key, $event)\"\u003E\u003Ci class=\"fas fa-check\" *ngIf=\"group.color === c.key\"\u003E\u003C\u002Fi\u003E\u003C\u002Fbutton\u003E\u003Cbutton class=\"cm-swatch cm-swatch--none\" type=\"button\" role=\"radio\" [class.cm-swatch--on]=\"!getGroupColor(group)\" [attr.aria-checked]=\"!getGroupColor(group)\" title=\"No color\" aria-label=\"No color\" (click)=\"setGroupColor(group, '', $event)\"\u003E\u003Ci class=\"fas fa-ban\"\u003E\u003C\u002Fi\u003E\u003C\u002Fbutton\u003E\u003C\u002Fdiv\u003E\u003Cbutton class=\"dropdown-item\" ngbDropdownItem (click)=\"editGroup(group, $event)\"\u003E\u003Ci class=\"fas fa-pencil-alt me-2\"\u003E\u003C\u002Fi\u003EEdit\u003C\u002Fbutton\u003E\n                \u003Cbutton class=\"dropdown-item text-danger\" ngbDropdownItem (click)=\"deleteGroup(group, $event)\"\u003E\u003Ci class=\"fas fa-trash me-2\"\u003E\u003C\u002Fi\u003EDelete\u003C\u002Fbutton\u003E\n              \u003C\u002Fdiv\u003E\n            \u003C\u002Fdiv\u003E\n          \u003C\u002Fdiv\u003E\n        \u003C\u002Fdiv\u003E\n      \u003C\u002Fng-container\u003E\n      \u003C!-- Hosts--\u003E\n      \u003Cng-container *ngIf=\"rootHosts.length || !searchQuery\"\u003E\n        \u003Cdiv class=\"group-title\"\u003E\u003Cspan\u003EHosts\u003C\u002Fspan\u003E\n          \u003Cdiv class=\"d-flex gap-2\"\u003E\n            \u003Cng-container *ngIf=\"!selectionMode\"\u003E\n              \u003Cng-container *ngIf=\"rootHosts.length\"\u003E\n                \u003Cbutton class=\"btn-new\" (click)=\"toggleSelectionMode()\" ngbTooltip=\"Select hosts to connect\" [openDelay]=\"40\" container=\"body\"\u003E\u003Ci class=\"fas fa-check-square me-1\"\u003E\u003C\u002Fi\u003ESelect\u003C\u002Fbutton\u003E\n              \u003C\u002Fng-container\u003E\n              \u003Cbutton class=\"btn-new\" (click)=\"addHost()\"\u003E\u003Ci class=\"fas fa-plus\"\u003E\u003C\u002Fi\u003ENew Host\u003C\u002Fbutton\u003E\n            \u003C\u002Fng-container\u003E\n            \u003Cng-container *ngIf=\"selectionMode\"\u003E\u003Cspan class=\"selection-count\"\u003E{{ selectedHosts.length }} selected\u003C\u002Fspan\u003E\n              \u003Cbutton class=\"btn-new\" (click)=\"selectAll()\"\u003E\u003Ci class=\"fas fa-check-double me-1\"\u003E\u003C\u002Fi\u003EAll\u003C\u002Fbutton\u003E\n              \u003Cbutton class=\"btn-new\" (click)=\"deselectAll()\" *ngIf=\"selectedHosts.length\"\u003E\u003Ci class=\"fas fa-times me-1\"\u003E\u003C\u002Fi\u003ENone\u003C\u002Fbutton\u003E\n              \u003Cbutton class=\"btn-new btn-new--primary\" (click)=\"connectSelected()\" *ngIf=\"selectedHosts.length\" ngbTooltip=\"Open selected in tabs\" [openDelay]=\"40\" container=\"body\"\u003E\u003Ci class=\"fas fa-play-circle me-1\"\u003E\u003C\u002Fi\u003EConnect\u003C\u002Fbutton\u003E\n              \u003Cbutton class=\"btn-new\" (click)=\"bulkEditSelected(selectedHosts)\" *ngIf=\"selectedHosts.length\" ngbTooltip=\"Edit credentials for selected hosts\" [openDelay]=\"40\" container=\"body\"\u003E\u003Ci class=\"fas fa-pencil-alt me-1\"\u003E\u003C\u002Fi\u003EEdit\u003C\u002Fbutton\u003E\n              \u003Cbutton class=\"btn-new btn-new--primary\" (click)=\"openMultiExecView(selectedHosts)\" *ngIf=\"selectedHosts.length\" ngbTooltip=\"Open MultiExec view with selected hosts\" [openDelay]=\"40\" container=\"body\"\u003E\u003Ci class=\"fas fa-broadcast-tower me-1\"\u003E\u003C\u002Fi\u003EMultiExec\u003C\u002Fbutton\u003E\n              \u003Cbutton class=\"btn-new\" (click)=\"toggleSelectionMode()\"\u003E\u003Ci class=\"fas fa-times\"\u003E\u003C\u002Fi\u003ECancel\u003C\u002Fbutton\u003E\n            \u003C\u002Fng-container\u003E\n          \u003C\u002Fdiv\u003E\n        \u003C\u002Fdiv\u003E\n        \u003C!-- Grid--\u003E\n        \u003Cdiv class=\"connection-group\" *ngIf=\"viewMode === 'grid'\"\u003E\n          \u003Cdiv class=\"card\" *ngFor=\"let host of rootHosts\" [class.card--selected]=\"isHostSelected(host)\" [class.card--active]=\"isHostActive(host)\" [class.card--selectable]=\"selectionMode\" [attr.draggable]=\"selectionMode ? null : true\" (dragstart)=\"!selectionMode &amp;&amp; onDragStart(host, $event)\" (dragend)=\"onDragEnd($event)\" [class.drag-over]=\"dragOverHostId === host.id\" (dragover)=\"!selectionMode &amp;&amp; onDragOverHost($event, host.id)\" (dragleave)=\"onDragLeave()\" (drop)=\"!selectionMode &amp;&amp; onDropOnHost(host)\" (click)=\"onHostClick(host, $event)\" (contextmenu)=\"onHostContextMenu(host, $event)\" (dblclick)=\"onHostDoubleClick(host, $event)\"\u003E\n            \u003Clabel class=\"host-checkbox\" *ngIf=\"selectionMode\" (click)=\"$event.stopPropagation()\" (dblclick)=\"$event.stopPropagation()\"\u003E\n              \u003Cinput type=\"checkbox\" [checked]=\"isHostSelected(host)\" (click)=\"toggleHostSelection(host, $event)\"\u003E\n            \u003C\u002Flabel\u003E\n            \u003Cdiv class=\"card-body\"\u003E\n              \u003Cdiv class=\"card-top\"\u003E\u003Cspan class=\"icon\" [style.color]=\"getHostIconColor(host)\"\u003E\u003Ci [class]=\"getHostIcon(host)\"\u003E\u003C\u002Fi\u003E\u003C\u002Fspan\u003E\u003Cspan class=\"group-dot\" *ngIf=\"!selectedGroup &amp;&amp; getHostGroupColor(host)\" [style.background]=\"getHostGroupColor(host)\" [title]=\"getHostGroup(host)?.name\"\u003E\u003C\u002Fspan\u003E\n                \u003Ch6 [title]=\"host.name\"\u003E{{ host.name }}\u003C\u002Fh6\u003E\n              \u003C\u002Fdiv\u003E\n              \u003Cdiv class=\"info-text\"\u003E\n                \u003Cp [title]=\"getHostDescription(host)\"\u003E{{ getHostDescription(host) }}\u003C\u002Fp\u003E\n              \u003C\u002Fdiv\u003E\n            \u003C\u002Fdiv\u003E\u003Cspan class=\"status-dot card-status-dot\" [attr.title]=\"getHostStatus(host) !== 'unknown' ? 'Status: ' + getHostStatus(host) : null\" [ngClass]=\"{'status-online': getHostStatus(host) === 'online', 'status-offline': getHostStatus(host) === 'offline', 'status-checking': getHostStatus(host) === 'checking'}\"\u003E\u003C\u002Fspan\u003E\n            \u003Cdiv class=\"card-options\" ngbDropdown placement=\"bottom-end top-end\" (openChange)=\"submenuKey = null\"\u003E\n              \u003Cbutton class=\"btn-dots\" ngbDropdownToggle title=\"Actions\" aria-label=\"Actions\" (click)=\"$event.stopPropagation()\"\u003E\u003Ci class=\"fas fa-ellipsis-v\"\u003E\u003C\u002Fi\u003E\u003C\u002Fbutton\u003E\n              \u003Cdiv class=\"dropdown-menu\" ngbDropdownMenu\u003E\n                \u003Cbutton class=\"dropdown-item\" ngbDropdownItem (click)=\"connect(host); $event.stopPropagation()\"\u003E\u003Ci class=\"fas fa-play me-2\"\u003E\u003C\u002Fi\u003EConnect\u003C\u002Fbutton\u003E\n                \u003Cdiv class=\"dropdown-divider\"\u003E\u003C\u002Fdiv\u003E\n                \u003Cbutton class=\"dropdown-item\" ngbDropdownItem (click)=\"duplicateHost(host, $event)\"\u003E\u003Ci class=\"fas fa-copy me-2\"\u003E\u003C\u002Fi\u003EDuplicate\u003C\u002Fbutton\u003E\u003Cbutton class=\"dropdown-item\" ngbDropdownItem *ngIf=\"getMoveScope(host).length === 1\" (click)=\"copySshCommands([host]); $event.stopPropagation()\"\u003E\u003Ci class=\"fas fa-terminal me-2\"\u003E\u003C\u002Fi\u003ECopy SSH command\u003C\u002Fbutton\u003E\n                \u003Cbutton class=\"cm-submenu-toggle\" type=\"button\" (click)=\"toggleSubmenu('move:' + host.id, $event)\" [attr.aria-expanded]=\"submenuKey === 'move:' + host.id\"\u003E\u003Ci class=\"fas fa-folder-open me-2\"\u003E\u003C\u002Fi\u003EMove to{{ getMoveScope(host).length \u003E 1 ? ' (' + getMoveScope(host).length + ')' : '' }}\u003Ci class=\"fas cm-submenu-chevron\" [class.fa-chevron-down]=\"submenuKey === 'move:' + host.id\" [class.fa-chevron-right]=\"submenuKey !== 'move:' + host.id\"\u003E\u003C\u002Fi\u003E\u003C\u002Fbutton\u003E\u003Cdiv class=\"cm-submenu\" *ngIf=\"submenuKey === 'move:' + host.id\"\u003E\u003Cbutton class=\"dropdown-item\" ngbDropdownItem *ngFor=\"let g of groupsByName\" [disabled]=\"isMoveTargetCurrent(host, g.id)\" [title]=\"g.name\" (click)=\"moveToGroup(host, g.id, $event)\"\u003E\u003Ci class=\"fas fa-folder me-2\"\u003E\u003C\u002Fi\u003E\u003Cspan class=\"cm-submenu-label\"\u003E{{ g.name }}\u003C\u002Fspan\u003E\u003Ci class=\"fas fa-check ms-auto\" *ngIf=\"isMoveTargetCurrent(host, g.id)\"\u003E\u003C\u002Fi\u003E\u003C\u002Fbutton\u003E\u003Cdiv class=\"cm-submenu-empty\" *ngIf=\"!groupsByName.length\"\u003ENo groups\u003C\u002Fdiv\u003E\u003Cbutton class=\"dropdown-item\" ngbDropdownItem *ngIf=\"canMoveToNoGroup(host)\" (click)=\"moveToGroup(host, null, $event)\"\u003E\u003Ci class=\"fas fa-times-circle me-2\"\u003E\u003C\u002Fi\u003ENo group\u003C\u002Fbutton\u003E\u003C\u002Fdiv\u003E\u003Cbutton class=\"dropdown-item\" ngbDropdownItem (click)=\"editHost(host, $event)\"\u003E\u003Ci class=\"fas fa-pencil-alt me-2\"\u003E\u003C\u002Fi\u003EEdit\u003C\u002Fbutton\u003E\n                \u003Cbutton class=\"dropdown-item text-danger\" ngbDropdownItem (click)=\"deleteHost(host, $event)\"\u003E\u003Ci class=\"fas fa-trash me-2\"\u003E\u003C\u002Fi\u003EDelete\u003C\u002Fbutton\u003E\n              \u003C\u002Fdiv\u003E\n            \u003C\u002Fdiv\u003E\n          \u003C\u002Fdiv\u003E\n        \u003C\u002Fdiv\u003E\n        \u003C!-- List--\u003E\n        \u003Cdiv class=\"list-group\" *ngIf=\"viewMode === 'list'\"\u003E\n          \u003Cdiv class=\"list-item\" *ngFor=\"let host of rootHosts\" [class.list-item--selected]=\"isHostSelected(host)\" [class.list-item--active]=\"isHostActive(host)\" [attr.draggable]=\"selectionMode ? null : true\" (dragstart)=\"!selectionMode &amp;&amp; onDragStart(host, $event)\" (dragend)=\"onDragEnd($event)\" [class.drag-over]=\"dragOverHostId === host.id\" (dragover)=\"!selectionMode &amp;&amp; onDragOverHost($event, host.id)\" (dragleave)=\"onDragLeave()\" (drop)=\"!selectionMode &amp;&amp; onDropOnHost(host)\" (click)=\"onHostClick(host, $event)\" (contextmenu)=\"onHostContextMenu(host, $event)\" (dblclick)=\"onHostDoubleClick(host, $event)\"\u003E\n            \u003Cinput class=\"list-checkbox\" *ngIf=\"selectionMode\" type=\"checkbox\" [checked]=\"isHostSelected(host)\" (click)=\"toggleHostSelection(host, $event)\" (dblclick)=\"$event.stopPropagation()\"\u003E\u003Cspan class=\"status-dot\" [attr.title]=\"getHostStatus(host) !== 'unknown' ? 'Status: ' + getHostStatus(host) : null\" [ngClass]=\"{'status-online': getHostStatus(host) === 'online', 'status-offline': getHostStatus(host) === 'offline', 'status-checking': getHostStatus(host) === 'checking'}\"\u003E\u003C\u002Fspan\u003E\u003Cspan class=\"icon\" [style.color]=\"getHostIconColor(host)\"\u003E\u003Ci [class]=\"getHostIcon(host)\"\u003E\u003C\u002Fi\u003E\u003C\u002Fspan\u003E\n            \u003Cdiv class=\"list-body\"\u003E\u003Cspan class=\"list-title\"\u003E\u003Cspan class=\"group-dot group-dot--inline\" *ngIf=\"!selectedGroup &amp;&amp; getHostGroupColor(host)\" [style.background]=\"getHostGroupColor(host)\" [title]=\"getHostGroup(host)?.name\"\u003E\u003C\u002Fspan\u003E{{ host.name }}\u003C\u002Fspan\u003E\u003Cspan class=\"list-sub\"\u003E{{ getHostDescription(host) }}\u003C\u002Fspan\u003E\u003C\u002Fdiv\u003E\n            \u003Cdiv class=\"card-options\" ngbDropdown placement=\"bottom-end top-end\" (openChange)=\"submenuKey = null\"\u003E\n              \u003Cbutton class=\"btn-dots\" ngbDropdownToggle title=\"Actions\" aria-label=\"Actions\" (click)=\"$event.stopPropagation()\"\u003E\u003Ci class=\"fas fa-ellipsis-v\"\u003E\u003C\u002Fi\u003E\u003C\u002Fbutton\u003E\n              \u003Cdiv class=\"dropdown-menu\" ngbDropdownMenu\u003E\n                \u003Cbutton class=\"dropdown-item\" ngbDropdownItem (click)=\"connect(host); $event.stopPropagation()\"\u003E\u003Ci class=\"fas fa-play me-2\"\u003E\u003C\u002Fi\u003EConnect\u003C\u002Fbutton\u003E\n                \u003Cdiv class=\"dropdown-divider\"\u003E\u003C\u002Fdiv\u003E\n                \u003Cbutton class=\"dropdown-item\" ngbDropdownItem (click)=\"duplicateHost(host, $event)\"\u003E\u003Ci class=\"fas fa-copy me-2\"\u003E\u003C\u002Fi\u003EDuplicate\u003C\u002Fbutton\u003E\u003Cbutton class=\"dropdown-item\" ngbDropdownItem *ngIf=\"getMoveScope(host).length === 1\" (click)=\"copySshCommands([host]); $event.stopPropagation()\"\u003E\u003Ci class=\"fas fa-terminal me-2\"\u003E\u003C\u002Fi\u003ECopy SSH command\u003C\u002Fbutton\u003E\n                \u003Cbutton class=\"cm-submenu-toggle\" type=\"button\" (click)=\"toggleSubmenu('move:' + host.id, $event)\" [attr.aria-expanded]=\"submenuKey === 'move:' + host.id\"\u003E\u003Ci class=\"fas fa-folder-open me-2\"\u003E\u003C\u002Fi\u003EMove to{{ getMoveScope(host).length \u003E 1 ? ' (' + getMoveScope(host).length + ')' : '' }}\u003Ci class=\"fas cm-submenu-chevron\" [class.fa-chevron-down]=\"submenuKey === 'move:' + host.id\" [class.fa-chevron-right]=\"submenuKey !== 'move:' + host.id\"\u003E\u003C\u002Fi\u003E\u003C\u002Fbutton\u003E\u003Cdiv class=\"cm-submenu\" *ngIf=\"submenuKey === 'move:' + host.id\"\u003E\u003Cbutton class=\"dropdown-item\" ngbDropdownItem *ngFor=\"let g of groupsByName\" [disabled]=\"isMoveTargetCurrent(host, g.id)\" [title]=\"g.name\" (click)=\"moveToGroup(host, g.id, $event)\"\u003E\u003Ci class=\"fas fa-folder me-2\"\u003E\u003C\u002Fi\u003E\u003Cspan class=\"cm-submenu-label\"\u003E{{ g.name }}\u003C\u002Fspan\u003E\u003Ci class=\"fas fa-check ms-auto\" *ngIf=\"isMoveTargetCurrent(host, g.id)\"\u003E\u003C\u002Fi\u003E\u003C\u002Fbutton\u003E\u003Cdiv class=\"cm-submenu-empty\" *ngIf=\"!groupsByName.length\"\u003ENo groups\u003C\u002Fdiv\u003E\u003Cbutton class=\"dropdown-item\" ngbDropdownItem *ngIf=\"canMoveToNoGroup(host)\" (click)=\"moveToGroup(host, null, $event)\"\u003E\u003Ci class=\"fas fa-times-circle me-2\"\u003E\u003C\u002Fi\u003ENo group\u003C\u002Fbutton\u003E\u003C\u002Fdiv\u003E\u003Cbutton class=\"dropdown-item\" ngbDropdownItem (click)=\"editHost(host, $event)\"\u003E\u003Ci class=\"fas fa-pencil-alt me-2\"\u003E\u003C\u002Fi\u003EEdit\u003C\u002Fbutton\u003E\n                \u003Cbutton class=\"dropdown-item text-danger\" ngbDropdownItem (click)=\"deleteHost(host, $event)\"\u003E\u003Ci class=\"fas fa-trash me-2\"\u003E\u003C\u002Fi\u003EDelete\u003C\u002Fbutton\u003E\n              \u003C\u002Fdiv\u003E\n            \u003C\u002Fdiv\u003E\n          \u003C\u002Fdiv\u003E\n        \u003C\u002Fdiv\u003E\n      \u003C\u002Fng-container\u003E\n      \u003C!-- Empty--\u003E\n      \u003Cdiv class=\"empty-state\" *ngIf=\"!visibleGroups.length &amp;&amp; !rootHosts.length &amp;&amp; !searchQuery\"\u003E\u003Ci class=\"fas fa-server fa-3x mb-3\"\u003E\u003C\u002Fi\u003E\n        \u003Cp\u003ENo connections yet\u003C\u002Fp\u003E\n        \u003Cdiv class=\"d-flex gap-2 mt-2\"\u003E\n          \u003Cbutton class=\"btn-new\" (click)=\"addGroup()\"\u003E\u003Ci class=\"fas fa-folder-plus me-1\"\u003E\u003C\u002Fi\u003ENew Group\u003C\u002Fbutton\u003E\n          \u003Cbutton class=\"btn-new\" (click)=\"addHost()\"\u003E\u003Ci class=\"fas fa-plus me-1\"\u003E\u003C\u002Fi\u003ENew Host\u003C\u002Fbutton\u003E\n        \u003C\u002Fdiv\u003E\n      \u003C\u002Fdiv\u003E\n    \u003C\u002Fng-container\u003E\n    \u003C!-- GROUP DRILL-DOWN--\u003E\n    \u003Cng-container *ngIf=\"selectedGroup &amp;&amp; !searchQuery\"\u003E\n      \u003Cdiv class=\"group-title\"\u003E\u003Cspan\u003EHosts\u003C\u002Fspan\u003E\n        \u003Cdiv class=\"d-flex gap-2\"\u003E\n          \u003Cng-container *ngIf=\"!selectionMode\"\u003E\n            \u003Cng-container *ngIf=\"groupHosts.length\"\u003E\n              \u003Cbutton class=\"btn-new\" (click)=\"toggleSelectionMode()\" ngbTooltip=\"Select hosts to connect\" [openDelay]=\"40\" container=\"body\"\u003E\u003Ci class=\"fas fa-check-square me-1\"\u003E\u003C\u002Fi\u003ESelect\u003C\u002Fbutton\u003E\n            \u003C\u002Fng-container\u003E\n            \u003Cbutton class=\"btn-new\" (click)=\"addHost(selectedGroup.id)\"\u003E\u003Ci class=\"fas fa-plus\"\u003E\u003C\u002Fi\u003ENew Host\u003C\u002Fbutton\u003E\n          \u003C\u002Fng-container\u003E\n          \u003Cng-container *ngIf=\"selectionMode\"\u003E\u003Cspan class=\"selection-count\"\u003E{{ selectedHosts.length }} selected\u003C\u002Fspan\u003E\n            \u003Cbutton class=\"btn-new\" (click)=\"selectAll()\"\u003E\u003Ci class=\"fas fa-check-double me-1\"\u003E\u003C\u002Fi\u003EAll\u003C\u002Fbutton\u003E\n            \u003Cbutton class=\"btn-new\" (click)=\"deselectAll()\" *ngIf=\"selectedHosts.length\"\u003E\u003Ci class=\"fas fa-times me-1\"\u003E\u003C\u002Fi\u003ENone\u003C\u002Fbutton\u003E\n            \u003Cbutton class=\"btn-new btn-new--primary\" (click)=\"connectSelected()\" *ngIf=\"selectedHosts.length\" ngbTooltip=\"Open selected in tabs\" [openDelay]=\"40\" container=\"body\"\u003E\u003Ci class=\"fas fa-play-circle me-1\"\u003E\u003C\u002Fi\u003EConnect\u003C\u002Fbutton\u003E\n            \u003Cbutton class=\"btn-new\" (click)=\"bulkEditSelected(selectedHosts)\" *ngIf=\"selectedHosts.length\" ngbTooltip=\"Edit credentials for selected hosts\" [openDelay]=\"40\" container=\"body\"\u003E\u003Ci class=\"fas fa-pencil-alt me-1\"\u003E\u003C\u002Fi\u003EEdit\u003C\u002Fbutton\u003E\n              \u003Cbutton class=\"btn-new btn-new--primary\" (click)=\"openMultiExecView(selectedHosts)\" *ngIf=\"selectedHosts.length\" ngbTooltip=\"Open MultiExec view with selected hosts\" [openDelay]=\"40\" container=\"body\"\u003E\u003Ci class=\"fas fa-broadcast-tower me-1\"\u003E\u003C\u002Fi\u003EMultiExec\u003C\u002Fbutton\u003E\n            \u003Cbutton class=\"btn-new\" (click)=\"toggleSelectionMode()\"\u003E\u003Ci class=\"fas fa-times\"\u003E\u003C\u002Fi\u003ECancel\u003C\u002Fbutton\u003E\n          \u003C\u002Fng-container\u003E\n        \u003C\u002Fdiv\u003E\n      \u003C\u002Fdiv\u003E\n      \u003C!-- Grid--\u003E\n      \u003Cdiv class=\"connection-group\" *ngIf=\"viewMode === 'grid'\"\u003E\n        \u003Cdiv class=\"card\" *ngFor=\"let host of groupHosts\" [class.card--selected]=\"isHostSelected(host)\" [class.card--active]=\"isHostActive(host)\" [class.card--selectable]=\"selectionMode\" [attr.draggable]=\"selectionMode ? null : true\" (dragstart)=\"!selectionMode &amp;&amp; onDragStart(host, $event)\" (dragend)=\"onDragEnd($event)\" [class.drag-over]=\"dragOverHostId === host.id\" (dragover)=\"!selectionMode &amp;&amp; onDragOverHost($event, host.id)\" (dragleave)=\"onDragLeave()\" (drop)=\"!selectionMode &amp;&amp; onDropOnHost(host)\" (click)=\"onHostClick(host, $event)\" (contextmenu)=\"onHostContextMenu(host, $event)\" (dblclick)=\"onHostDoubleClick(host, $event)\"\u003E\n          \u003Clabel class=\"host-checkbox\" *ngIf=\"selectionMode\" (click)=\"$event.stopPropagation()\" (dblclick)=\"$event.stopPropagation()\"\u003E\n            \u003Cinput type=\"checkbox\" [checked]=\"isHostSelected(host)\" (click)=\"toggleHostSelection(host, $event)\"\u003E\n          \u003C\u002Flabel\u003E\n          \u003Cdiv class=\"card-body\"\u003E\n            \u003Cdiv class=\"card-top\"\u003E\u003Cspan class=\"icon\" [style.color]=\"getHostIconColor(host)\"\u003E\u003Ci [class]=\"getHostIcon(host)\"\u003E\u003C\u002Fi\u003E\u003C\u002Fspan\u003E\u003Cspan class=\"group-dot\" *ngIf=\"!selectedGroup &amp;&amp; getHostGroupColor(host)\" [style.background]=\"getHostGroupColor(host)\" [title]=\"getHostGroup(host)?.name\"\u003E\u003C\u002Fspan\u003E\n              \u003Ch6 [title]=\"host.name\"\u003E{{ host.name }}\u003C\u002Fh6\u003E\n            \u003C\u002Fdiv\u003E\n            \u003Cdiv class=\"info-text\"\u003E\n              \u003Cp [title]=\"getHostDescription(host)\"\u003E{{ getHostDescription(host) }}\u003C\u002Fp\u003E\n            \u003C\u002Fdiv\u003E\n          \u003C\u002Fdiv\u003E\u003Cspan class=\"status-dot card-status-dot\" [attr.title]=\"getHostStatus(host) !== 'unknown' ? 'Status: ' + getHostStatus(host) : null\" [ngClass]=\"{'status-online': getHostStatus(host) === 'online', 'status-offline': getHostStatus(host) === 'offline', 'status-checking': getHostStatus(host) === 'checking'}\"\u003E\u003C\u002Fspan\u003E\n          \u003Cdiv class=\"card-options\" ngbDropdown placement=\"bottom-end top-end\" (openChange)=\"submenuKey = null\"\u003E\n            \u003Cbutton class=\"btn-dots\" ngbDropdownToggle title=\"Actions\" aria-label=\"Actions\" (click)=\"$event.stopPropagation()\"\u003E\u003Ci class=\"fas fa-ellipsis-v\"\u003E\u003C\u002Fi\u003E\u003C\u002Fbutton\u003E\n            \u003Cdiv class=\"dropdown-menu\" ngbDropdownMenu\u003E\n              \u003Cbutton class=\"dropdown-item\" ngbDropdownItem (click)=\"connect(host); $event.stopPropagation()\"\u003E\u003Ci class=\"fas fa-play me-2\"\u003E\u003C\u002Fi\u003EConnect\u003C\u002Fbutton\u003E\n              \u003Cdiv class=\"dropdown-divider\"\u003E\u003C\u002Fdiv\u003E\n              \u003Cbutton class=\"dropdown-item\" ngbDropdownItem (click)=\"duplicateHost(host, $event)\"\u003E\u003Ci class=\"fas fa-copy me-2\"\u003E\u003C\u002Fi\u003EDuplicate\u003C\u002Fbutton\u003E\u003Cbutton class=\"dropdown-item\" ngbDropdownItem *ngIf=\"getMoveScope(host).length === 1\" (click)=\"copySshCommands([host]); $event.stopPropagation()\"\u003E\u003Ci class=\"fas fa-terminal me-2\"\u003E\u003C\u002Fi\u003ECopy SSH command\u003C\u002Fbutton\u003E\n              \u003Cbutton class=\"cm-submenu-toggle\" type=\"button\" (click)=\"toggleSubmenu('move:' + host.id, $event)\" [attr.aria-expanded]=\"submenuKey === 'move:' + host.id\"\u003E\u003Ci class=\"fas fa-folder-open me-2\"\u003E\u003C\u002Fi\u003EMove to{{ getMoveScope(host).length \u003E 1 ? ' (' + getMoveScope(host).length + ')' : '' }}\u003Ci class=\"fas cm-submenu-chevron\" [class.fa-chevron-down]=\"submenuKey === 'move:' + host.id\" [class.fa-chevron-right]=\"submenuKey !== 'move:' + host.id\"\u003E\u003C\u002Fi\u003E\u003C\u002Fbutton\u003E\u003Cdiv class=\"cm-submenu\" *ngIf=\"submenuKey === 'move:' + host.id\"\u003E\u003Cbutton class=\"dropdown-item\" ngbDropdownItem *ngFor=\"let g of groupsByName\" [disabled]=\"isMoveTargetCurrent(host, g.id)\" [title]=\"g.name\" (click)=\"moveToGroup(host, g.id, $event)\"\u003E\u003Ci class=\"fas fa-folder me-2\"\u003E\u003C\u002Fi\u003E\u003Cspan class=\"cm-submenu-label\"\u003E{{ g.name }}\u003C\u002Fspan\u003E\u003Ci class=\"fas fa-check ms-auto\" *ngIf=\"isMoveTargetCurrent(host, g.id)\"\u003E\u003C\u002Fi\u003E\u003C\u002Fbutton\u003E\u003Cdiv class=\"cm-submenu-empty\" *ngIf=\"!groupsByName.length\"\u003ENo groups\u003C\u002Fdiv\u003E\u003Cbutton class=\"dropdown-item\" ngbDropdownItem *ngIf=\"canMoveToNoGroup(host)\" (click)=\"moveToGroup(host, null, $event)\"\u003E\u003Ci class=\"fas fa-times-circle me-2\"\u003E\u003C\u002Fi\u003ENo group\u003C\u002Fbutton\u003E\u003C\u002Fdiv\u003E\u003Cbutton class=\"dropdown-item\" ngbDropdownItem (click)=\"editHost(host, $event)\"\u003E\u003Ci class=\"fas fa-pencil-alt me-2\"\u003E\u003C\u002Fi\u003EEdit\u003C\u002Fbutton\u003E\n              \u003Cbutton class=\"dropdown-item text-danger\" ngbDropdownItem (click)=\"deleteHost(host, $event)\"\u003E\u003Ci class=\"fas fa-trash me-2\"\u003E\u003C\u002Fi\u003EDelete\u003C\u002Fbutton\u003E\n            \u003C\u002Fdiv\u003E\n          \u003C\u002Fdiv\u003E\n        \u003C\u002Fdiv\u003E\n      \u003C\u002Fdiv\u003E\n      \u003C!-- List--\u003E\n      \u003Cdiv class=\"list-group\" *ngIf=\"viewMode === 'list'\"\u003E\n        \u003Cdiv class=\"list-item\" *ngFor=\"let host of groupHosts\" [class.list-item--selected]=\"isHostSelected(host)\" [class.list-item--active]=\"isHostActive(host)\" [attr.draggable]=\"selectionMode ? null : true\" (dragstart)=\"!selectionMode &amp;&amp; onDragStart(host, $event)\" (dragend)=\"onDragEnd($event)\" [class.drag-over]=\"dragOverHostId === host.id\" (dragover)=\"!selectionMode &amp;&amp; onDragOverHost($event, host.id)\" (dragleave)=\"onDragLeave()\" (drop)=\"!selectionMode &amp;&amp; onDropOnHost(host)\" (click)=\"onHostClick(host, $event)\" (contextmenu)=\"onHostContextMenu(host, $event)\" (dblclick)=\"onHostDoubleClick(host, $event)\"\u003E\n          \u003Cinput class=\"list-checkbox\" *ngIf=\"selectionMode\" type=\"checkbox\" [checked]=\"isHostSelected(host)\" (click)=\"toggleHostSelection(host, $event)\" (dblclick)=\"$event.stopPropagation()\"\u003E\u003Cspan class=\"status-dot\" [attr.title]=\"getHostStatus(host) !== 'unknown' ? 'Status: ' + getHostStatus(host) : null\" [ngClass]=\"{'status-online': getHostStatus(host) === 'online', 'status-offline': getHostStatus(host) === 'offline', 'status-checking': getHostStatus(host) === 'checking'}\"\u003E\u003C\u002Fspan\u003E\u003Cspan class=\"icon\" [style.color]=\"getHostIconColor(host)\"\u003E\u003Ci [class]=\"getHostIcon(host)\"\u003E\u003C\u002Fi\u003E\u003C\u002Fspan\u003E\n          \u003Cdiv class=\"list-body\"\u003E\u003Cspan class=\"list-title\"\u003E\u003Cspan class=\"group-dot group-dot--inline\" *ngIf=\"!selectedGroup &amp;&amp; getHostGroupColor(host)\" [style.background]=\"getHostGroupColor(host)\" [title]=\"getHostGroup(host)?.name\"\u003E\u003C\u002Fspan\u003E{{ host.name }}\u003C\u002Fspan\u003E\u003Cspan class=\"list-sub\"\u003E{{ getHostDescription(host) }}\u003C\u002Fspan\u003E\u003C\u002Fdiv\u003E\n          \u003Cdiv class=\"card-options\" ngbDropdown placement=\"bottom-end top-end\" (openChange)=\"submenuKey = null\"\u003E\n            \u003Cbutton class=\"btn-dots\" ngbDropdownToggle title=\"Actions\" aria-label=\"Actions\" (click)=\"$event.stopPropagation()\"\u003E\u003Ci class=\"fas fa-ellipsis-v\"\u003E\u003C\u002Fi\u003E\u003C\u002Fbutton\u003E\n            \u003Cdiv class=\"dropdown-menu\" ngbDropdownMenu\u003E\n              \u003Cbutton class=\"dropdown-item\" ngbDropdownItem (click)=\"connect(host); $event.stopPropagation()\"\u003E\u003Ci class=\"fas fa-play me-2\"\u003E\u003C\u002Fi\u003EConnect\u003C\u002Fbutton\u003E\n              \u003Cdiv class=\"dropdown-divider\"\u003E\u003C\u002Fdiv\u003E\n              \u003Cbutton class=\"dropdown-item\" ngbDropdownItem (click)=\"duplicateHost(host, $event)\"\u003E\u003Ci class=\"fas fa-copy me-2\"\u003E\u003C\u002Fi\u003EDuplicate\u003C\u002Fbutton\u003E\u003Cbutton class=\"dropdown-item\" ngbDropdownItem *ngIf=\"getMoveScope(host).length === 1\" (click)=\"copySshCommands([host]); $event.stopPropagation()\"\u003E\u003Ci class=\"fas fa-terminal me-2\"\u003E\u003C\u002Fi\u003ECopy SSH command\u003C\u002Fbutton\u003E\n              \u003Cbutton class=\"cm-submenu-toggle\" type=\"button\" (click)=\"toggleSubmenu('move:' + host.id, $event)\" [attr.aria-expanded]=\"submenuKey === 'move:' + host.id\"\u003E\u003Ci class=\"fas fa-folder-open me-2\"\u003E\u003C\u002Fi\u003EMove to{{ getMoveScope(host).length \u003E 1 ? ' (' + getMoveScope(host).length + ')' : '' }}\u003Ci class=\"fas cm-submenu-chevron\" [class.fa-chevron-down]=\"submenuKey === 'move:' + host.id\" [class.fa-chevron-right]=\"submenuKey !== 'move:' + host.id\"\u003E\u003C\u002Fi\u003E\u003C\u002Fbutton\u003E\u003Cdiv class=\"cm-submenu\" *ngIf=\"submenuKey === 'move:' + host.id\"\u003E\u003Cbutton class=\"dropdown-item\" ngbDropdownItem *ngFor=\"let g of groupsByName\" [disabled]=\"isMoveTargetCurrent(host, g.id)\" [title]=\"g.name\" (click)=\"moveToGroup(host, g.id, $event)\"\u003E\u003Ci class=\"fas fa-folder me-2\"\u003E\u003C\u002Fi\u003E\u003Cspan class=\"cm-submenu-label\"\u003E{{ g.name }}\u003C\u002Fspan\u003E\u003Ci class=\"fas fa-check ms-auto\" *ngIf=\"isMoveTargetCurrent(host, g.id)\"\u003E\u003C\u002Fi\u003E\u003C\u002Fbutton\u003E\u003Cdiv class=\"cm-submenu-empty\" *ngIf=\"!groupsByName.length\"\u003ENo groups\u003C\u002Fdiv\u003E\u003Cbutton class=\"dropdown-item\" ngbDropdownItem *ngIf=\"canMoveToNoGroup(host)\" (click)=\"moveToGroup(host, null, $event)\"\u003E\u003Ci class=\"fas fa-times-circle me-2\"\u003E\u003C\u002Fi\u003ENo group\u003C\u002Fbutton\u003E\u003C\u002Fdiv\u003E\u003Cbutton class=\"dropdown-item\" ngbDropdownItem (click)=\"editHost(host, $event)\"\u003E\u003Ci class=\"fas fa-pencil-alt me-2\"\u003E\u003C\u002Fi\u003EEdit\u003C\u002Fbutton\u003E\n              \u003Cbutton class=\"dropdown-item text-danger\" ngbDropdownItem (click)=\"deleteHost(host, $event)\"\u003E\u003Ci class=\"fas fa-trash me-2\"\u003E\u003C\u002Fi\u003EDelete\u003C\u002Fbutton\u003E\n            \u003C\u002Fdiv\u003E\n          \u003C\u002Fdiv\u003E\n        \u003C\u002Fdiv\u003E\n      \u003C\u002Fdiv\u003E\n      \u003Cdiv class=\"empty-state\" *ngIf=\"!groupHosts.length &amp;&amp; !searchQuery\"\u003E\u003Ci class=\"fas fa-server fa-2x mb-2\"\u003E\u003C\u002Fi\u003E\n        \u003Cp\u003ENo hosts in this group\u003C\u002Fp\u003E\n        \u003Cbutton class=\"btn-new mt-2\" (click)=\"addHost(selectedGroup.id)\"\u003E\u003Ci class=\"fas fa-plus me-1\"\u003E\u003C\u002Fi\u003EAdd Host\u003C\u002Fbutton\u003E\n      \u003C\u002Fdiv\u003E\n    \u003C\u002Fng-container\u003E\n  \u003C\u002Fdiv\u003E\n\u003C\u002Fdiv\u003E";;return pug_html;};
-module.exports = template;
 
 /***/ },
 
@@ -644,140 +28,67 @@ module.exports = template;
   \********************************/
 (module) {
 
-"use strict";
 module.exports = __WEBPACK_EXTERNAL_MODULE__860__;
 
 /***/ },
 
-/***/ 947
-/*!*********************!*\
-  !*** external "fs" ***!
-  \*********************/
+/***/ 182
+/*!*********************************!*\
+  !*** external "@angular/forms" ***!
+  \*********************************/
 (module) {
 
-"use strict";
-if(typeof __WEBPACK_EXTERNAL_MODULE__947__ === 'undefined') { var e = new Error("Cannot find module 'fs'"); e.code = 'MODULE_NOT_FOUND'; throw e; }
-
-module.exports = __WEBPACK_EXTERNAL_MODULE__947__;
+module.exports = __WEBPACK_EXTERNAL_MODULE__182__;
 
 /***/ },
 
-/***/ 975
-/*!******************************************************!*\
-  !*** ../node_modules/css-loader/dist/runtime/api.js ***!
-  \******************************************************/
+/***/ 765
+/*!*********************************************!*\
+  !*** external "@ng-bootstrap/ng-bootstrap" ***!
+  \*********************************************/
 (module) {
 
-"use strict";
+module.exports = __WEBPACK_EXTERNAL_MODULE__765__;
 
+/***/ },
 
-/*
-  MIT License http://www.opensource.org/licenses/mit-license.php
-  Author Tobias Koppers @sokra
-*/
-module.exports = function (cssWithMappingToString) {
-  var list = [];
+/***/ 403
+/*!**********************!*\
+  !*** external "net" ***!
+  \**********************/
+(module) {
 
-  // return the list of modules as css string
-  list.toString = function toString() {
-    return this.map(function (item) {
-      var content = "";
-      var needLayer = typeof item[5] !== "undefined";
-      if (item[4]) {
-        content += "@supports (".concat(item[4], ") {");
-      }
-      if (item[2]) {
-        content += "@media ".concat(item[2], " {");
-      }
-      if (needLayer) {
-        content += "@layer".concat(item[5].length > 0 ? " ".concat(item[5]) : "", " {");
-      }
-      content += cssWithMappingToString(item);
-      if (needLayer) {
-        content += "}";
-      }
-      if (item[2]) {
-        content += "}";
-      }
-      if (item[4]) {
-        content += "}";
-      }
-      return content;
-    }).join("");
-  };
+if(typeof __WEBPACK_EXTERNAL_MODULE__403__ === 'undefined') { const e = new Error("Cannot find module 'net'"); e.code = 'MODULE_NOT_FOUND'; throw e; }
 
-  // import a list of modules into the list
-  list.i = function i(modules, media, dedupe, supports, layer) {
-    if (typeof modules === "string") {
-      modules = [[null, modules, undefined]];
-    }
-    var alreadyImportedModules = {};
-    if (dedupe) {
-      for (var k = 0; k < this.length; k++) {
-        var id = this[k][0];
-        if (id != null) {
-          alreadyImportedModules[id] = true;
-        }
-      }
-    }
-    for (var _k = 0; _k < modules.length; _k++) {
-      var item = [].concat(modules[_k]);
-      if (dedupe && alreadyImportedModules[item[0]]) {
-        continue;
-      }
-      if (typeof layer !== "undefined") {
-        if (typeof item[5] === "undefined") {
-          item[5] = layer;
-        } else {
-          item[1] = "@layer".concat(item[5].length > 0 ? " ".concat(item[5]) : "", " {").concat(item[1], "}");
-          item[5] = layer;
-        }
-      }
-      if (media) {
-        if (!item[2]) {
-          item[2] = media;
-        } else {
-          item[1] = "@media ".concat(item[2], " {").concat(item[1], "}");
-          item[2] = media;
-        }
-      }
-      if (supports) {
-        if (!item[4]) {
-          item[4] = "".concat(supports);
-        } else {
-          item[1] = "@supports (".concat(item[4], ") {").concat(item[1], "}");
-          item[4] = supports;
-        }
-      }
-      list.push(item);
-    }
-  };
-  return list;
-};
+module.exports = __WEBPACK_EXTERNAL_MODULE__403__;
+
+/***/ },
+
+/***/ 650
+/*!*****************************!*\
+  !*** external "tabby-core" ***!
+  \*****************************/
+(module) {
+
+module.exports = __WEBPACK_EXTERNAL_MODULE__650__;
 
 /***/ }
 
 /******/ 	});
 /************************************************************************/
 /******/ 	// The module cache
-/******/ 	var __webpack_module_cache__ = {};
+/******/ 	const __webpack_module_cache__ = {};
 /******/ 	
 /******/ 	// The require function
 /******/ 	function __webpack_require__(moduleId) {
 /******/ 		// Check if module is in cache
-/******/ 		var cachedModule = __webpack_module_cache__[moduleId];
+/******/ 		const cachedModule = __webpack_module_cache__[moduleId];
 /******/ 		if (cachedModule !== undefined) {
 /******/ 			return cachedModule.exports;
 /******/ 		}
-/******/ 		// Check if module exists (development only)
-/******/ 		if (__webpack_modules__[moduleId] === undefined) {
-/******/ 			var e = new Error("Cannot find module '" + moduleId + "'");
-/******/ 			e.code = 'MODULE_NOT_FOUND';
-/******/ 			throw e;
-/******/ 		}
 /******/ 		// Create a new module (and put it into the cache)
-/******/ 		var module = __webpack_module_cache__[moduleId] = {
-/******/ 			id: moduleId,
+/******/ 		const module = __webpack_module_cache__[moduleId] = {
+/******/ 			// no module.id needed
 /******/ 			// no module.loaded needed
 /******/ 			exports: {}
 /******/ 		};
@@ -791,52 +102,55 @@ module.exports = function (cssWithMappingToString) {
 /******/ 	
 /************************************************************************/
 /******/ 	/* webpack/runtime/compat get default export */
-/******/ 	(() => {
-/******/ 		// getDefaultExport function for compatibility with non-harmony modules
-/******/ 		__webpack_require__.n = (module) => {
-/******/ 			var getter = module && module.__esModule ?
-/******/ 				() => (module['default']) :
-/******/ 				() => (module);
-/******/ 			__webpack_require__.d(getter, { a: getter });
-/******/ 			return getter;
+/******/ 	// getDefaultExport function for compatibility with non-harmony modules
+/******/ 	__webpack_require__.n = (module) => {
+/******/ 		const getter = module && module.__esModule ?
+/******/ 			() => (module['default']) :
+/******/ 			() => (module);
+/******/ 		__webpack_require__.d(getter, { a: getter });
+/******/ 		return getter;
+/******/ 	};
+/******/ 	
+/******/ 	/* webpack/runtime/concatenation wrap */
+/******/ 	// wrap a concatenated module body as a lazy, memoized accessor; mod is
+/******/ 	// set before the body runs so re-entrant calls (require cycles) observe
+/******/ 	// the partial exports like Node.js
+/******/ 	__webpack_require__.cw = (body) => {
+/******/ 		var mod;
+/******/ 		return () => {
+/******/ 			if (body) {
+/******/ 				var fn = body;
+/******/ 				body = 0;
+/******/ 				mod = { exports: {} };
+/******/ 				fn.call(mod.exports, mod, mod.exports);
+/******/ 			}
+/******/ 			return mod.exports;
 /******/ 		};
-/******/ 	})();
+/******/ 	};
 /******/ 	
 /******/ 	/* webpack/runtime/define property getters */
-/******/ 	(() => {
-/******/ 		// define getter functions for harmony exports
-/******/ 		__webpack_require__.d = (exports, definition) => {
-/******/ 			for(var key in definition) {
-/******/ 				if(__webpack_require__.o(definition, key) && !__webpack_require__.o(exports, key)) {
-/******/ 					Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
-/******/ 				}
+/******/ 	// define getter/value functions for harmony exports
+/******/ 	__webpack_require__.d = (exports, definition) => {
+/******/ 		for(var key in definition) {
+/******/ 			if(__webpack_require__.o(definition, key) && !__webpack_require__.o(exports, key)) {
+/******/ 				Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
 /******/ 			}
-/******/ 		};
-/******/ 	})();
+/******/ 		}
+/******/ 	};
 /******/ 	
 /******/ 	/* webpack/runtime/hasOwnProperty shorthand */
-/******/ 	(() => {
-/******/ 		__webpack_require__.o = (obj, prop) => (Object.prototype.hasOwnProperty.call(obj, prop))
-/******/ 	})();
+/******/ 	__webpack_require__.o = (obj, prop) => (Object.prototype.hasOwnProperty.call(obj, prop));
 /******/ 	
 /******/ 	/* webpack/runtime/make namespace object */
-/******/ 	(() => {
-/******/ 		// define __esModule on exports
-/******/ 		__webpack_require__.r = (exports) => {
-/******/ 			if(typeof Symbol !== 'undefined' && Symbol.toStringTag) {
-/******/ 				Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
-/******/ 			}
-/******/ 			Object.defineProperty(exports, '__esModule', { value: true });
-/******/ 		};
-/******/ 	})();
+/******/ 	// define __esModule on exports
+/******/ 	__webpack_require__.r = (exports) => {
+/******/ 		Object.defineProperties(exports, { [Symbol.toStringTag]: { value: 'Module' }, __esModule: { value: true } });
+/******/ 	};
 /******/ 	
 /************************************************************************/
-var __webpack_exports__ = {};
-// This entry needs to be wrapped in an IIFE because it needs to be in strict mode.
-(() => {
-"use strict";
+let __webpack_exports__ = {};
 /*!***********************************!*\
-  !*** ./src/index.ts + 14 modules ***!
+  !*** ./src/index.ts + 25 modules ***!
   \***********************************/
 // ESM COMPAT FLAG
 __webpack_require__.r(__webpack_exports__);
@@ -844,10 +158,58 @@ __webpack_require__.r(__webpack_exports__);
 // EXPORTS
 __webpack_require__.d(__webpack_exports__, {
   ConnectionManagerService: () => (/* reexport */ ConnectionManagerService),
-  "default": () => (/* binding */ src)
+  "default": () => (/* binding */ src),
+  normalizeTags: () => (/* reexport */ normalizeTags)
 });
 
-;// ./node_modules/tslib/tslib.es6.js
+// MODULE: ./src/components/connectionPanel.component.scss
+var components_connectionPanel_component_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
+const __WEBPACK_NAMESPACE_OBJECT__ = ":host{display:flex;flex:auto;flex-direction:column;height:100%;width:100%;min-width:0;overflow:hidden}.content{display:flex;flex-direction:column;height:100%;padding:1.5rem 2rem;overflow:hidden;width:100%;box-sizing:border-box}.header-section{flex-shrink:0;width:100%;margin-bottom:.5rem}.header-section .header-top{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between;margin-bottom:.75rem}.header-section .header-left{display:flex;align-items:center;gap:.5rem}.header-section .header-right{display:flex;flex-wrap:wrap;align-items:center;gap:4px}.header-section h3{font-size:1.5rem;font-weight:800;color:var(--bs-body-color);margin:0}.header-section .search-wrap{position:relative;display:flex;align-items:center}.header-section .search-clear{position:absolute;right:12px;background:none;border:none;color:color-mix(in srgb, var(--bs-body-color) 80%, transparent);cursor:pointer;font-size:12px;padding:4px}.header-section .search-clear:hover{color:var(--bs-body-color)}.header-section .form-control{border-radius:8px;padding:.75rem 1.25rem;transition:all .3s;background:color-mix(in srgb, var(--bs-body-color) 8%, transparent);border-color:color-mix(in srgb, var(--bs-body-color) 45%, transparent);color:var(--bs-body-color)}.header-section .form-control:focus{border-color:var(--bs-primary);box-shadow:0 0 0 .2rem rgba(var(--bs-primary-rgb), 0.15)}.header-section .form-control::placeholder{color:color-mix(in srgb, var(--bs-body-color) 80%, transparent)}.back-btn{width:32px;height:32px;border:none;background:color-mix(in srgb, var(--bs-body-color) 8%, transparent);border-radius:6px;color:var(--bs-body-color);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px}.back-btn:hover{background:color-mix(in srgb, var(--bs-body-color) 16%, transparent)}.view-btn{width:32px;height:32px;border:1px solid color-mix(in srgb, var(--bs-body-color) 45%, transparent);background:color-mix(in srgb, var(--bs-body-color) 8%, transparent);border-radius:6px;color:var(--bs-body-color);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;transition:all .15s}.view-btn.active{background:var(--bs-primary);border-color:var(--bs-primary);color:var(--theme-primary-fg, var(--bs-white))}.view-btn:not(.active):hover{background:color-mix(in srgb, var(--bs-body-color) 16%, transparent);border-color:rgba(var(--bs-primary-rgb), 0.45);color:var(--bs-primary)}.view-btn:focus-visible,.btn-new:focus-visible,.btn-dots:focus-visible,.back-btn:focus-visible{outline:2px solid var(--bs-primary);outline-offset:1px}.scroll-container{flex-grow:1;flex-shrink:1;overflow-y:auto;overflow-x:hidden;margin-top:1rem;padding-right:8px}.scroll-container::-webkit-scrollbar{width:6px}.scroll-container::-webkit-scrollbar-thumb{background:color-mix(in srgb, var(--bs-body-color) 35%, transparent);border-radius:10px}.group-title{position:sticky;top:0;z-index:5;display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;justify-content:space-between;font-size:1.2rem;font-weight:700;color:var(--bs-body-color);background:var(--bs-body-bg);padding-bottom:.5rem;border-bottom:2px solid color-mix(in srgb, var(--bs-body-color) 45%, transparent);margin-bottom:1rem}.btn-new{display:flex;align-items:center;gap:6px;padding:5px 12px;background:color-mix(in srgb, var(--bs-body-color) 8%, transparent);border:1px solid color-mix(in srgb, var(--bs-body-color) 45%, transparent);border-radius:6px;font-size:.8rem;font-weight:650;color:var(--bs-body-color);cursor:pointer;transition:all .15s;white-space:nowrap;box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--bs-body-color) 4%, transparent)}.btn-new i{font-size:.75rem;color:inherit}.btn-new:hover{background:var(--bs-primary);border-color:var(--bs-primary);color:var(--theme-primary-fg, var(--bs-white));box-shadow:0 0 0 2px rgba(var(--bs-primary-rgb), 0.18)}.connection-group{display:grid;gap:12px;margin-bottom:2.5rem;grid-template-columns:repeat(auto-fill, minmax(min(280px, 100%), 1fr))}@media(max-width: 400px){.connection-group{grid-template-columns:1fr}}.connection-group--recent{max-height:90px;overflow:hidden}.card{position:relative;overflow:visible;z-index:1;height:90px;box-sizing:border-box;width:100%;border:1px solid color-mix(in srgb, var(--bs-body-color) 45%, transparent);border-radius:8px;background:color-mix(in srgb, var(--bs-body-color) 5%, var(--bs-body-bg));cursor:pointer;transition:background .15s,border-color .15s}.card:hover,.card.show{background-color:color-mix(in srgb, var(--bs-body-color) 12%, transparent);border-color:var(--bs-primary)}.card:focus-visible,.list-item:focus-visible{outline:2px solid var(--bs-primary);outline-offset:1px}.card:hover .btn-dots,.card.show .btn-dots{opacity:1}.card:has(.show){z-index:100}.card .card-body{padding:1rem .75rem;height:100%;display:flex;flex-direction:column;justify-content:space-between}.card .card-top{display:flex;align-items:center;gap:8px;min-width:0}.card .icon{width:1.25rem;height:1.25rem;display:inline-flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;color:color-mix(in srgb, var(--bs-body-color) 80%, transparent)}.card h6{font-size:1.1rem;font-weight:600;margin:0;padding-right:28px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--bs-body-color)}.card .info-text p{font-size:.85rem;margin:0;color:var(--bs-body-color);opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card .card-options{position:absolute;top:.4rem;right:.4rem;z-index:5}.list-group{display:flex;flex-direction:column;gap:2px;margin-bottom:2.5rem;border-radius:0;border:none}.list-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;cursor:pointer;position:relative;transition:background .1s}.list-item:hover{background:color-mix(in srgb, var(--bs-body-color) 12%, transparent)}.list-item:hover .btn-dots{opacity:1}.list-item .icon{width:1.25rem;height:1.25rem;display:inline-flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;color:color-mix(in srgb, var(--bs-body-color) 80%, transparent)}.list-item .list-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.list-item .list-title{font-size:1rem;font-weight:600;color:var(--bs-body-color);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.list-item .list-sub{font-size:.8rem;color:var(--bs-body-color);opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.list-item .card-options{position:relative;flex-shrink:0}.list-group-tag{display:inline-flex;align-items:center;margin-top:3px;font-size:.75rem;color:var(--bs-primary);opacity:.8;cursor:pointer}.list-group-tag:hover{opacity:1;text-decoration:underline}.btn-dots{width:28px;height:28px;border:1px solid color-mix(in srgb, var(--bs-body-color) 45%, transparent);background:color-mix(in srgb, var(--bs-body-color) 8%, transparent);border-radius:5px;color:var(--bs-body-color);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px;opacity:1;transition:opacity .15s,background .15s,border-color .15s,color .15s}.btn-dots:hover,.btn-dots[aria-expanded=true]{background:color-mix(in srgb, var(--bs-body-color) 16%, transparent);border-color:rgba(var(--bs-primary-rgb), 0.55);color:var(--bs-primary);opacity:1 !important}::ng-deep .dropdown-menu{z-index:1050;box-shadow:0 5px 15px rgba(0,0,0,.2);border:none;min-width:120px}.cm-submenu-toggle{display:flex;align-items:center;width:100%;padding:var(--bs-dropdown-item-padding-y) var(--bs-dropdown-item-padding-x);border:0;background:rgba(0,0,0,0);color:var(--bs-dropdown-link-color);text-align:start;white-space:nowrap;cursor:pointer}.cm-submenu-toggle:hover,.cm-submenu-toggle[aria-expanded=true]{background:var(--bs-dropdown-link-hover-bg);color:var(--bs-dropdown-link-hover-color)}.cm-submenu-toggle:focus-visible{outline:2px solid var(--bs-primary);outline-offset:-2px}.cm-submenu-chevron{margin-left:auto;padding-left:12px;font-size:.7em}.cm-submenu{max-height:min(240px,40vh);overflow-y:auto;padding-left:12px;border-left:2px solid color-mix(in srgb, var(--bs-body-color) 20%, transparent);margin-left:12px}.cm-submenu .dropdown-item{display:flex;align-items:center;max-width:260px}.cm-submenu-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.cm-submenu-empty{padding:4px 12px;font-size:.85rem;color:color-mix(in srgb, var(--bs-body-color) 80%, transparent)}.group-dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex-shrink:0}.group-dot--inline{margin-right:6px;vertical-align:middle;position:relative;top:-1px}.cm-color-row{display:grid;grid-template-columns:repeat(5, 22px);gap:8px;padding:6px 12px 8px 26px}.cm-swatch{width:22px;height:22px;padding:0;border-radius:50%;border:2px solid rgba(0,0,0,0);display:inline-flex;align-items:center;justify-content:center;font-size:.6rem;color:var(--bs-body-bg);cursor:pointer;box-shadow:0 0 0 1px color-mix(in srgb, var(--bs-body-color) 30%, transparent);transition:box-shadow .15s}.cm-swatch:hover{box-shadow:0 0 0 2px color-mix(in srgb, var(--bs-body-color) 60%, transparent)}.cm-swatch--on{border-color:var(--bs-dropdown-bg, var(--bs-body-bg));box-shadow:0 0 0 2px var(--bs-body-color)}.cm-swatch:focus-visible{outline:2px solid var(--bs-primary);outline-offset:2px}.cm-swatch--none{background:rgba(0,0,0,0);color:color-mix(in srgb, var(--bs-body-color) 80%, transparent)}.empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3rem 1rem;color:color-mix(in srgb, var(--bs-body-color) 80%, transparent);text-align:center}.header-divider{width:1px;height:20px;background:color-mix(in srgb, var(--bs-body-color) 45%, transparent);margin:0 2px}.status-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;background:rgba(0,0,0,0)}.status-dot.status-online{background:var(--bs-success)}.status-dot.status-offline{background:var(--bs-danger)}.status-dot.status-checking{background:color-mix(in srgb, var(--bs-warning) 55%, var(--bs-body-color));animation:status-pulse 1s ease-in-out infinite}.card-status-dot{position:absolute;bottom:7px;left:9px}@keyframes status-pulse{0%,100%{opacity:1}50%{opacity:.3}}[draggable=true]{cursor:grab}[draggable=true]:active{cursor:grabbing}.card.drag-over,.list-item.drag-over{border-color:var(--bs-primary) !important;background:rgba(var(--bs-primary-rgb), 0.12) !important}.list-item.keyboard-selected{background:color-mix(in srgb, var(--bs-body-color) 12%, transparent);outline:1px solid var(--bs-primary);outline-offset:-1px}.connection-group--recent-list{max-height:90px;overflow:hidden;margin-bottom:1.5rem}.connection-group--recent.connection-group--expanded,.connection-group--recent-list.connection-group--expanded{max-height:none}.card--selectable{cursor:pointer !important;-webkit-user-select:none;user-select:none}.card--selected{border-color:var(--bs-primary) !important;background:rgba(var(--bs-primary-rgb), 0.15) !important}.list-item--selected{background:rgba(var(--bs-primary-rgb), 0.15) !important;outline:1px solid var(--bs-primary);outline-offset:-1px}.card--active{box-shadow:inset 3px 0 0 var(--bs-primary),0 0 0 1px rgba(var(--bs-primary-rgb), 0.25)}.list-item--active{box-shadow:inset 3px 0 0 var(--bs-primary)}.card--selected:hover,.list-item--selected:hover{background:rgba(var(--bs-primary-rgb), 0.22) !important}.host-context-menu{position:fixed;display:block;z-index:2000;min-width:190px;padding:6px 0;background:var(--bs-body-bg);color:var(--bs-body-color);border:1px solid color-mix(in srgb, var(--bs-body-color) 30%, transparent);border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.35);user-select:none}.host-context-menu .dropdown-item{display:flex;align-items:center;width:100%;gap:2px;padding:7px 12px;border:0;background:rgba(0,0,0,0);color:inherit;text-align:left;font-size:.86rem}.host-context-menu .dropdown-item:hover{background:color-mix(in srgb, var(--bs-body-color) 12%, transparent)}.host-context-menu .dropdown-divider{height:1px;margin:5px 0;background:color-mix(in srgb, var(--bs-body-color) 20%, transparent)}.host-checkbox{position:absolute;top:6px;left:8px;z-index:10;cursor:pointer;margin:0}.host-checkbox input[type=checkbox]{width:16px;height:16px;cursor:pointer;accent-color:var(--bs-primary)}.list-checkbox{width:16px;height:16px;flex-shrink:0;cursor:pointer;accent-color:var(--bs-primary)}.selection-count{font-size:.85rem;color:color-mix(in srgb, var(--bs-body-color) 80%, transparent);align-self:center;white-space:nowrap}.multiexec-bar{flex-shrink:0;border-top:1px solid color-mix(in srgb, var(--bs-body-color) 20%, transparent);padding:10px 0 0 0;margin-top:4px}.multiexec-bar .multiexec-header{display:flex;align-items:center;font-size:.8rem;font-weight:700;color:color-mix(in srgb, var(--bs-body-color) 80%, transparent);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}.multiexec-bar .multiexec-target-count{font-weight:400;text-transform:none;letter-spacing:0}.multiexec-bar .multiexec-targets{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}.multiexec-bar .multiexec-chip{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:100px;font-size:.78rem;font-weight:600;border:1px solid color-mix(in srgb, var(--bs-body-color) 45%, transparent);background:color-mix(in srgb, var(--bs-body-color) 8%, transparent);color:var(--bs-body-color);cursor:pointer;transition:all .15s;-webkit-user-select:none;user-select:none;opacity:.85}.multiexec-bar .multiexec-chip i{font-size:.65rem}.multiexec-bar .multiexec-chip.active{border-color:var(--bs-primary);background:rgba(var(--bs-primary-rgb), 0.18);color:var(--bs-body-color)}.multiexec-bar .multiexec-chip:hover:not(.active){border-color:color-mix(in srgb, var(--bs-body-color) 70%, transparent);color:var(--bs-body-color);opacity:1}.multiexec-bar .multiexec-empty{font-size:.8rem;color:color-mix(in srgb, var(--bs-body-color) 80%, transparent);font-style:italic;padding:4px 0 8px}.multiexec-bar .multiexec-input-row{display:flex;gap:8px}.multiexec-bar .multiexec-input-row .form-control{font-size:.85rem;padding:6px 12px;background:color-mix(in srgb, var(--bs-body-color) 8%, transparent);border-color:color-mix(in srgb, var(--bs-body-color) 45%, transparent);color:var(--bs-body-color);border-radius:6px}.multiexec-bar .multiexec-input-row .form-control:focus{border-color:var(--bs-primary);box-shadow:0 0 0 .15rem rgba(var(--bs-primary-rgb), 0.2)}.multiexec-bar .multiexec-input-row .form-control::placeholder{color:color-mix(in srgb, var(--bs-body-color) 80%, transparent)}.multiexec-bar .btn-send{flex-shrink:0;padding:6px 14px;background:var(--bs-primary);border:none;border-radius:6px;color:var(--theme-primary-fg, var(--bs-white));font-size:.82rem;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:5px;white-space:nowrap;transition:opacity .15s}.multiexec-bar .btn-send:hover:not(:disabled){opacity:.85}.multiexec-bar .btn-send:disabled{opacity:.4;cursor:default}.btn-new--primary{background:var(--bs-primary) !important;border-color:var(--bs-primary) !important;color:var(--theme-primary-fg, var(--bs-white)) !important}.btn-new--primary:hover{opacity:.85}.search-suggestions{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:1000;background:var(--bs-body-bg);border:1px solid color-mix(in srgb, var(--bs-body-color) 25%, transparent);border-radius:10px;box-shadow:0 8px 32px rgba(0,0,0,.35),0 2px 8px rgba(0,0,0,.2);overflow:hidden;will-change:opacity,transform;animation:suggestions-in .12s ease-out}.search-suggestions .suggestions-header{display:flex;align-items:center;gap:7px;padding:8px 12px 6px;font-size:.72rem;color:color-mix(in srgb, var(--bs-body-color) 80%, transparent);border-bottom:1px solid color-mix(in srgb, var(--bs-body-color) 15%, transparent)}.search-suggestions .suggestions-header .suggestions-trigger{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;background:var(--bs-primary);color:var(--theme-primary-fg, var(--bs-white));border-radius:3px;font-size:.7rem;font-weight:700;flex-shrink:0;line-height:1}.search-suggestions .suggestions-section-label{padding:6px 12px 2px;font-size:.63rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:color-mix(in srgb, var(--bs-body-color) 80%, transparent)}.search-suggestions .suggestion-item{display:flex;align-items:center;gap:10px;padding:7px 12px;cursor:pointer;border-left:2px solid rgba(0,0,0,0);transition:background .1s,border-color .1s}.search-suggestions .suggestion-item:hover{background:color-mix(in srgb, var(--bs-body-color) 12%, transparent)}.search-suggestions .suggestion-item.active{background:rgba(var(--bs-primary-rgb), 0.1);border-left-color:var(--bs-primary)}.search-suggestions .suggestion-item.active .suggestion-label{color:var(--bs-primary)}.search-suggestions .suggestion-item .suggestion-icon{width:18px;text-align:center;flex-shrink:0;font-size:.78rem;color:color-mix(in srgb, var(--bs-body-color) 80%, transparent)}.search-suggestions .suggestion-item .suggestion-body{flex:1;min-width:0;display:flex;align-items:baseline;gap:10px}.search-suggestions .suggestion-item .suggestion-label{font-family:\"Cascadia Code\",\"Fira Code\",\"Consolas\",monospace;font-size:.82rem;font-weight:600;color:var(--bs-body-color);white-space:nowrap;transition:color .1s}.search-suggestions .suggestion-item .suggestion-hint{font-size:.74rem;color:color-mix(in srgb, var(--bs-body-color) 80%, transparent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.search-suggestions .suggestions-footer{display:flex;align-items:center;gap:5px;padding:5px 12px 6px;border-top:1px solid color-mix(in srgb, var(--bs-body-color) 15%, transparent);font-size:.67rem;color:color-mix(in srgb, var(--bs-body-color) 80%, transparent)}.search-suggestions .suggestions-footer kbd{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:16px;padding:0 4px;background:color-mix(in srgb, var(--bs-body-color) 8%, transparent);border:1px solid color-mix(in srgb, var(--bs-body-color) 30%, transparent);border-radius:3px;font-size:.64rem;font-family:inherit;color:var(--bs-body-color);line-height:1}.search-suggestions .suggestions-footer span{margin-right:6px}@keyframes suggestions-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}.home-compact .connection-group{display:grid;grid-template-columns:repeat(auto-fill, minmax(min(var(--home-card-width, 180px), 100%), 1fr));align-items:stretch;gap:8px}.home-compact .connection-group>.card{width:100%;min-width:0;max-width:100%;height:auto;min-height:76px}.home-compact .card .card-body{height:auto;padding:10px 12px 18px;gap:10px;min-width:0}.home-compact .card .card-top{padding-right:30px}.home-compact .card h6{padding-right:0;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;font-size:1rem}.home-compact .card .info-text p{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}.home-compact .connection-group--recent{max-height:none;overflow:visible}.connection-group>.card{height:auto;min-height:90px}.connection-group--recent{max-height:none;grid-template-rows:auto;grid-auto-rows:0;row-gap:0}.connection-group--recent.connection-group--expanded{grid-auto-rows:auto;row-gap:12px}.home-compact .connection-group--recent{grid-auto-rows:auto;row-gap:8px}.connection-group--recent-list{max-height:none}.host-tags{display:flex;flex-wrap:wrap;gap:4px;min-width:0}.card .host-tags{margin:6px 0 2px;padding-right:28px}.list-item .host-tags{margin-top:3px}.host-tag{display:inline-flex;align-items:center;gap:3px;max-width:100%;padding:0 6px;border-radius:100px;border:1px solid color-mix(in srgb, var(--bs-body-color) 35%, transparent);background:color-mix(in srgb, var(--bs-body-color) 8%, transparent);color:color-mix(in srgb, var(--bs-body-color) 85%, transparent);font-size:.7rem;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.host-tag i{font-size:.6rem;opacity:.8}.host-tag--group{border-style:dashed;background:rgba(0,0,0,0)}.host-tag--match{border-color:var(--bs-primary);color:var(--bs-body-color);background:rgba(var(--bs-primary-rgb), 0.18)}.suggestion-count{margin-left:auto;font-size:.75rem;opacity:.7;white-space:nowrap}";
+module.exports = __WEBPACK_NAMESPACE_OBJECT__;
+});
+
+// MODULE: ./src/components/hostEditor.component.scss
+var components_hostEditor_component_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
+const __WEBPACK_NAMESPACE_OBJECT__ = ".modal-body{padding:20px}.modal-body .form-label{font-size:12px;font-weight:600;margin-bottom:4px}.jump-chain{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid color-mix(in srgb, var(--bs-body-color) 25%, transparent);border-radius:6px;background:color-mix(in srgb, var(--bs-body-color) 8%, transparent);font-size:12px;color:color-mix(in srgb, var(--bs-body-color) 80%, transparent)}.jump-chain span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.jump-chain i{font-size:11px;color:var(--bs-primary);flex-shrink:0}.jump-chain{flex-wrap:wrap}.jump-chain .jump-chain-target{color:var(--bs-body-color);font-weight:600}.jump-chain .jump-chain-hop--inline{font-style:italic}.jump-hop{border:1px solid color-mix(in srgb, var(--bs-body-color) 20%, transparent);border-radius:6px;padding:8px 10px;margin-bottom:6px}.jump-hop-head{display:flex;align-items:center;gap:8px}.jump-hop-num{flex:0 0 auto;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:var(--bs-primary);color:var(--theme-primary-fg, var(--bs-white))}.jump-hop-mode{flex:0 0 170px;width:170px}.jump-hop-host{flex:1 1 auto;min-width:0}.jump-hop-spacer{flex:1 1 auto}.jump-hop-actions{flex:0 0 auto}.jump-chain .jump-chain-you{opacity:.8}.jump-chain .jump-chain-hop--inherited{opacity:.55}.jump-hint{font-weight:400;color:color-mix(in srgb, var(--bs-body-color) 70%, transparent)}";
+module.exports = __WEBPACK_NAMESPACE_OBJECT__;
+});
+
+// MODULE: ./src/components/multiExecTab.component.scss
+var components_multiExecTab_component_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
+const __WEBPACK_NAMESPACE_OBJECT__ = ":host{display:flex;flex-direction:column;height:100%;min-height:0;overflow:hidden;background:var(--bs-body-bg)}.me-layout{display:flex;flex-direction:column;height:100%;min-height:0;overflow:hidden;position:relative}.me-layout--drag-over{outline:2px dashed var(--bs-primary);outline-offset:-3px}.me-drag-overlay{position:absolute;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:rgba(var(--bs-primary-rgb), 0.15);border:2px dashed var(--bs-primary);font-size:1.1rem;font-weight:600;color:var(--bs-primary);pointer-events:none}.me-drop-hint,.me-loading{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;color:color-mix(in srgb, var(--bs-body-color) 80%, transparent);min-height:0}.me-drop-hint{font-size:.85rem;gap:4px;border:2px dashed color-mix(in srgb, var(--bs-body-color) 30%, transparent);margin:12px;border-radius:8px}.me-panes{flex:1 1 auto;display:grid;gap:3px;overflow:hidden;background:var(--bs-body-bg);min-width:0;min-height:0;width:100%;height:100%;align-items:stretch;align-content:stretch;grid-auto-rows:minmax(0, 1fr);grid-auto-columns:minmax(0, 1fr)}.me-pane{display:flex;flex-direction:column;overflow:hidden;min-width:0;min-height:0;width:100%;height:100%;border-top:3px solid color-mix(in srgb, var(--bs-body-color) 20%, transparent);transition:border-top-color .15s}.me-pane--active{border-top-color:var(--bs-primary)}.me-pane--drag-over{border-top-color:var(--bs-warning);outline:1px dashed var(--bs-warning)}.me-pane-header{display:flex;align-items:center;gap:5px;padding:2px 6px;background:color-mix(in srgb, var(--bs-body-color) 8%, transparent);font-size:.7rem;color:var(--bs-body-color);flex:0 0 auto;cursor:grab;border-bottom:1px solid color-mix(in srgb, var(--bs-body-color) 30%, transparent)}.me-pane-header:active{cursor:grabbing}.me-pane-header i{font-size:.65rem}.me-pane-title{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.me-pane-close{display:inline-flex;align-items:center;justify-content:center;flex:0 0 20px;width:20px;height:20px;margin-left:4px;background:color-mix(in srgb, var(--bs-body-color) 16%, transparent);border:1px solid color-mix(in srgb, var(--bs-body-color) 45%, transparent);border-radius:4px;color:var(--bs-body-color);cursor:pointer;padding:0;font-size:.68rem;line-height:1;opacity:1;transition:opacity .15s,background .15s,border-color .15s,color .15s}.me-pane-close:hover{background:color-mix(in srgb, var(--bs-danger) 15%, transparent);border-color:color-mix(in srgb, var(--bs-danger) 50%, transparent);color:var(--bs-danger);opacity:1}.me-pane-body{display:contents}.me-pane ::ng-deep ssh-tab,.me-pane ::ng-deep telnet-tab,.me-pane ::ng-deep serial-tab,.me-pane ::ng-deep base-terminal-tab,.me-pane ::ng-deep [class*=-tab]{flex:1 1 auto;min-width:0;min-height:0;width:100%;height:100%;overflow:hidden;display:flex;flex-direction:column}.me-pane ::ng-deep .content{flex:1 1 auto;min-width:0;min-height:0;width:100%;overflow:hidden}.me-pane ::ng-deep terminal-toolbar{flex-shrink:0}.me-pane ::ng-deep .terminal-toolbar-spacer{display:none}.me-cmdbar{flex:0 0 auto;border-top:1px solid color-mix(in srgb, var(--bs-body-color) 20%, transparent);background:var(--bs-body-bg);padding:8px 12px;display:flex;flex-direction:column;gap:7px}.me-cmdbar-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.me-cmdbar-label{font-size:.75rem;font-weight:700;color:color-mix(in srgb, var(--bs-body-color) 80%, transparent);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;flex-shrink:0}.me-chips{display:flex;flex-wrap:wrap;gap:4px;flex:1 1 auto;min-width:0}.me-chip-wrap{display:inline-flex;align-items:center}.me-chip-wrap:hover .me-chip-remove{opacity:1}.me-chip-remove{display:inline-flex;align-items:center;justify-content:center;flex:0 0 20px;width:20px;height:20px;box-sizing:border-box;background:color-mix(in srgb, var(--bs-body-color) 8%, transparent);border:1px solid color-mix(in srgb, var(--bs-body-color) 30%, transparent);border-radius:4px;color:var(--bs-body-color);cursor:pointer;padding:0;font-size:.62rem;line-height:1;opacity:.9;transition:opacity .15s,color .15s,background .15s,border-color .15s;margin-left:4px}.me-chip-remove:hover{color:var(--bs-danger);background:color-mix(in srgb, var(--bs-danger) 15%, transparent);border-color:color-mix(in srgb, var(--bs-danger) 50%, transparent);opacity:1}.me-chip-remove i{pointer-events:none}.me-chip{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:100px;font-size:.75rem;font-weight:650;border:1px solid color-mix(in srgb, var(--bs-body-color) 45%, transparent);background:color-mix(in srgb, var(--bs-body-color) 8%, transparent);color:var(--bs-body-color);opacity:1;cursor:pointer;transition:all .15s;user-select:none}.me-chip i{font-size:.6rem}.me-group-dot{display:inline-block;width:7px;height:7px;border-radius:50%;flex-shrink:0}.me-chip--on{border-color:var(--bs-primary);background:rgba(var(--bs-primary-rgb), 0.24);color:var(--bs-body-color);opacity:1;box-shadow:0 0 0 2px rgba(var(--bs-primary-rgb), 0.14)}.me-chip:hover:not(.me-chip--on){border-color:rgba(var(--bs-primary-rgb), 0.5);color:var(--bs-primary);opacity:1}.me-addhost-wrap{position:relative;flex-shrink:0}.me-addhost-input-wrap{display:flex;align-items:center;gap:5px;background:color-mix(in srgb, var(--bs-body-color) 8%, transparent);border:1px solid color-mix(in srgb, var(--bs-body-color) 45%, transparent);border-radius:4px;padding:2px 7px;transition:border-color .15s,box-shadow .15s}.me-addhost-input-wrap:hover{border-color:color-mix(in srgb, var(--bs-body-color) 70%, transparent)}.me-addhost-input-wrap:focus-within{border-color:var(--bs-primary)}.me-addhost-icon{font-size:.65rem;color:color-mix(in srgb, var(--bs-body-color) 85%, transparent);flex-shrink:0}.me-addhost-input{background:none;border:none;outline:none;color:var(--bs-body-color);font-size:.72rem;font-weight:600;width:90px;min-width:0;transition:width .15s}.me-addhost-input:focus{width:160px}.me-addhost-input::placeholder{color:color-mix(in srgb, var(--bs-body-color) 80%, transparent);opacity:1}.me-addhost-clear{font-size:.6rem;color:color-mix(in srgb, var(--bs-body-color) 80%, transparent);cursor:pointer;flex-shrink:0;transition:color .1s}.me-addhost-clear:hover{color:var(--bs-body-color)}.me-addhost-results{position:absolute;bottom:calc(100% + 6px);right:0;min-width:210px;max-height:240px;overflow-y:auto;background:var(--bs-body-bg);border:1px solid color-mix(in srgb, var(--bs-body-color) 25%, transparent);border-radius:6px;box-shadow:0 -6px 20px rgba(0,0,0,.45);z-index:200;padding:4px 0}.me-addhost-item{display:flex;align-items:center;width:100%;padding:5px 12px;background:none;border:none;color:var(--bs-body-color);font-size:.8rem;text-align:left;cursor:pointer;transition:background .1s,color .1s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.me-addhost-item:hover,.me-addhost-item--active{background:rgba(var(--bs-primary-rgb), 0.15);color:var(--bs-primary)}.me-addhost-empty{padding:6px 12px;font-size:.75rem;color:color-mix(in srgb, var(--bs-body-color) 80%, transparent)}.me-btn{padding:2px 9px;border-radius:4px;font-size:.72rem;font-weight:650;border:1px solid color-mix(in srgb, var(--bs-body-color) 45%, transparent);background:color-mix(in srgb, var(--bs-body-color) 8%, transparent);color:var(--bs-body-color);opacity:1;cursor:pointer;white-space:nowrap;transition:all .15s}.me-btn:focus-visible{outline:2px solid var(--bs-primary);outline-offset:1px}.me-btn:hover{background:var(--bs-primary);border-color:var(--bs-primary);color:var(--theme-primary-fg, var(--bs-white));opacity:1}.me-broadcast-row{display:flex;align-items:center;gap:7px;padding:5px 10px;border-radius:5px;border:1px solid color-mix(in srgb, var(--bs-body-color) 45%, transparent);background:color-mix(in srgb, var(--bs-body-color) 8%, transparent);color:var(--bs-body-color);font-size:.78rem;cursor:text;outline:none;transition:border-color .15s,background .15s,box-shadow .15s;user-select:none}.me-broadcast-row:focus,.me-broadcast-row--active{border-color:var(--bs-primary);background:rgba(var(--bs-primary-rgb), 0.12);color:var(--bs-body-color);box-shadow:0 0 0 2px rgba(var(--bs-primary-rgb), 0.14)}.me-broadcast-row--empty{opacity:.5;cursor:default}.me-broadcast-icon{font-size:.72rem;flex-shrink:0}.me-broadcast-hint{font-style:italic}.me-broadcast-typing{display:flex;align-items:center;gap:4px;color:var(--bs-primary);font-weight:600}.me-broadcast-cursor{animation:me-blink 1s step-end infinite}@keyframes me-blink{0%,100%{opacity:1}50%{opacity:0}}";
+module.exports = __WEBPACK_NAMESPACE_OBJECT__;
+});
+
+// MODULE: ./src/components/connectionPanel.component.html
+var connectionPanel_component_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
+const __WEBPACK_NAMESPACE_OBJECT__ = "\n<input id=\"cm-import-file\" type=\"file\" accept=\".json\" style=\"display:none\" (change)=\"importConnections($event)\">\n<div class=\"content\" [class.home-compact]=\"viewMode === 'compact'\" [style.--home-card-width]=\"compactCardWidth + 'px'\" (mousedown)=\"onBlankAreaMouseDown($event)\" (click)=\"onBlankAreaClick($event)\">\n  <!-- ── Header ──────────────────────────────────────────────────────────────-->\n  <div class=\"header-section\">\n    <div class=\"header-top\">\n      <div class=\"header-left\">\n        <button class=\"back-btn\" *ngIf=\"selectedGroup\" title=\"Back\" aria-label=\"Back\" (click)=\"backToRoot()\"><i class=\"fas fa-arrow-left\"></i></button>\n        <h3>{{ selectedGroup ? selectedGroup.name : 'Tabby Home' }}</h3>\n      </div>\n      <div class=\"header-right\">\n        <button class=\"view-btn\" [ngbTooltip]=\"sortLabel\" [attr.aria-label]=\"sortLabel\" [openDelay]=\"40\" container=\"body\" (click)=\"cycleSortMode()\"><i [class]=\"sortIcon\"></i></button>\n        <button class=\"view-btn\" ngbTooltip=\"Check connection status\" aria-label=\"Check connection status\" [openDelay]=\"40\" container=\"body\" (click)=\"checkAllStatuses()\" [class.active]=\"isCheckingStatus\"><i class=\"fas fa-wifi\"></i></button>\n        <button class=\"view-btn\" ngbTooltip=\"Export connections\" aria-label=\"Export connections\" [openDelay]=\"40\" container=\"body\" (click)=\"exportConnections()\"><i class=\"fas fa-file-export\"></i></button>\n        <button class=\"view-btn\" ngbTooltip=\"Import connections\" aria-label=\"Import connections\" [openDelay]=\"40\" container=\"body\" (click)=\"triggerImport()\"><i class=\"fas fa-file-import\"></i></button>\n        <div class=\"header-divider\"></div>\n        <button class=\"view-btn\" [class.active]=\"viewMode === 'grid'\" (click)=\"setViewMode('grid')\" ngbTooltip=\"Grid\" aria-label=\"Grid view\" [openDelay]=\"40\" container=\"body\"><i class=\"fas fa-th-large\"></i></button>\n        <button class=\"view-btn\" [class.active]=\"viewMode === 'compact'\" (click)=\"setViewMode('compact')\" ngbTooltip=\"Compact grid\" aria-label=\"Compact grid\" [openDelay]=\"40\" container=\"body\"><i class=\"fas fa-th\"></i></button>\n        <button class=\"view-btn\" [class.active]=\"viewMode === 'list'\" (click)=\"setViewMode('list')\" ngbTooltip=\"List\" aria-label=\"List view\" [openDelay]=\"40\" container=\"body\"><i class=\"fas fa-list\"></i></button>\n      </div>\n    </div>\n    <div class=\"search-wrap\">\n      <input class=\"form-control\" #searchInput type=\"text\" placeholder=\"Search connections... (press / for commands)\" [(ngModel)]=\"searchQuery\" (keydown)=\"onSearchKeyDown($event)\" (input)=\"onSearchInput()\" (blur)=\"onSearchBlur()\">\n      <button class=\"search-clear\" *ngIf=\"searchQuery\" (click)=\"clearSearch()\"><i class=\"fas fa-times\"></i></button>\n      <div class=\"search-suggestions\" *ngIf=\"showSuggestions &amp;&amp; visibleSuggestions.length\">\n        <div class=\"suggestions-header\"><span class=\"suggestions-trigger\" *ngIf=\"visibleSuggestions[0]?.kind !== 'value'\">/</span><span>{{ suggestionsTitle }}</span></div>\n        <ng-container *ngFor=\"let s of visibleSuggestions; let i = index\">\n          <div class=\"suggestions-section-label\" *ngIf=\"i === 0 || s.section !== visibleSuggestions[i - 1].section\">{{ s.section }}</div>\n          <div class=\"suggestion-item\" [class.active]=\"i === suggestionIndex\" (mousedown)=\"applySuggestion(s)\">\n            <div class=\"suggestion-icon\"><i [class]=\"s.icon\"></i></div>\n            <div class=\"suggestion-body\"><code class=\"suggestion-label\">{{ s.label }}</code><span class=\"suggestion-hint\">{{ s.hint }}</span></div>\n          </div>\n        </ng-container>\n        <div class=\"suggestions-footer\" *ngIf=\"visibleSuggestions[0]?.kind !== 'value'\"><kbd>↑↓</kbd><span>navigate</span><kbd>↵</kbd><span>apply</span><kbd>Esc</kbd><span>close</span></div><div class=\"suggestions-footer\" *ngIf=\"visibleSuggestions[0]?.kind === 'value'\"><kbd>Tab</kbd><span>insert</span><kbd>↑↓</kbd><span>choose, then ↵</span><kbd>Esc</kbd><span>close</span></div>\n      </div>\n    </div>\n  </div>\n  <!-- ── Scroll body ──────────────────────────────────────────────────────────-->\n  <div class=\"scroll-container\">\n    <!-- SEARCH RESULTS-->\n    <ng-container *ngIf=\"searchQuery\">\n      <div class=\"group-title\"><span>{{ searchResults.length }} result{{ searchResults.length !== 1 ? 's' : '' }} for \"{{ searchQuery }}\"</span></div>\n      <div class=\"list-group\" *ngIf=\"searchResults.length\">\n        <div class=\"list-item\" *ngFor=\"let host of searchResults; let i = index\" [class.list-item--selected]=\"isHostSelected(host)\" [class.list-item--active]=\"isHostActive(host)\" [class.keyboard-selected]=\"i === selectedSearchIndex\" (click)=\"onSearchResultClick(host, i, $event)\" (contextmenu)=\"onHostContextMenu(host, $event)\" (dblclick)=\"onHostDoubleClick(host, $event)\" draggable=\"true\" (dragstart)=\"onDragStart(host, $event)\" (dragend)=\"onDragEnd($event)\" [class.drag-over]=\"dragOverHostId === host.id\" (dragover)=\"onDragOverHost($event, host.id)\" (dragleave)=\"onDragLeave()\" (drop)=\"onDropOnHost(host)\"><span class=\"status-dot\" [attr.title]=\"getHostStatus(host) !== 'unknown' ? 'Status: ' + getHostStatus(host) : null\" [ngClass]=\"{'status-online': getHostStatus(host) === 'online', 'status-offline': getHostStatus(host) === 'offline', 'status-checking': getHostStatus(host) === 'checking'}\"></span><span class=\"icon\" [style.color]=\"getHostIconColor(host)\"><i [class]=\"getHostIcon(host)\"></i></span>\n          <div class=\"list-body\"><span class=\"list-title\"><span class=\"group-dot group-dot--inline\" *ngIf=\"!selectedGroup &amp;&amp; getHostGroupColor(host)\" [style.background]=\"getHostGroupColor(host)\" [title]=\"getHostGroup(host)?.name\"></span>{{ host.name }}</span><span class=\"list-sub\">{{ getHostDescription(host) }}</span><div class=\"host-tags\" *ngIf=\"getHostTagChips(host).length\"><span class=\"host-tag\" *ngFor=\"let c of getHostTagChips(host)\" [class.host-tag--group]=\"c.fromGroup\" [class.host-tag--match]=\"c.match\" [title]=\"c.fromGroup ? 'Tag from group ' + c.group : 'Tag'\"><i class=\"fas fa-folder\" *ngIf=\"c.fromGroup\"></i>{{ c.tag }}</span></div><span class=\"list-group-tag\" *ngIf=\"getHostGroup(host)\" (click)=\"openGroupFromSearch(host, $event)\"><i class=\"fas fa-folder me-1\"></i>{{ getHostGroup(host)?.name }}</span></div>\n          <div class=\"card-options\" ngbDropdown placement=\"bottom-end top-end\" (openChange)=\"submenuKey = null\">\n            <button class=\"btn-dots\" ngbDropdownToggle title=\"Actions\" aria-label=\"Actions\" (click)=\"$event.stopPropagation()\"><i class=\"fas fa-ellipsis-v\"></i></button>\n            <div class=\"dropdown-menu\" ngbDropdownMenu>\n              <button class=\"dropdown-item\" ngbDropdownItem (click)=\"connect(host); $event.stopPropagation()\"><i class=\"fas fa-play me-2\"></i>Connect</button>\n              <div class=\"dropdown-divider\"></div>\n              <button class=\"dropdown-item\" ngbDropdownItem (click)=\"duplicateHost(host, $event)\"><i class=\"fas fa-copy me-2\"></i>Duplicate</button><button class=\"dropdown-item\" ngbDropdownItem *ngIf=\"getMoveScope(host).length === 1\" (click)=\"copySshCommands([host]); $event.stopPropagation()\"><i class=\"fas fa-terminal me-2\"></i>Copy SSH command</button>\n              <button class=\"cm-submenu-toggle\" type=\"button\" (click)=\"toggleSubmenu('move:' + host.id, $event)\" [attr.aria-expanded]=\"submenuKey === 'move:' + host.id\"><i class=\"fas fa-folder-open me-2\"></i>Move to{{ getMoveScope(host).length > 1 ? ' (' + getMoveScope(host).length + ')' : '' }}<i class=\"fas cm-submenu-chevron\" [class.fa-chevron-down]=\"submenuKey === 'move:' + host.id\" [class.fa-chevron-right]=\"submenuKey !== 'move:' + host.id\"></i></button><div class=\"cm-submenu\" *ngIf=\"submenuKey === 'move:' + host.id\"><button class=\"dropdown-item\" ngbDropdownItem *ngFor=\"let g of groupsByName\" [disabled]=\"isMoveTargetCurrent(host, g.id)\" [title]=\"g.name\" (click)=\"moveToGroup(host, g.id, $event)\"><i class=\"fas fa-folder me-2\"></i><span class=\"cm-submenu-label\">{{ g.name }}</span><i class=\"fas fa-check ms-auto\" *ngIf=\"isMoveTargetCurrent(host, g.id)\"></i></button><div class=\"cm-submenu-empty\" *ngIf=\"!groupsByName.length\">No groups</div><button class=\"dropdown-item\" ngbDropdownItem *ngIf=\"canMoveToNoGroup(host)\" (click)=\"moveToGroup(host, null, $event)\"><i class=\"fas fa-times-circle me-2\"></i>No group</button></div><button class=\"dropdown-item\" ngbDropdownItem (click)=\"editHost(host, $event)\"><i class=\"fas fa-pencil-alt me-2\"></i>Edit</button>\n              <button class=\"dropdown-item text-danger\" ngbDropdownItem (click)=\"deleteHost(host, $event)\"><i class=\"fas fa-trash me-2\"></i>Delete</button>\n            </div>\n          </div>\n        </div>\n      </div>\n      <div class=\"empty-state\" *ngIf=\"!searchResults.length\"><i class=\"fas fa-search fa-2x mb-2\"></i>\n        <p>No results found</p>\n      </div>\n    </ng-container>\n    <!-- ROOT VIEW-->\n    <ng-container *ngIf=\"!selectedGroup &amp;&amp; !searchQuery\">\n      <!-- Recent-->\n      <ng-container *ngIf=\"recentHosts.length\">\n        <div class=\"group-title\"><span>Recent</span><button class=\"btn-new\" *ngIf=\"recentHosts.length > 1\" (click)=\"recentExpanded = !recentExpanded\" [attr.aria-expanded]=\"recentExpanded\"><i [class]=\"recentExpanded ? 'fas fa-chevron-up' : 'fas fa-chevron-down'\"></i>{{ recentExpanded ? 'Show less' : 'Show more' }}</button></div>\n        <div class=\"connection-group connection-group--recent\" [class.connection-group--expanded]=\"recentExpanded\" *ngIf=\"viewMode !== 'list'\">\n          <div class=\"card\" *ngFor=\"let host of (viewMode === 'compact' &amp;&amp; !recentExpanded ? recentHosts.slice(0, 3) : recentHosts)\" [class.card--selected]=\"isHostSelected(host)\" [class.card--active]=\"isHostActive(host)\" draggable=\"true\" (dragstart)=\"onDragStart(host, $event)\" (dragend)=\"onDragEnd($event)\" [class.drag-over]=\"dragOverHostId === host.id\" (dragover)=\"onDragOverHost($event, host.id)\" (dragleave)=\"onDragLeave()\" (drop)=\"onDropOnHost(host)\" (click)=\"onHostClick(host, $event)\" (contextmenu)=\"onHostContextMenu(host, $event)\" (dblclick)=\"onHostDoubleClick(host, $event)\">\n            <div class=\"card-body\">\n              <div class=\"card-top\"><span class=\"icon\" [style.color]=\"getHostIconColor(host)\"><i [class]=\"getHostIcon(host)\"></i></span><span class=\"group-dot\" *ngIf=\"!selectedGroup &amp;&amp; getHostGroupColor(host)\" [style.background]=\"getHostGroupColor(host)\" [title]=\"getHostGroup(host)?.name\"></span>\n                <h6 [title]=\"host.name\">{{ host.name }}</h6>\n              </div><div class=\"host-tags\" *ngIf=\"getHostTagChips(host).length\"><span class=\"host-tag\" *ngFor=\"let c of getHostTagChips(host)\" [class.host-tag--group]=\"c.fromGroup\" [class.host-tag--match]=\"c.match\" [title]=\"c.fromGroup ? 'Tag from group ' + c.group : 'Tag'\"><i class=\"fas fa-folder\" *ngIf=\"c.fromGroup\"></i>{{ c.tag }}</span></div>\n              <div class=\"info-text\">\n                <p [title]=\"getHostDescription(host)\">{{ getHostDescription(host) }}</p>\n              </div>\n            </div><span class=\"status-dot card-status-dot\" [attr.title]=\"getHostStatus(host) !== 'unknown' ? 'Status: ' + getHostStatus(host) : null\" [ngClass]=\"{'status-online': getHostStatus(host) === 'online', 'status-offline': getHostStatus(host) === 'offline', 'status-checking': getHostStatus(host) === 'checking'}\"></span>\n            <div class=\"card-options\" ngbDropdown placement=\"bottom-end top-end\" (openChange)=\"submenuKey = null\">\n              <button class=\"btn-dots\" ngbDropdownToggle title=\"Actions\" aria-label=\"Actions\" (click)=\"$event.stopPropagation()\"><i class=\"fas fa-ellipsis-v\"></i></button>\n              <div class=\"dropdown-menu\" ngbDropdownMenu>\n                <button class=\"dropdown-item\" ngbDropdownItem (click)=\"connect(host); $event.stopPropagation()\"><i class=\"fas fa-play me-2\"></i>Connect</button>\n                <div class=\"dropdown-divider\"></div>\n                <button class=\"dropdown-item\" ngbDropdownItem (click)=\"duplicateHost(host, $event)\"><i class=\"fas fa-copy me-2\"></i>Duplicate</button><button class=\"dropdown-item\" ngbDropdownItem *ngIf=\"getMoveScope(host).length === 1\" (click)=\"copySshCommands([host]); $event.stopPropagation()\"><i class=\"fas fa-terminal me-2\"></i>Copy SSH command</button>\n                <button class=\"cm-submenu-toggle\" type=\"button\" (click)=\"toggleSubmenu('move:' + host.id, $event)\" [attr.aria-expanded]=\"submenuKey === 'move:' + host.id\"><i class=\"fas fa-folder-open me-2\"></i>Move to{{ getMoveScope(host).length > 1 ? ' (' + getMoveScope(host).length + ')' : '' }}<i class=\"fas cm-submenu-chevron\" [class.fa-chevron-down]=\"submenuKey === 'move:' + host.id\" [class.fa-chevron-right]=\"submenuKey !== 'move:' + host.id\"></i></button><div class=\"cm-submenu\" *ngIf=\"submenuKey === 'move:' + host.id\"><button class=\"dropdown-item\" ngbDropdownItem *ngFor=\"let g of groupsByName\" [disabled]=\"isMoveTargetCurrent(host, g.id)\" [title]=\"g.name\" (click)=\"moveToGroup(host, g.id, $event)\"><i class=\"fas fa-folder me-2\"></i><span class=\"cm-submenu-label\">{{ g.name }}</span><i class=\"fas fa-check ms-auto\" *ngIf=\"isMoveTargetCurrent(host, g.id)\"></i></button><div class=\"cm-submenu-empty\" *ngIf=\"!groupsByName.length\">No groups</div><button class=\"dropdown-item\" ngbDropdownItem *ngIf=\"canMoveToNoGroup(host)\" (click)=\"moveToGroup(host, null, $event)\"><i class=\"fas fa-times-circle me-2\"></i>No group</button></div><button class=\"dropdown-item\" ngbDropdownItem (click)=\"editHost(host, $event)\"><i class=\"fas fa-pencil-alt me-2\"></i>Edit</button>\n                <button class=\"dropdown-item text-danger\" ngbDropdownItem (click)=\"deleteHost(host, $event)\"><i class=\"fas fa-trash me-2\"></i>Delete</button>\n              </div>\n            </div>\n          </div>\n        </div>\n        <div class=\"list-group connection-group--recent-list\" [class.connection-group--expanded]=\"recentExpanded\" *ngIf=\"viewMode === 'list'\">\n          <div class=\"list-item\" *ngFor=\"let host of (recentExpanded ? recentHosts : recentHosts.slice(0, 2))\" [class.list-item--selected]=\"isHostSelected(host)\" [class.list-item--active]=\"isHostActive(host)\" draggable=\"true\" (dragstart)=\"onDragStart(host, $event)\" (dragend)=\"onDragEnd($event)\" [class.drag-over]=\"dragOverHostId === host.id\" (dragover)=\"onDragOverHost($event, host.id)\" (dragleave)=\"onDragLeave()\" (drop)=\"onDropOnHost(host)\" (click)=\"onHostClick(host, $event)\" (contextmenu)=\"onHostContextMenu(host, $event)\" (dblclick)=\"onHostDoubleClick(host, $event)\"><span class=\"status-dot\" [attr.title]=\"getHostStatus(host) !== 'unknown' ? 'Status: ' + getHostStatus(host) : null\" [ngClass]=\"{'status-online': getHostStatus(host) === 'online', 'status-offline': getHostStatus(host) === 'offline', 'status-checking': getHostStatus(host) === 'checking'}\"></span><span class=\"icon\" [style.color]=\"getHostIconColor(host)\"><i [class]=\"getHostIcon(host)\"></i></span>\n            <div class=\"list-body\"><span class=\"list-title\"><span class=\"group-dot group-dot--inline\" *ngIf=\"!selectedGroup &amp;&amp; getHostGroupColor(host)\" [style.background]=\"getHostGroupColor(host)\" [title]=\"getHostGroup(host)?.name\"></span>{{ host.name }}</span><span class=\"list-sub\">{{ getHostDescription(host) }}</span><div class=\"host-tags\" *ngIf=\"getHostTagChips(host).length\"><span class=\"host-tag\" *ngFor=\"let c of getHostTagChips(host)\" [class.host-tag--group]=\"c.fromGroup\" [class.host-tag--match]=\"c.match\" [title]=\"c.fromGroup ? 'Tag from group ' + c.group : 'Tag'\"><i class=\"fas fa-folder\" *ngIf=\"c.fromGroup\"></i>{{ c.tag }}</span></div></div>\n            <div class=\"card-options\" ngbDropdown placement=\"bottom-end top-end\" (openChange)=\"submenuKey = null\">\n              <button class=\"btn-dots\" ngbDropdownToggle title=\"Actions\" aria-label=\"Actions\" (click)=\"$event.stopPropagation()\"><i class=\"fas fa-ellipsis-v\"></i></button>\n              <div class=\"dropdown-menu\" ngbDropdownMenu>\n                <button class=\"dropdown-item\" ngbDropdownItem (click)=\"connect(host); $event.stopPropagation()\"><i class=\"fas fa-play me-2\"></i>Connect</button>\n                <div class=\"dropdown-divider\"></div>\n                <button class=\"dropdown-item\" ngbDropdownItem (click)=\"duplicateHost(host, $event)\"><i class=\"fas fa-copy me-2\"></i>Duplicate</button><button class=\"dropdown-item\" ngbDropdownItem *ngIf=\"getMoveScope(host).length === 1\" (click)=\"copySshCommands([host]); $event.stopPropagation()\"><i class=\"fas fa-terminal me-2\"></i>Copy SSH command</button>\n                <button class=\"cm-submenu-toggle\" type=\"button\" (click)=\"toggleSubmenu('move:' + host.id, $event)\" [attr.aria-expanded]=\"submenuKey === 'move:' + host.id\"><i class=\"fas fa-folder-open me-2\"></i>Move to{{ getMoveScope(host).length > 1 ? ' (' + getMoveScope(host).length + ')' : '' }}<i class=\"fas cm-submenu-chevron\" [class.fa-chevron-down]=\"submenuKey === 'move:' + host.id\" [class.fa-chevron-right]=\"submenuKey !== 'move:' + host.id\"></i></button><div class=\"cm-submenu\" *ngIf=\"submenuKey === 'move:' + host.id\"><button class=\"dropdown-item\" ngbDropdownItem *ngFor=\"let g of groupsByName\" [disabled]=\"isMoveTargetCurrent(host, g.id)\" [title]=\"g.name\" (click)=\"moveToGroup(host, g.id, $event)\"><i class=\"fas fa-folder me-2\"></i><span class=\"cm-submenu-label\">{{ g.name }}</span><i class=\"fas fa-check ms-auto\" *ngIf=\"isMoveTargetCurrent(host, g.id)\"></i></button><div class=\"cm-submenu-empty\" *ngIf=\"!groupsByName.length\">No groups</div><button class=\"dropdown-item\" ngbDropdownItem *ngIf=\"canMoveToNoGroup(host)\" (click)=\"moveToGroup(host, null, $event)\"><i class=\"fas fa-times-circle me-2\"></i>No group</button></div><button class=\"dropdown-item\" ngbDropdownItem (click)=\"editHost(host, $event)\"><i class=\"fas fa-pencil-alt me-2\"></i>Edit</button>\n                <button class=\"dropdown-item text-danger\" ngbDropdownItem (click)=\"deleteHost(host, $event)\"><i class=\"fas fa-trash me-2\"></i>Delete</button>\n              </div>\n            </div>\n          </div>\n        </div>\n      </ng-container>\n      <!-- Groups-->\n      <ng-container *ngIf=\"visibleGroups.length || !searchQuery\">\n        <div class=\"group-title\"><span>Groups</span>\n          <button class=\"btn-new\" (click)=\"addGroup()\"><i class=\"fas fa-plus\"></i>New Group</button>\n        </div>\n        <!-- Grid-->\n        <div class=\"connection-group\" *ngIf=\"viewMode !== 'list'\">\n          <div class=\"card\" *ngFor=\"let group of visibleGroups\" [style.box-shadow]=\"getGroupColor(group) ? 'inset 3px 0 0 ' + getGroupColor(group) : null\" [class.drag-over]=\"dragOverGroupId === group.id\" (dragover)=\"onDragOverGroup($event, group.id)\" (dragleave)=\"onDragLeave()\" (drop)=\"onDropOnGroup(group)\" (click)=\"openGroup(group)\">\n            <div class=\"card-body\">\n              <div class=\"card-top\"><span class=\"icon\" [style.color]=\"getGroupColor(group)\"><i class=\"fas fa-folder\"></i></span>\n                <h6 [title]=\"group.name\">{{ group.name }}</h6>\n              </div><div class=\"host-tags\" *ngIf=\"getGroupTags(group).length\"><span class=\"host-tag\" *ngFor=\"let t of getGroupTags(group)\" title=\"Group tag — every host in the group has it\">{{ t }}</span></div>\n              <div class=\"info-text\">\n                <p>{{ hostCountInGroup(group.id) }} host{{ hostCountInGroup(group.id) !== 1 ? 's' : '' }}</p>\n              </div>\n            </div>\n            <div class=\"card-options\" ngbDropdown placement=\"bottom-end top-end\" (openChange)=\"submenuKey = null\">\n              <button class=\"btn-dots\" ngbDropdownToggle title=\"Actions\" aria-label=\"Actions\" (click)=\"$event.stopPropagation()\"><i class=\"fas fa-ellipsis-v\"></i></button>\n              <div class=\"dropdown-menu\" ngbDropdownMenu>\n                <button class=\"cm-submenu-toggle\" type=\"button\" (click)=\"toggleSubmenu('color:' + group.id, $event)\" [attr.aria-expanded]=\"submenuKey === 'color:' + group.id\"><i class=\"fas fa-palette me-2\"></i>Color<i class=\"fas cm-submenu-chevron\" [class.fa-chevron-down]=\"submenuKey === 'color:' + group.id\" [class.fa-chevron-right]=\"submenuKey !== 'color:' + group.id\"></i></button><div class=\"cm-color-row\" *ngIf=\"submenuKey === 'color:' + group.id\" role=\"radiogroup\" aria-label=\"Group color\"><button class=\"cm-swatch\" type=\"button\" role=\"radio\" *ngFor=\"let c of groupPalette\" [class.cm-swatch--on]=\"group.color === c.key\" [attr.aria-checked]=\"group.color === c.key\" [style.background]=\"c.css\" [title]=\"c.label\" [attr.aria-label]=\"c.label\" (click)=\"setGroupColor(group, c.key, $event)\"><i class=\"fas fa-check\" *ngIf=\"group.color === c.key\"></i></button><button class=\"cm-swatch cm-swatch--none\" type=\"button\" role=\"radio\" [class.cm-swatch--on]=\"!getGroupColor(group)\" [attr.aria-checked]=\"!getGroupColor(group)\" title=\"No color\" aria-label=\"No color\" (click)=\"setGroupColor(group, '', $event)\"><i class=\"fas fa-ban\"></i></button></div><button class=\"dropdown-item\" ngbDropdownItem (click)=\"editGroup(group, $event)\"><i class=\"fas fa-pencil-alt me-2\"></i>Edit</button>\n                <button class=\"dropdown-item text-danger\" ngbDropdownItem (click)=\"deleteGroup(group, $event)\"><i class=\"fas fa-trash me-2\"></i>Delete</button>\n              </div>\n            </div>\n          </div>\n        </div>\n        <!-- List-->\n        <div class=\"list-group\" *ngIf=\"viewMode === 'list'\">\n          <div class=\"list-item\" *ngFor=\"let group of visibleGroups\" [style.box-shadow]=\"getGroupColor(group) ? 'inset 3px 0 0 ' + getGroupColor(group) : null\" [class.drag-over]=\"dragOverGroupId === group.id\" (dragover)=\"onDragOverGroup($event, group.id)\" (dragleave)=\"onDragLeave()\" (drop)=\"onDropOnGroup(group)\" (click)=\"openGroup(group)\"><span class=\"icon\" [style.color]=\"getGroupColor(group)\"><i class=\"fas fa-folder\"></i></span>\n            <div class=\"list-body\"><span class=\"list-title\">{{ group.name }}</span><span class=\"list-sub\">{{ hostCountInGroup(group.id) }} host{{ hostCountInGroup(group.id) !== 1 ? 's' : '' }}</span><div class=\"host-tags\" *ngIf=\"getGroupTags(group).length\"><span class=\"host-tag\" *ngFor=\"let t of getGroupTags(group)\" title=\"Group tag — every host in the group has it\">{{ t }}</span></div></div>\n            <div class=\"card-options\" ngbDropdown placement=\"bottom-end top-end\" (openChange)=\"submenuKey = null\">\n              <button class=\"btn-dots\" ngbDropdownToggle title=\"Actions\" aria-label=\"Actions\" (click)=\"$event.stopPropagation()\"><i class=\"fas fa-ellipsis-v\"></i></button>\n              <div class=\"dropdown-menu\" ngbDropdownMenu>\n                <button class=\"cm-submenu-toggle\" type=\"button\" (click)=\"toggleSubmenu('color:' + group.id, $event)\" [attr.aria-expanded]=\"submenuKey === 'color:' + group.id\"><i class=\"fas fa-palette me-2\"></i>Color<i class=\"fas cm-submenu-chevron\" [class.fa-chevron-down]=\"submenuKey === 'color:' + group.id\" [class.fa-chevron-right]=\"submenuKey !== 'color:' + group.id\"></i></button><div class=\"cm-color-row\" *ngIf=\"submenuKey === 'color:' + group.id\" role=\"radiogroup\" aria-label=\"Group color\"><button class=\"cm-swatch\" type=\"button\" role=\"radio\" *ngFor=\"let c of groupPalette\" [class.cm-swatch--on]=\"group.color === c.key\" [attr.aria-checked]=\"group.color === c.key\" [style.background]=\"c.css\" [title]=\"c.label\" [attr.aria-label]=\"c.label\" (click)=\"setGroupColor(group, c.key, $event)\"><i class=\"fas fa-check\" *ngIf=\"group.color === c.key\"></i></button><button class=\"cm-swatch cm-swatch--none\" type=\"button\" role=\"radio\" [class.cm-swatch--on]=\"!getGroupColor(group)\" [attr.aria-checked]=\"!getGroupColor(group)\" title=\"No color\" aria-label=\"No color\" (click)=\"setGroupColor(group, '', $event)\"><i class=\"fas fa-ban\"></i></button></div><button class=\"dropdown-item\" ngbDropdownItem (click)=\"editGroup(group, $event)\"><i class=\"fas fa-pencil-alt me-2\"></i>Edit</button>\n                <button class=\"dropdown-item text-danger\" ngbDropdownItem (click)=\"deleteGroup(group, $event)\"><i class=\"fas fa-trash me-2\"></i>Delete</button>\n              </div>\n            </div>\n          </div>\n        </div>\n      </ng-container>\n      <!-- Hosts-->\n      <ng-container *ngIf=\"rootHosts.length || !searchQuery\">\n        <div class=\"group-title\"><span>Hosts</span>\n          <div class=\"d-flex gap-2\">\n            <ng-container *ngIf=\"!selectionMode\">\n              <ng-container *ngIf=\"rootHosts.length\">\n                <button class=\"btn-new\" (click)=\"toggleSelectionMode()\" ngbTooltip=\"Select hosts to connect\" [openDelay]=\"40\" container=\"body\"><i class=\"fas fa-check-square me-1\"></i>Select</button>\n              </ng-container>\n              <button class=\"btn-new\" (click)=\"addHost()\"><i class=\"fas fa-plus\"></i>New Host</button>\n            </ng-container>\n            <ng-container *ngIf=\"selectionMode\"><span class=\"selection-count\">{{ selectedHosts.length }} selected</span>\n              <button class=\"btn-new\" (click)=\"selectAll()\"><i class=\"fas fa-check-double me-1\"></i>All</button>\n              <button class=\"btn-new\" (click)=\"deselectAll()\" *ngIf=\"selectedHosts.length\"><i class=\"fas fa-times me-1\"></i>None</button>\n              <button class=\"btn-new btn-new--primary\" (click)=\"connectSelected()\" *ngIf=\"selectedHosts.length\" ngbTooltip=\"Open selected in tabs\" [openDelay]=\"40\" container=\"body\"><i class=\"fas fa-play-circle me-1\"></i>Connect</button>\n              <button class=\"btn-new\" (click)=\"bulkEditSelected(selectedHosts)\" *ngIf=\"selectedHosts.length\" ngbTooltip=\"Edit credentials for selected hosts\" [openDelay]=\"40\" container=\"body\"><i class=\"fas fa-pencil-alt me-1\"></i>Edit</button>\n              <button class=\"btn-new btn-new--primary\" (click)=\"openMultiExecView(selectedHosts)\" *ngIf=\"selectedHosts.length\" ngbTooltip=\"Open MultiExec view with selected hosts\" [openDelay]=\"40\" container=\"body\"><i class=\"fas fa-broadcast-tower me-1\"></i>MultiExec</button>\n              <button class=\"btn-new\" (click)=\"toggleSelectionMode()\"><i class=\"fas fa-times\"></i>Cancel</button>\n            </ng-container>\n          </div>\n        </div>\n        <!-- Grid-->\n        <div class=\"connection-group\" *ngIf=\"viewMode !== 'list'\">\n          <div class=\"card\" *ngFor=\"let host of rootHosts\" [class.card--selected]=\"isHostSelected(host)\" [class.card--active]=\"isHostActive(host)\" [class.card--selectable]=\"selectionMode\" [attr.draggable]=\"selectionMode ? null : true\" (dragstart)=\"!selectionMode &amp;&amp; onDragStart(host, $event)\" (dragend)=\"onDragEnd($event)\" [class.drag-over]=\"dragOverHostId === host.id\" (dragover)=\"!selectionMode &amp;&amp; onDragOverHost($event, host.id)\" (dragleave)=\"onDragLeave()\" (drop)=\"!selectionMode &amp;&amp; onDropOnHost(host)\" (click)=\"onHostClick(host, $event)\" (contextmenu)=\"onHostContextMenu(host, $event)\" (dblclick)=\"onHostDoubleClick(host, $event)\">\n            <label class=\"host-checkbox\" *ngIf=\"selectionMode\" (click)=\"$event.stopPropagation()\" (dblclick)=\"$event.stopPropagation()\">\n              <input type=\"checkbox\" [checked]=\"isHostSelected(host)\" (click)=\"toggleHostSelection(host, $event)\">\n            </label>\n            <div class=\"card-body\">\n              <div class=\"card-top\"><span class=\"icon\" [style.color]=\"getHostIconColor(host)\"><i [class]=\"getHostIcon(host)\"></i></span><span class=\"group-dot\" *ngIf=\"!selectedGroup &amp;&amp; getHostGroupColor(host)\" [style.background]=\"getHostGroupColor(host)\" [title]=\"getHostGroup(host)?.name\"></span>\n                <h6 [title]=\"host.name\">{{ host.name }}</h6>\n              </div><div class=\"host-tags\" *ngIf=\"getHostTagChips(host).length\"><span class=\"host-tag\" *ngFor=\"let c of getHostTagChips(host)\" [class.host-tag--group]=\"c.fromGroup\" [class.host-tag--match]=\"c.match\" [title]=\"c.fromGroup ? 'Tag from group ' + c.group : 'Tag'\"><i class=\"fas fa-folder\" *ngIf=\"c.fromGroup\"></i>{{ c.tag }}</span></div>\n              <div class=\"info-text\">\n                <p [title]=\"getHostDescription(host)\">{{ getHostDescription(host) }}</p>\n              </div>\n            </div><span class=\"status-dot card-status-dot\" [attr.title]=\"getHostStatus(host) !== 'unknown' ? 'Status: ' + getHostStatus(host) : null\" [ngClass]=\"{'status-online': getHostStatus(host) === 'online', 'status-offline': getHostStatus(host) === 'offline', 'status-checking': getHostStatus(host) === 'checking'}\"></span>\n            <div class=\"card-options\" ngbDropdown placement=\"bottom-end top-end\" (openChange)=\"submenuKey = null\">\n              <button class=\"btn-dots\" ngbDropdownToggle title=\"Actions\" aria-label=\"Actions\" (click)=\"$event.stopPropagation()\"><i class=\"fas fa-ellipsis-v\"></i></button>\n              <div class=\"dropdown-menu\" ngbDropdownMenu>\n                <button class=\"dropdown-item\" ngbDropdownItem (click)=\"connect(host); $event.stopPropagation()\"><i class=\"fas fa-play me-2\"></i>Connect</button>\n                <div class=\"dropdown-divider\"></div>\n                <button class=\"dropdown-item\" ngbDropdownItem (click)=\"duplicateHost(host, $event)\"><i class=\"fas fa-copy me-2\"></i>Duplicate</button><button class=\"dropdown-item\" ngbDropdownItem *ngIf=\"getMoveScope(host).length === 1\" (click)=\"copySshCommands([host]); $event.stopPropagation()\"><i class=\"fas fa-terminal me-2\"></i>Copy SSH command</button>\n                <button class=\"cm-submenu-toggle\" type=\"button\" (click)=\"toggleSubmenu('move:' + host.id, $event)\" [attr.aria-expanded]=\"submenuKey === 'move:' + host.id\"><i class=\"fas fa-folder-open me-2\"></i>Move to{{ getMoveScope(host).length > 1 ? ' (' + getMoveScope(host).length + ')' : '' }}<i class=\"fas cm-submenu-chevron\" [class.fa-chevron-down]=\"submenuKey === 'move:' + host.id\" [class.fa-chevron-right]=\"submenuKey !== 'move:' + host.id\"></i></button><div class=\"cm-submenu\" *ngIf=\"submenuKey === 'move:' + host.id\"><button class=\"dropdown-item\" ngbDropdownItem *ngFor=\"let g of groupsByName\" [disabled]=\"isMoveTargetCurrent(host, g.id)\" [title]=\"g.name\" (click)=\"moveToGroup(host, g.id, $event)\"><i class=\"fas fa-folder me-2\"></i><span class=\"cm-submenu-label\">{{ g.name }}</span><i class=\"fas fa-check ms-auto\" *ngIf=\"isMoveTargetCurrent(host, g.id)\"></i></button><div class=\"cm-submenu-empty\" *ngIf=\"!groupsByName.length\">No groups</div><button class=\"dropdown-item\" ngbDropdownItem *ngIf=\"canMoveToNoGroup(host)\" (click)=\"moveToGroup(host, null, $event)\"><i class=\"fas fa-times-circle me-2\"></i>No group</button></div><button class=\"dropdown-item\" ngbDropdownItem (click)=\"editHost(host, $event)\"><i class=\"fas fa-pencil-alt me-2\"></i>Edit</button>\n                <button class=\"dropdown-item text-danger\" ngbDropdownItem (click)=\"deleteHost(host, $event)\"><i class=\"fas fa-trash me-2\"></i>Delete</button>\n              </div>\n            </div>\n          </div>\n        </div>\n        <!-- List-->\n        <div class=\"list-group\" *ngIf=\"viewMode === 'list'\">\n          <div class=\"list-item\" *ngFor=\"let host of rootHosts\" [class.list-item--selected]=\"isHostSelected(host)\" [class.list-item--active]=\"isHostActive(host)\" [attr.draggable]=\"selectionMode ? null : true\" (dragstart)=\"!selectionMode &amp;&amp; onDragStart(host, $event)\" (dragend)=\"onDragEnd($event)\" [class.drag-over]=\"dragOverHostId === host.id\" (dragover)=\"!selectionMode &amp;&amp; onDragOverHost($event, host.id)\" (dragleave)=\"onDragLeave()\" (drop)=\"!selectionMode &amp;&amp; onDropOnHost(host)\" (click)=\"onHostClick(host, $event)\" (contextmenu)=\"onHostContextMenu(host, $event)\" (dblclick)=\"onHostDoubleClick(host, $event)\">\n            <input class=\"list-checkbox\" *ngIf=\"selectionMode\" type=\"checkbox\" [checked]=\"isHostSelected(host)\" (click)=\"toggleHostSelection(host, $event)\" (dblclick)=\"$event.stopPropagation()\"><span class=\"status-dot\" [attr.title]=\"getHostStatus(host) !== 'unknown' ? 'Status: ' + getHostStatus(host) : null\" [ngClass]=\"{'status-online': getHostStatus(host) === 'online', 'status-offline': getHostStatus(host) === 'offline', 'status-checking': getHostStatus(host) === 'checking'}\"></span><span class=\"icon\" [style.color]=\"getHostIconColor(host)\"><i [class]=\"getHostIcon(host)\"></i></span>\n            <div class=\"list-body\"><span class=\"list-title\"><span class=\"group-dot group-dot--inline\" *ngIf=\"!selectedGroup &amp;&amp; getHostGroupColor(host)\" [style.background]=\"getHostGroupColor(host)\" [title]=\"getHostGroup(host)?.name\"></span>{{ host.name }}</span><span class=\"list-sub\">{{ getHostDescription(host) }}</span><div class=\"host-tags\" *ngIf=\"getHostTagChips(host).length\"><span class=\"host-tag\" *ngFor=\"let c of getHostTagChips(host)\" [class.host-tag--group]=\"c.fromGroup\" [class.host-tag--match]=\"c.match\" [title]=\"c.fromGroup ? 'Tag from group ' + c.group : 'Tag'\"><i class=\"fas fa-folder\" *ngIf=\"c.fromGroup\"></i>{{ c.tag }}</span></div></div>\n            <div class=\"card-options\" ngbDropdown placement=\"bottom-end top-end\" (openChange)=\"submenuKey = null\">\n              <button class=\"btn-dots\" ngbDropdownToggle title=\"Actions\" aria-label=\"Actions\" (click)=\"$event.stopPropagation()\"><i class=\"fas fa-ellipsis-v\"></i></button>\n              <div class=\"dropdown-menu\" ngbDropdownMenu>\n                <button class=\"dropdown-item\" ngbDropdownItem (click)=\"connect(host); $event.stopPropagation()\"><i class=\"fas fa-play me-2\"></i>Connect</button>\n                <div class=\"dropdown-divider\"></div>\n                <button class=\"dropdown-item\" ngbDropdownItem (click)=\"duplicateHost(host, $event)\"><i class=\"fas fa-copy me-2\"></i>Duplicate</button><button class=\"dropdown-item\" ngbDropdownItem *ngIf=\"getMoveScope(host).length === 1\" (click)=\"copySshCommands([host]); $event.stopPropagation()\"><i class=\"fas fa-terminal me-2\"></i>Copy SSH command</button>\n                <button class=\"cm-submenu-toggle\" type=\"button\" (click)=\"toggleSubmenu('move:' + host.id, $event)\" [attr.aria-expanded]=\"submenuKey === 'move:' + host.id\"><i class=\"fas fa-folder-open me-2\"></i>Move to{{ getMoveScope(host).length > 1 ? ' (' + getMoveScope(host).length + ')' : '' }}<i class=\"fas cm-submenu-chevron\" [class.fa-chevron-down]=\"submenuKey === 'move:' + host.id\" [class.fa-chevron-right]=\"submenuKey !== 'move:' + host.id\"></i></button><div class=\"cm-submenu\" *ngIf=\"submenuKey === 'move:' + host.id\"><button class=\"dropdown-item\" ngbDropdownItem *ngFor=\"let g of groupsByName\" [disabled]=\"isMoveTargetCurrent(host, g.id)\" [title]=\"g.name\" (click)=\"moveToGroup(host, g.id, $event)\"><i class=\"fas fa-folder me-2\"></i><span class=\"cm-submenu-label\">{{ g.name }}</span><i class=\"fas fa-check ms-auto\" *ngIf=\"isMoveTargetCurrent(host, g.id)\"></i></button><div class=\"cm-submenu-empty\" *ngIf=\"!groupsByName.length\">No groups</div><button class=\"dropdown-item\" ngbDropdownItem *ngIf=\"canMoveToNoGroup(host)\" (click)=\"moveToGroup(host, null, $event)\"><i class=\"fas fa-times-circle me-2\"></i>No group</button></div><button class=\"dropdown-item\" ngbDropdownItem (click)=\"editHost(host, $event)\"><i class=\"fas fa-pencil-alt me-2\"></i>Edit</button>\n                <button class=\"dropdown-item text-danger\" ngbDropdownItem (click)=\"deleteHost(host, $event)\"><i class=\"fas fa-trash me-2\"></i>Delete</button>\n              </div>\n            </div>\n          </div>\n        </div>\n      </ng-container>\n      <!-- Empty-->\n      <div class=\"empty-state\" *ngIf=\"!visibleGroups.length &amp;&amp; !rootHosts.length &amp;&amp; !searchQuery\"><i class=\"fas fa-server fa-3x mb-3\"></i>\n        <p>No connections yet</p>\n        <div class=\"d-flex gap-2 mt-2\">\n          <button class=\"btn-new\" (click)=\"addGroup()\"><i class=\"fas fa-folder-plus me-1\"></i>New Group</button>\n          <button class=\"btn-new\" (click)=\"addHost()\"><i class=\"fas fa-plus me-1\"></i>New Host</button>\n        </div>\n      </div>\n    </ng-container>\n    <!-- GROUP DRILL-DOWN-->\n    <ng-container *ngIf=\"selectedGroup &amp;&amp; !searchQuery\">\n      <div class=\"group-title\"><span>Hosts</span>\n        <div class=\"d-flex gap-2\">\n          <ng-container *ngIf=\"!selectionMode\">\n            <ng-container *ngIf=\"groupHosts.length\">\n              <button class=\"btn-new\" (click)=\"toggleSelectionMode()\" ngbTooltip=\"Select hosts to connect\" [openDelay]=\"40\" container=\"body\"><i class=\"fas fa-check-square me-1\"></i>Select</button>\n            </ng-container>\n            <button class=\"btn-new\" (click)=\"addHost(selectedGroup.id)\"><i class=\"fas fa-plus\"></i>New Host</button>\n          </ng-container>\n          <ng-container *ngIf=\"selectionMode\"><span class=\"selection-count\">{{ selectedHosts.length }} selected</span>\n            <button class=\"btn-new\" (click)=\"selectAll()\"><i class=\"fas fa-check-double me-1\"></i>All</button>\n            <button class=\"btn-new\" (click)=\"deselectAll()\" *ngIf=\"selectedHosts.length\"><i class=\"fas fa-times me-1\"></i>None</button>\n            <button class=\"btn-new btn-new--primary\" (click)=\"connectSelected()\" *ngIf=\"selectedHosts.length\" ngbTooltip=\"Open selected in tabs\" [openDelay]=\"40\" container=\"body\"><i class=\"fas fa-play-circle me-1\"></i>Connect</button>\n            <button class=\"btn-new\" (click)=\"bulkEditSelected(selectedHosts)\" *ngIf=\"selectedHosts.length\" ngbTooltip=\"Edit credentials for selected hosts\" [openDelay]=\"40\" container=\"body\"><i class=\"fas fa-pencil-alt me-1\"></i>Edit</button>\n              <button class=\"btn-new btn-new--primary\" (click)=\"openMultiExecView(selectedHosts)\" *ngIf=\"selectedHosts.length\" ngbTooltip=\"Open MultiExec view with selected hosts\" [openDelay]=\"40\" container=\"body\"><i class=\"fas fa-broadcast-tower me-1\"></i>MultiExec</button>\n            <button class=\"btn-new\" (click)=\"toggleSelectionMode()\"><i class=\"fas fa-times\"></i>Cancel</button>\n          </ng-container>\n        </div>\n      </div>\n      <!-- Grid-->\n      <div class=\"connection-group\" *ngIf=\"viewMode !== 'list'\">\n        <div class=\"card\" *ngFor=\"let host of groupHosts\" [class.card--selected]=\"isHostSelected(host)\" [class.card--active]=\"isHostActive(host)\" [class.card--selectable]=\"selectionMode\" [attr.draggable]=\"selectionMode ? null : true\" (dragstart)=\"!selectionMode &amp;&amp; onDragStart(host, $event)\" (dragend)=\"onDragEnd($event)\" [class.drag-over]=\"dragOverHostId === host.id\" (dragover)=\"!selectionMode &amp;&amp; onDragOverHost($event, host.id)\" (dragleave)=\"onDragLeave()\" (drop)=\"!selectionMode &amp;&amp; onDropOnHost(host)\" (click)=\"onHostClick(host, $event)\" (contextmenu)=\"onHostContextMenu(host, $event)\" (dblclick)=\"onHostDoubleClick(host, $event)\">\n          <label class=\"host-checkbox\" *ngIf=\"selectionMode\" (click)=\"$event.stopPropagation()\" (dblclick)=\"$event.stopPropagation()\">\n            <input type=\"checkbox\" [checked]=\"isHostSelected(host)\" (click)=\"toggleHostSelection(host, $event)\">\n          </label>\n          <div class=\"card-body\">\n            <div class=\"card-top\"><span class=\"icon\" [style.color]=\"getHostIconColor(host)\"><i [class]=\"getHostIcon(host)\"></i></span><span class=\"group-dot\" *ngIf=\"!selectedGroup &amp;&amp; getHostGroupColor(host)\" [style.background]=\"getHostGroupColor(host)\" [title]=\"getHostGroup(host)?.name\"></span>\n              <h6 [title]=\"host.name\">{{ host.name }}</h6>\n            </div><div class=\"host-tags\" *ngIf=\"getHostTagChips(host).length\"><span class=\"host-tag\" *ngFor=\"let c of getHostTagChips(host)\" [class.host-tag--group]=\"c.fromGroup\" [class.host-tag--match]=\"c.match\" [title]=\"c.fromGroup ? 'Tag from group ' + c.group : 'Tag'\"><i class=\"fas fa-folder\" *ngIf=\"c.fromGroup\"></i>{{ c.tag }}</span></div>\n            <div class=\"info-text\">\n              <p [title]=\"getHostDescription(host)\">{{ getHostDescription(host) }}</p>\n            </div>\n          </div><span class=\"status-dot card-status-dot\" [attr.title]=\"getHostStatus(host) !== 'unknown' ? 'Status: ' + getHostStatus(host) : null\" [ngClass]=\"{'status-online': getHostStatus(host) === 'online', 'status-offline': getHostStatus(host) === 'offline', 'status-checking': getHostStatus(host) === 'checking'}\"></span>\n          <div class=\"card-options\" ngbDropdown placement=\"bottom-end top-end\" (openChange)=\"submenuKey = null\">\n            <button class=\"btn-dots\" ngbDropdownToggle title=\"Actions\" aria-label=\"Actions\" (click)=\"$event.stopPropagation()\"><i class=\"fas fa-ellipsis-v\"></i></button>\n            <div class=\"dropdown-menu\" ngbDropdownMenu>\n              <button class=\"dropdown-item\" ngbDropdownItem (click)=\"connect(host); $event.stopPropagation()\"><i class=\"fas fa-play me-2\"></i>Connect</button>\n              <div class=\"dropdown-divider\"></div>\n              <button class=\"dropdown-item\" ngbDropdownItem (click)=\"duplicateHost(host, $event)\"><i class=\"fas fa-copy me-2\"></i>Duplicate</button><button class=\"dropdown-item\" ngbDropdownItem *ngIf=\"getMoveScope(host).length === 1\" (click)=\"copySshCommands([host]); $event.stopPropagation()\"><i class=\"fas fa-terminal me-2\"></i>Copy SSH command</button>\n              <button class=\"cm-submenu-toggle\" type=\"button\" (click)=\"toggleSubmenu('move:' + host.id, $event)\" [attr.aria-expanded]=\"submenuKey === 'move:' + host.id\"><i class=\"fas fa-folder-open me-2\"></i>Move to{{ getMoveScope(host).length > 1 ? ' (' + getMoveScope(host).length + ')' : '' }}<i class=\"fas cm-submenu-chevron\" [class.fa-chevron-down]=\"submenuKey === 'move:' + host.id\" [class.fa-chevron-right]=\"submenuKey !== 'move:' + host.id\"></i></button><div class=\"cm-submenu\" *ngIf=\"submenuKey === 'move:' + host.id\"><button class=\"dropdown-item\" ngbDropdownItem *ngFor=\"let g of groupsByName\" [disabled]=\"isMoveTargetCurrent(host, g.id)\" [title]=\"g.name\" (click)=\"moveToGroup(host, g.id, $event)\"><i class=\"fas fa-folder me-2\"></i><span class=\"cm-submenu-label\">{{ g.name }}</span><i class=\"fas fa-check ms-auto\" *ngIf=\"isMoveTargetCurrent(host, g.id)\"></i></button><div class=\"cm-submenu-empty\" *ngIf=\"!groupsByName.length\">No groups</div><button class=\"dropdown-item\" ngbDropdownItem *ngIf=\"canMoveToNoGroup(host)\" (click)=\"moveToGroup(host, null, $event)\"><i class=\"fas fa-times-circle me-2\"></i>No group</button></div><button class=\"dropdown-item\" ngbDropdownItem (click)=\"editHost(host, $event)\"><i class=\"fas fa-pencil-alt me-2\"></i>Edit</button>\n              <button class=\"dropdown-item text-danger\" ngbDropdownItem (click)=\"deleteHost(host, $event)\"><i class=\"fas fa-trash me-2\"></i>Delete</button>\n            </div>\n          </div>\n        </div>\n      </div>\n      <!-- List-->\n      <div class=\"list-group\" *ngIf=\"viewMode === 'list'\">\n        <div class=\"list-item\" *ngFor=\"let host of groupHosts\" [class.list-item--selected]=\"isHostSelected(host)\" [class.list-item--active]=\"isHostActive(host)\" [attr.draggable]=\"selectionMode ? null : true\" (dragstart)=\"!selectionMode &amp;&amp; onDragStart(host, $event)\" (dragend)=\"onDragEnd($event)\" [class.drag-over]=\"dragOverHostId === host.id\" (dragover)=\"!selectionMode &amp;&amp; onDragOverHost($event, host.id)\" (dragleave)=\"onDragLeave()\" (drop)=\"!selectionMode &amp;&amp; onDropOnHost(host)\" (click)=\"onHostClick(host, $event)\" (contextmenu)=\"onHostContextMenu(host, $event)\" (dblclick)=\"onHostDoubleClick(host, $event)\">\n          <input class=\"list-checkbox\" *ngIf=\"selectionMode\" type=\"checkbox\" [checked]=\"isHostSelected(host)\" (click)=\"toggleHostSelection(host, $event)\" (dblclick)=\"$event.stopPropagation()\"><span class=\"status-dot\" [attr.title]=\"getHostStatus(host) !== 'unknown' ? 'Status: ' + getHostStatus(host) : null\" [ngClass]=\"{'status-online': getHostStatus(host) === 'online', 'status-offline': getHostStatus(host) === 'offline', 'status-checking': getHostStatus(host) === 'checking'}\"></span><span class=\"icon\" [style.color]=\"getHostIconColor(host)\"><i [class]=\"getHostIcon(host)\"></i></span>\n          <div class=\"list-body\"><span class=\"list-title\"><span class=\"group-dot group-dot--inline\" *ngIf=\"!selectedGroup &amp;&amp; getHostGroupColor(host)\" [style.background]=\"getHostGroupColor(host)\" [title]=\"getHostGroup(host)?.name\"></span>{{ host.name }}</span><span class=\"list-sub\">{{ getHostDescription(host) }}</span><div class=\"host-tags\" *ngIf=\"getHostTagChips(host).length\"><span class=\"host-tag\" *ngFor=\"let c of getHostTagChips(host)\" [class.host-tag--group]=\"c.fromGroup\" [class.host-tag--match]=\"c.match\" [title]=\"c.fromGroup ? 'Tag from group ' + c.group : 'Tag'\"><i class=\"fas fa-folder\" *ngIf=\"c.fromGroup\"></i>{{ c.tag }}</span></div></div>\n          <div class=\"card-options\" ngbDropdown placement=\"bottom-end top-end\" (openChange)=\"submenuKey = null\">\n            <button class=\"btn-dots\" ngbDropdownToggle title=\"Actions\" aria-label=\"Actions\" (click)=\"$event.stopPropagation()\"><i class=\"fas fa-ellipsis-v\"></i></button>\n            <div class=\"dropdown-menu\" ngbDropdownMenu>\n              <button class=\"dropdown-item\" ngbDropdownItem (click)=\"connect(host); $event.stopPropagation()\"><i class=\"fas fa-play me-2\"></i>Connect</button>\n              <div class=\"dropdown-divider\"></div>\n              <button class=\"dropdown-item\" ngbDropdownItem (click)=\"duplicateHost(host, $event)\"><i class=\"fas fa-copy me-2\"></i>Duplicate</button><button class=\"dropdown-item\" ngbDropdownItem *ngIf=\"getMoveScope(host).length === 1\" (click)=\"copySshCommands([host]); $event.stopPropagation()\"><i class=\"fas fa-terminal me-2\"></i>Copy SSH command</button>\n              <button class=\"cm-submenu-toggle\" type=\"button\" (click)=\"toggleSubmenu('move:' + host.id, $event)\" [attr.aria-expanded]=\"submenuKey === 'move:' + host.id\"><i class=\"fas fa-folder-open me-2\"></i>Move to{{ getMoveScope(host).length > 1 ? ' (' + getMoveScope(host).length + ')' : '' }}<i class=\"fas cm-submenu-chevron\" [class.fa-chevron-down]=\"submenuKey === 'move:' + host.id\" [class.fa-chevron-right]=\"submenuKey !== 'move:' + host.id\"></i></button><div class=\"cm-submenu\" *ngIf=\"submenuKey === 'move:' + host.id\"><button class=\"dropdown-item\" ngbDropdownItem *ngFor=\"let g of groupsByName\" [disabled]=\"isMoveTargetCurrent(host, g.id)\" [title]=\"g.name\" (click)=\"moveToGroup(host, g.id, $event)\"><i class=\"fas fa-folder me-2\"></i><span class=\"cm-submenu-label\">{{ g.name }}</span><i class=\"fas fa-check ms-auto\" *ngIf=\"isMoveTargetCurrent(host, g.id)\"></i></button><div class=\"cm-submenu-empty\" *ngIf=\"!groupsByName.length\">No groups</div><button class=\"dropdown-item\" ngbDropdownItem *ngIf=\"canMoveToNoGroup(host)\" (click)=\"moveToGroup(host, null, $event)\"><i class=\"fas fa-times-circle me-2\"></i>No group</button></div><button class=\"dropdown-item\" ngbDropdownItem (click)=\"editHost(host, $event)\"><i class=\"fas fa-pencil-alt me-2\"></i>Edit</button>\n              <button class=\"dropdown-item text-danger\" ngbDropdownItem (click)=\"deleteHost(host, $event)\"><i class=\"fas fa-trash me-2\"></i>Delete</button>\n            </div>\n          </div>\n        </div>\n      </div>\n      <div class=\"empty-state\" *ngIf=\"!groupHosts.length &amp;&amp; !searchQuery\"><i class=\"fas fa-server fa-2x mb-2\"></i>\n        <p>No hosts in this group</p>\n        <button class=\"btn-new mt-2\" (click)=\"addHost(selectedGroup.id)\"><i class=\"fas fa-plus me-1\"></i>Add Host</button>\n      </div>\n    </ng-container>\n  </div>\n</div>";
+module.exports = __WEBPACK_NAMESPACE_OBJECT__;
+});
+
+// MODULE: ./src/components/groupEditor.component.html
+var groupEditor_component_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
+const __WEBPACK_NAMESPACE_OBJECT__ = "\n<div class=\"modal-header\">\n  <h5 class=\"modal-title\"><i class=\"fas fa-folder me-2\"></i>{{ editMode ? 'Edit Group' : 'New Group' }}</h5>\n  <button class=\"btn-close\" (click)=\"cancel()\"></button>\n</div>\n<div class=\"modal-body\">\n  <form>\n    <div class=\"mb-3\">\n      <label class=\"form-label\">Group Name *</label>\n      <input class=\"form-control\" type=\"text\" [(ngModel)]=\"group.name\" name=\"groupName\" placeholder=\"e.g. Production Servers\" required autofocus>\n    </div>\n    <div class=\"mb-3\">\n      <label class=\"form-label\">Color</label>\n      <div class=\"d-flex flex-wrap align-items-center gap-2\" role=\"radiogroup\" aria-label=\"Group color\"><button class=\"btn p-0 d-inline-flex align-items-center justify-content-center\" type=\"button\" role=\"radio\" *ngFor=\"let c of palette\" [title]=\"c.label\" [attr.aria-label]=\"c.label\" [attr.aria-checked]=\"group.color === c.key\" (click)=\"group.color = c.key\" style=\"width:26px;height:26px;border-radius:50%;border:2px solid transparent\" [style.background]=\"c.css\" [style.border-color]=\"group.color === c.key ? 'var(--bs-body-color)' : 'transparent'\"><i class=\"fas fa-check\" style=\"font-size:.7rem;color:var(--bs-body-bg)\" *ngIf=\"group.color === c.key\"></i></button><button class=\"btn btn-sm btn-outline-secondary ms-1\" type=\"button\" role=\"radio\" [attr.aria-checked]=\"!isPaletteColor(group.color)\" [class.active]=\"!isPaletteColor(group.color)\" (click)=\"group.color = ''\">No color</button></div>\n    </div>\n    <div class=\"mb-3\">\n      <label class=\"form-label\">Tags<small class=\"text-secondary ms-2\">(comma separated)</small></label>\n      <input class=\"form-control\" type=\"text\" [(ngModel)]=\"tagsText\" name=\"groupTags\" placeholder=\"prod, linux\">\n      <small class=\"text-secondary d-block mt-1\">Every host in this group gets these tags in search (<code>tag:</code>), on top of its own tags.</small>\n    </div>\n  </form>\n</div>\n<div class=\"modal-footer\">\n  <button class=\"btn btn-secondary\" (click)=\"cancel()\">Cancel</button>\n  <button class=\"btn btn-primary\" (click)=\"save()\" [disabled]=\"!isValid\"><i class=\"fas fa-save me-1\"></i>{{ editMode ? 'Save' : 'Create Group' }}</button>\n</div>";
+module.exports = __WEBPACK_NAMESPACE_OBJECT__;
+});
+
+// MODULE: ./src/components/hostEditor.component.html
+var hostEditor_component_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
+const __WEBPACK_NAMESPACE_OBJECT__ = "\n<div class=\"modal-header\">\n  <h5 class=\"modal-title\"><i class=\"fas fa-server me-2\"></i>{{ bulkHosts.length > 1 ? 'Edit Credentials' : (editMode ? 'Edit Host' : 'Add New Host') }}</h5>\n  <button class=\"btn-close\" (click)=\"cancel()\"></button>\n</div>\n<div class=\"modal-body\">\n  <div class=\"alert alert-warning\" *ngIf=\"!vaultEnabled\"><i class=\"fas fa-exclamation-triangle me-2\"></i>Vault is not enabled, so passwords and private keys will not be saved.\n\n    Enable it in Settings → Vault.\n  </div>\n  <form>\n    <div class=\"alert alert-info\" *ngIf=\"bulkHosts.length > 1\"><i class=\"fas fa-layer-group me-2\"></i>Username and credentials will be applied to {{ bulkHosts.length }} selected SSH hosts. Other host fields stay unchanged.</div>\n    <div class=\"row g-3 mb-3\" *ngIf=\"bulkHosts.length > 1\">\n      <div class=\"col-12\">\n        <label class=\"form-label\">Username</label>\n        <input class=\"form-control\" type=\"text\" [(ngModel)]=\"host.username\" name=\"bulkHostUser\" [placeholder]=\"usernamePlaceholder\">\n      </div>\n    </div>\n    <div class=\"row g-3\" *ngIf=\"bulkHosts.length <= 1\">\n      <div class=\"col-12\">\n        <label class=\"form-label\">Name *</label>\n        <input class=\"form-control\" type=\"text\" [(ngModel)]=\"host.name\" name=\"hostName\" placeholder=\"e.g. Production Server\" required>\n      </div>\n      <div class=\"col-md-4\">\n        <label class=\"form-label\">Type *</label>\n        <select class=\"form-select\" [(ngModel)]=\"host.type\" name=\"hostType\" (ngModelChange)=\"onTypeChange()\">\n          <option *ngFor=\"let t of availableTypes\" [value]=\"t.id\">{{ t.label }}</option>\n        </select>\n      </div>\n      <div class=\"col-md-5\">\n        <label class=\"form-label\">{{ hostLabel }} *</label>\n        <input class=\"form-control\" type=\"text\" [(ngModel)]=\"host.host\" name=\"hostAddr\" [placeholder]=\"host.type === 'serial' ? 'COM3 or /dev/ttyUSB0' : '192.168.1.1'\" required>\n      </div>\n      <div class=\"col-md-3\">\n        <label class=\"form-label\">{{ portLabel }}</label>\n        <input class=\"form-control\" type=\"number\" [(ngModel)]=\"host.port\" name=\"hostPort\" min=\"1\">\n      </div>\n      <div class=\"col-12\">\n        <label class=\"form-label\">Username</label>\n        <input class=\"form-control\" type=\"text\" [(ngModel)]=\"host.username\" name=\"hostUser\" [placeholder]=\"usernamePlaceholder\">\n      </div>\n    </div>\n    <hr class=\"my-3\" *ngIf=\"host.type === 'ssh' && bulkHosts.length <= 1\">\n    <div class=\"row g-3\" *ngIf=\"host.type === 'ssh' && bulkHosts.length <= 1\"><div class=\"col-12\"><label class=\"form-label\">Connection Type</label><select class=\"form-select\" [ngModel]=\"host.jumpHost?.enabled ? 'jump' : 'direct'\" name=\"connectionMode\" (ngModelChange)=\"setJumpHostEnabled($event === 'jump')\"><option value=\"direct\">Direct connection</option><option value=\"jump\">Via Jump Host</option></select></div><ng-container *ngIf=\"host.jumpHost?.enabled\"><div class=\"col-12\"><label class=\"form-label\">Connect through<small class=\"jump-hint ms-2\">(in this order — the first one is reached first)</small></label><div class=\"jump-hop\" *ngFor=\"let hop of jumpHops; let i = index; let first = first; let last = last; trackBy: trackHop\"><div class=\"jump-hop-head\"><span class=\"jump-hop-num\" [title]=\"'Hop ' + (i + 1)\">{{ i + 1 }}</span><select class=\"form-select form-select-sm jump-hop-mode\" [(ngModel)]=\"hop.mode\" [name]=\"'hopMode' + i\" (ngModelChange)=\"onHopModeChange(hop)\"><option value=\"existing\">Host from the list</option><option value=\"manual\">Enter manually</option></select><select class=\"form-select form-select-sm jump-hop-host\" *ngIf=\"hop.mode === 'existing'\" [(ngModel)]=\"hop.hostId\" [name]=\"'hopHost' + i\"><option [ngValue]=\"null\">Select a host…</option><option *ngFor=\"let h of hopCandidates(hop)\" [ngValue]=\"h.id\">{{ h.name }} — {{ h.username || 'user' }}@{{ h.host }}{{ h.port && h.port !== 22 ? ':' + h.port : '' }}</option></select><span class=\"jump-hop-spacer\" *ngIf=\"hop.mode === 'manual'\"></span><div class=\"btn-group btn-group-sm jump-hop-actions\"><button class=\"btn btn-outline-secondary\" type=\"button\" title=\"Move up (reach it earlier)\" aria-label=\"Move up\" [disabled]=\"first\" (click)=\"moveJumpHop(i, -1)\"><i class=\"fas fa-arrow-up\"></i></button><button class=\"btn btn-outline-secondary\" type=\"button\" title=\"Move down (reach it later)\" aria-label=\"Move down\" [disabled]=\"last\" (click)=\"moveJumpHop(i, 1)\"><i class=\"fas fa-arrow-down\"></i></button><button class=\"btn btn-outline-danger\" type=\"button\" title=\"Remove this jump host\" aria-label=\"Remove jump host\" (click)=\"removeJumpHop(i)\"><i class=\"fas fa-times\"></i></button></div></div><div class=\"row g-2 mt-1\" *ngIf=\"hop.mode === 'manual'\"><div class=\"col-md-5\"><label class=\"form-label\">Host / IP *</label><input class=\"form-control form-control-sm\" type=\"text\" [(ngModel)]=\"hop.host\" [name]=\"'hopAddr' + i\" placeholder=\"bastion.example.com\"></div><div class=\"col-md-3\"><label class=\"form-label\">Port</label><input class=\"form-control form-control-sm\" type=\"number\" [(ngModel)]=\"hop.port\" [name]=\"'hopPort' + i\" min=\"1\" placeholder=\"22\"></div><div class=\"col-md-4\"><label class=\"form-label\">Username</label><input class=\"form-control form-control-sm\" type=\"text\" [(ngModel)]=\"hop.username\" [name]=\"'hopUser' + i\" placeholder=\"jumpuser\"></div><div class=\"col-md-5\"><label class=\"form-label\">Auth type</label><select class=\"form-select form-select-sm\" [(ngModel)]=\"hop.creds.authType\" [name]=\"'hopAuth' + i\"><option value=\"none\">None (ask at connect time)</option><option value=\"password\">Password</option><option value=\"privateKey\">Private Key</option><option value=\"agent\">Agent</option></select></div><div class=\"col-md-7\" *ngIf=\"hop.creds.authType === 'password'\"><label class=\"form-label\">Password</label><div class=\"input-group input-group-sm\"><input class=\"form-control\" [type]=\"hop.showPassword ? 'text' : 'password'\" [(ngModel)]=\"hop.creds.password\" [name]=\"'hopPassword' + i\" placeholder=\"Enter password\" [disabled]=\"!vaultEnabled\"><button class=\"btn btn-outline-secondary\" type=\"button\" (click)=\"hop.showPassword = !hop.showPassword\" [title]=\"hop.showPassword ? 'Hide password' : 'Show password'\"><i [class]=\"hop.showPassword ? 'fas fa-eye-slash' : 'fas fa-eye'\"></i></button></div></div><ng-container *ngIf=\"hop.creds.authType === 'privateKey'\"><div class=\"col-md-7\"><label class=\"form-label\">Private key file</label><input class=\"form-control form-control-sm\" type=\"file\" [name]=\"'hopKey' + i\" (change)=\"onHopKeyFileChange(hop, $event)\" [disabled]=\"!vaultEnabled\" *ngIf=\"!hop.creds.privateKey\"><div class=\"input-group input-group-sm\" *ngIf=\"hop.creds.privateKey\"><input class=\"form-control\" type=\"text\" [value]=\"hop.creds.privateKey\" readonly><button class=\"btn btn-outline-secondary\" type=\"button\" title=\"Choose another key\" (click)=\"hop.creds.privateKey = undefined\"><i class=\"fas fa-times\"></i></button></div></div><div class=\"col-12\"><label class=\"form-label\">Passphrase</label><input class=\"form-control form-control-sm\" type=\"password\" [(ngModel)]=\"hop.creds.passphrase\" [name]=\"'hopPassphrase' + i\" placeholder=\"Leave empty if key has no passphrase\" [disabled]=\"!vaultEnabled\"></div></ng-container></div></div><button class=\"btn btn-sm btn-outline-primary mt-1\" type=\"button\" (click)=\"addJumpHop()\"><i class=\"fas fa-plus me-1\"></i>Add jump host</button></div><div class=\"col-12\"><div class=\"jump-chain\" title=\"Connection path: the first host is reached first\"><span class=\"jump-chain-you\"><i class=\"fas fa-laptop me-1\"></i>You</span><i class=\"fas fa-arrow-right\"></i><ng-container *ngFor=\"let hop of jumpChain.hops\"><span [class.jump-chain-hop--inline]=\"hop.inline\" [class.jump-chain-hop--inherited]=\"hop.inherited\">{{ hop.label }}</span><i class=\"fas fa-arrow-right\"></i></ng-container><span class=\"jump-chain-target\">{{ targetHostLabel }}</span></div><small class=\"text-warning d-block mt-1\" *ngIf=\"jumpChain.loop\"><i class=\"fas fa-exclamation-triangle me-1\"></i>Jump hosts point to each other in a loop at \"{{ jumpChain.loop }}\" — the chain stops there.</small><small class=\"jump-hint d-block mt-1\" *ngIf=\"jumpChain.inheritedFrom\"><i class=\"fas fa-info-circle me-1\"></i>Faded hops come from the jump host settings of \"{{ jumpChain.inheritedFrom }}\".</small></div></ng-container></div>\n    <hr class=\"my-3\">\n    <h6 class=\"mb-3\"><i class=\"fas fa-key me-2\"></i>Authentication<span class=\"badge bg-success ms-2\" *ngIf=\"vaultEnabled\">Encrypted</span><span class=\"badge bg-secondary ms-2\" *ngIf=\"!vaultEnabled\">Vault disabled</span></h6>\n    <div class=\"row g-3\" *ngIf=\"host.type === 'ssh'\">\n      <div class=\"col-12\">\n        <label class=\"form-label\">Auth type</label>\n        <select class=\"form-select\" [(ngModel)]=\"credentials.authType\" name=\"authType\">\n          <option value=\"none\">None (ask at connect time)</option>\n          <option value=\"password\">Password</option>\n          <option value=\"privateKey\">Private Key</option>\n          <option value=\"agent\">Agent</option>\n        </select>\n      </div>\n      <div class=\"col-12\" *ngIf=\"credentials.authType === 'password'\">\n        <label class=\"form-label\">Password</label>\n        <div class=\"input-group\">\n          <input class=\"form-control\" [type]=\"showPassword ? &quot;text&quot; : &quot;password&quot;\" [(ngModel)]=\"credentials.password\" name=\"hostPassword\" placeholder=\"Enter password\" [disabled]=\"!vaultEnabled\">\n          <button class=\"btn btn-outline-secondary\" type=\"button\" (click)=\"showPassword = !showPassword\" [title]=\"showPassword ? &quot;Hide password&quot; : &quot;Show password&quot;\"><i [class]=\"showPassword ? &quot;fas fa-eye-slash&quot; : &quot;fas fa-eye&quot;\"></i></button>\n        </div>\n      </div>\n      <ng-container *ngIf=\"credentials.authType === 'privateKey'\">\n        <div class=\"col-12\">\n          <label class=\"form-label\">Private Key File</label>\n          <input class=\"form-control\" type=\"file\" name=\"privateKeyFile\" (change)=\"onPrivateKeyFileChange($event)\" [disabled]=\"!vaultEnabled\" *ngIf=\"!credentials.privateKey\"><input class=\"form-control\" type=\"text\" value=\"Key loaded\" readonly *ngIf=\"credentials.privateKey\"><small class=\"text-secondary mt-1 d-block\" *ngIf=\"credentials.privateKey\"><i class=\"fas fa-check-circle text-success me-1\"></i>Key loaded</small>\n        </div>\n        <div class=\"col-12\">\n          <label class=\"form-label\">Passphrase</label><small class=\"text-secondary ms-2\">(optional)</small>\n          <div class=\"input-group\">\n            <input class=\"form-control\" [type]=\"showPassphrase ? &quot;text&quot; : &quot;password&quot;\" [(ngModel)]=\"credentials.passphrase\" name=\"hostPassphrase\" placeholder=\"Leave empty if key has no passphrase\" [disabled]=\"!vaultEnabled\">\n            <button class=\"btn btn-outline-secondary\" type=\"button\" (click)=\"showPassphrase = !showPassphrase\" [title]=\"showPassphrase ? &quot;Hide passphrase&quot; : &quot;Show passphrase&quot;\"><i [class]=\"showPassphrase ? &quot;fas fa-eye-slash&quot; : &quot;fas fa-eye&quot;\"></i></button>\n          </div>\n        </div>\n      </ng-container>\n    </div>\n    <div class=\"text-secondary small\" *ngIf=\"host.type !== 'ssh'\"><i class=\"fas fa-info-circle me-1\"></i>Authentication applies to SSH only.</div>\n    <hr class=\"my-3\" *ngIf=\"bulkHosts.length <= 1\">\n    <div class=\"row g-3\" *ngIf=\"bulkHosts.length <= 1\">\n      <div class=\"col-md-6\">\n        <label class=\"form-label\">Group</label>\n        <select class=\"form-select\" [(ngModel)]=\"host.groupId\" name=\"hostGroup\">\n          <option [ngValue]=\"null\">— No group —</option>\n          <option *ngFor=\"let g of groups\" [ngValue]=\"g.id\">{{ g.name }}</option>\n        </select>\n      </div>\n      <div class=\"col-md-6\">\n        <label class=\"form-label\">Tags<small class=\"text-secondary ms-2\">(comma separated)</small></label>\n        <input class=\"form-control\" type=\"text\" [(ngModel)]=\"tagsText\" name=\"hostTags\" placeholder=\"production, linux, web\">\n        <small class=\"text-secondary d-block mt-1\" *ngIf=\"groupTags.length\"><i class=\"fas fa-folder me-1\"></i>From group: {{ groupTags.join(', ') }}</small>\n      </div>\n      <div class=\"col-12\">\n        <label class=\"form-label\">Notes</label>\n        <textarea class=\"form-control\" rows=\"2\" [(ngModel)]=\"host.notes\" name=\"hostNotes\" placeholder=\"Optional notes...\"></textarea>\n      </div>\n    </div>\n  </form>\n</div>\n<div class=\"modal-footer\">\n  <button class=\"btn btn-secondary\" (click)=\"cancel()\">Cancel</button>\n  <button class=\"btn btn-primary\" (click)=\"save()\" [disabled]=\"!isValid\"><i class=\"fas fa-save me-1\"></i>{{ bulkHosts.length > 1 ? 'Apply Credentials' : (editMode ? 'Save Changes' : 'Add Host') }}</button>\n</div>";
+module.exports = __WEBPACK_NAMESPACE_OBJECT__;
+});
+
+// MODULE: ./src/components/multiExecTab.component.html
+var multiExecTab_component_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
+const __WEBPACK_NAMESPACE_OBJECT__ = "\n<div class=\"me-layout\" (dragover)=\"onLayoutDragOver($event)\" (dragleave)=\"onLayoutDragLeave($event)\" (drop)=\"onLayoutDrop($event)\" [class.me-layout--drag-over]=\"isDragOver\">\n  <!-- Loading state-->\n  <div class=\"me-loading\" *ngIf=\"isConnecting\"><i class=\"fas fa-circle-notch fa-spin fa-2x mb-3\"></i>\n    <p>Connecting to {{ hosts.length }} host{{ hosts.length !== 1 ? 's' : '' }}...</p>\n  </div>\n  <!-- Drop hint when no panes-->\n  <div class=\"me-drop-hint\" *ngIf=\"!isConnecting &amp;&amp; panes.length === 0\"><i class=\"fas fa-arrow-down fa-2x mb-2\"></i>\n    <p>Drop a host here or use Add button below</p>\n  </div>\n  <!-- Drag over overlay-->\n  <div class=\"me-drag-overlay\" *ngIf=\"isDragOver\"><i class=\"fas fa-plus-circle me-2\"></i>Drop to add host</div>\n  <!-- Panes grid-->\n  <div class=\"me-panes\" *ngIf=\"!isConnecting &amp;&amp; panes.length &gt; 0\" [ngStyle]=\"gridStyle\">\n    <div class=\"me-pane\" *ngFor=\"let pane of panes; let i = index; trackBy: trackByPane\" [class.me-pane--active]=\"isTarget(pane.host)\" [class.me-pane--drag-over]=\"dragOverPaneIndex === i\" (dragover)=\"onPaneDragOver($event, i)\" (dragleave)=\"onPaneDragLeave()\" (drop)=\"onPaneDrop($event, i)\">\n      <div class=\"me-pane-header\" draggable=\"true\" (dragstart)=\"onPaneHeaderDragStart($event, i)\" (dragend)=\"onPaneDragEnd()\" ngbTooltip=\"Drag to reorder\" [openDelay]=\"40\" container=\"body\"><i class=\"me-1\" [class]=\"getHostIcon(pane.host)\"></i><span class=\"me-pane-title\">{{ pane.host.name }}</span>\n        <button class=\"me-pane-close\" (mousedown)=\"$event.stopPropagation()\" (click)=\"$event.stopPropagation(); removePane(pane)\" ngbTooltip=\"Remove host\" [openDelay]=\"40\" container=\"body\"><i class=\"fas fa-times\"></i></button>\n      </div>\n      <div class=\"me-pane-body\" #paneBody></div>\n    </div>\n  </div>\n  <!-- Command bar-->\n  <div class=\"me-cmdbar\" *ngIf=\"!isConnecting\">\n    <div class=\"me-broadcast-row\" #broadcastCapture tabindex=\"0\" (keydown)=\"onBroadcastKeyDown($event)\" (focus)=\"broadcastFocused = true\" (blur)=\"broadcastFocused = false\" [class.me-broadcast-row--active]=\"broadcastFocused &amp;&amp; targetIds.size &gt; 0\" [class.me-broadcast-row--empty]=\"targetIds.size === 0\"><i class=\"fas fa-keyboard me-broadcast-icon\"></i><span class=\"me-broadcast-hint\" *ngIf=\"targetIds.size === 0\">Select targets below...</span><span class=\"me-broadcast-hint\" *ngIf=\"targetIds.size &gt; 0 &amp;&amp; !broadcastFocused\">Click to broadcast to {{ targetIds.size }} terminal{{ targetIds.size !== 1 ? 's' : '' }}...</span><span class=\"me-broadcast-typing\" *ngIf=\"targetIds.size &gt; 0 &amp;&amp; broadcastFocused\">Broadcasting to {{ targetIds.size }} terminal{{ targetIds.size !== 1 ? 's' : '' }}<span class=\"me-broadcast-cursor\">▌</span></span></div>\n    <div class=\"me-cmdbar-top\"><span class=\"me-cmdbar-label\"><i class=\"fas fa-broadcast-tower me-1\"></i>Broadcast</span>\n      <div class=\"me-chips\">\n        <div class=\"me-chip-wrap\" *ngFor=\"let pane of panes; trackBy: trackByPane\">\n          <button class=\"me-chip\" [class.me-chip--on]=\"isTarget(pane.host)\" (click)=\"toggleTarget(pane.host)\"><i class=\"fas fa-check me-1\" *ngIf=\"isTarget(pane.host)\"></i><span class=\"me-group-dot\" *ngIf=\"getHostGroupColor(pane.host)\" [style.background]=\"getHostGroupColor(pane.host)\" [title]=\"getHostGroupName(pane.host)\"></span>{{ pane.host.name }}</button>\n          <button class=\"me-chip-remove\" (mousedown)=\"$event.stopPropagation()\" (click)=\"$event.stopPropagation(); removePane(pane)\" title=\"Remove host\" aria-label=\"Remove host\"><i class=\"fas fa-times\"></i></button>\n        </div>\n      </div>\n      <div class=\"ms-auto d-flex gap-1\">\n        <button class=\"me-btn\" (click)=\"toggleToolbar()\" [ngbTooltip]=\"toolbarPinned ? &quot;Hide toolbar&quot; : &quot;Show toolbar&quot;\" [openDelay]=\"40\" container=\"body\"><i class=\"fas fa-thumbtack me-1\"></i>{{ toolbarPinned ? 'Unpin' : 'Pin' }}</button>\n        <button class=\"me-btn\" (click)=\"selectAll()\">All</button>\n        <button class=\"me-btn\" (click)=\"deselectAll()\">None</button>\n        <div class=\"me-addhost-wrap\">\n          <div class=\"me-addhost-input-wrap\"><i class=\"fas fa-plus me-addhost-icon\"></i>\n            <input class=\"me-addhost-input\" type=\"text\" placeholder=\"Add host...\" [(ngModel)]=\"addHostQuery\" (focus)=\"addHostFocused = true\" (blur)=\"onAddHostBlur()\" (keydown)=\"onAddHostKeyDown($event)\"><i class=\"fas fa-times me-addhost-clear\" *ngIf=\"addHostQuery\" (mousedown)=\"$event.preventDefault()\" (click)=\"addHostQuery = &quot;&quot;; addHostFocused = true\"></i>\n          </div>\n          <div class=\"me-addhost-results\" *ngIf=\"addHostFocused &amp;&amp; addHostQuery\">\n            <button class=\"me-addhost-item\" *ngFor=\"let h of addHostResults; let i = index\" [class.me-addhost-item--active]=\"i === addHostHighlightIndex\" (mousedown)=\"$event.preventDefault()\" (click)=\"selectAddHost(h)\"><i class=\"me-2\" [class]=\"getHostIcon(h)\"></i>{{ h.name }}</button>\n            <div class=\"me-addhost-empty\" *ngIf=\"addHostResults.length === 0\">No matches</div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>";
+module.exports = __WEBPACK_NAMESPACE_OBJECT__;
+});
+
+// EXTERNAL MODULE: external "net"
+var external_net_namespaceFn = () => {
+	return __webpack_require__(403);
+};
+
+;// ./node_modules/tslib/tslib.es6.mjs
 /******************************************************************************
 Copyright (c) Microsoft Corporation.
 
@@ -864,409 +226,256 @@ PERFORMANCE OF THIS SOFTWARE.
 ***************************************************************************** */
 /* global Reflect, Promise, SuppressedError, Symbol, Iterator */
 
-var extendStatics = function (d, b) {
-  extendStatics = Object.setPrototypeOf || {
-    __proto__: []
-  } instanceof Array && function (d, b) {
-    d.__proto__ = b;
-  } || function (d, b) {
-    for (var p in b) if (Object.prototype.hasOwnProperty.call(b, p)) d[p] = b[p];
-  };
+var extendStatics = function(d, b) {
+  extendStatics = Object.setPrototypeOf ||
+      ({ __proto__: [] } instanceof Array && function (d, b) { d.__proto__ = b; }) ||
+      function (d, b) { for (var p in b) if (Object.prototype.hasOwnProperty.call(b, p)) d[p] = b[p]; };
   return extendStatics(d, b);
 };
+
 function __extends(d, b) {
-  if (typeof b !== "function" && b !== null) throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
+  if (typeof b !== "function" && b !== null)
+      throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
   extendStatics(d, b);
-  function __() {
-    this.constructor = d;
-  }
+  function __() { this.constructor = d; }
   d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
 }
-var __assign = function () {
+
+var __assign = function() {
   __assign = Object.assign || function __assign(t) {
-    for (var s, i = 1, n = arguments.length; i < n; i++) {
-      s = arguments[i];
-      for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p)) t[p] = s[p];
-    }
-    return t;
-  };
+      for (var s, i = 1, n = arguments.length; i < n; i++) {
+          s = arguments[i];
+          for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p)) t[p] = s[p];
+      }
+      return t;
+  }
   return __assign.apply(this, arguments);
-};
+}
+
 function __rest(s, e) {
   var t = {};
-  for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p) && e.indexOf(p) < 0) t[p] = s[p];
-  if (s != null && typeof Object.getOwnPropertySymbols === "function") for (var i = 0, p = Object.getOwnPropertySymbols(s); i < p.length; i++) {
-    if (e.indexOf(p[i]) < 0 && Object.prototype.propertyIsEnumerable.call(s, p[i])) t[p[i]] = s[p[i]];
-  }
+  for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p) && e.indexOf(p) < 0)
+      t[p] = s[p];
+  if (s != null && typeof Object.getOwnPropertySymbols === "function")
+      for (var i = 0, p = Object.getOwnPropertySymbols(s); i < p.length; i++) {
+          if (e.indexOf(p[i]) < 0 && Object.prototype.propertyIsEnumerable.call(s, p[i]))
+              t[p[i]] = s[p[i]];
+      }
   return t;
 }
+
 function __decorate(decorators, target, key, desc) {
-  var c = arguments.length,
-    r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc,
-    d;
-  if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
+  var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
+  if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
+  else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
   return c > 3 && r && Object.defineProperty(target, key, r), r;
 }
+
 function __param(paramIndex, decorator) {
-  return function (target, key) {
-    decorator(target, key, paramIndex);
-  };
+  return function (target, key) { decorator(target, key, paramIndex); }
 }
+
 function __esDecorate(ctor, descriptorIn, decorators, contextIn, initializers, extraInitializers) {
-  function accept(f) {
-    if (f !== void 0 && typeof f !== "function") throw new TypeError("Function expected");
-    return f;
-  }
-  var kind = contextIn.kind,
-    key = kind === "getter" ? "get" : kind === "setter" ? "set" : "value";
+  function accept(f) { if (f !== void 0 && typeof f !== "function") throw new TypeError("Function expected"); return f; }
+  var kind = contextIn.kind, key = kind === "getter" ? "get" : kind === "setter" ? "set" : "value";
   var target = !descriptorIn && ctor ? contextIn["static"] ? ctor : ctor.prototype : null;
   var descriptor = descriptorIn || (target ? Object.getOwnPropertyDescriptor(target, contextIn.name) : {});
-  var _,
-    done = false;
+  var _, done = false;
   for (var i = decorators.length - 1; i >= 0; i--) {
-    var context = {};
-    for (var p in contextIn) context[p] = p === "access" ? {} : contextIn[p];
-    for (var p in contextIn.access) context.access[p] = contextIn.access[p];
-    context.addInitializer = function (f) {
-      if (done) throw new TypeError("Cannot add initializers after decoration has completed");
-      extraInitializers.push(accept(f || null));
-    };
-    var result = (0, decorators[i])(kind === "accessor" ? {
-      get: descriptor.get,
-      set: descriptor.set
-    } : descriptor[key], context);
-    if (kind === "accessor") {
-      if (result === void 0) continue;
-      if (result === null || typeof result !== "object") throw new TypeError("Object expected");
-      if (_ = accept(result.get)) descriptor.get = _;
-      if (_ = accept(result.set)) descriptor.set = _;
-      if (_ = accept(result.init)) initializers.unshift(_);
-    } else if (_ = accept(result)) {
-      if (kind === "field") initializers.unshift(_);else descriptor[key] = _;
-    }
+      var context = {};
+      for (var p in contextIn) context[p] = p === "access" ? {} : contextIn[p];
+      for (var p in contextIn.access) context.access[p] = contextIn.access[p];
+      context.addInitializer = function (f) { if (done) throw new TypeError("Cannot add initializers after decoration has completed"); extraInitializers.push(accept(f || null)); };
+      var result = (0, decorators[i])(kind === "accessor" ? { get: descriptor.get, set: descriptor.set } : descriptor[key], context);
+      if (kind === "accessor") {
+          if (result === void 0) continue;
+          if (result === null || typeof result !== "object") throw new TypeError("Object expected");
+          if (_ = accept(result.get)) descriptor.get = _;
+          if (_ = accept(result.set)) descriptor.set = _;
+          if (_ = accept(result.init)) initializers.unshift(_);
+      }
+      else if (_ = accept(result)) {
+          if (kind === "field") initializers.unshift(_);
+          else descriptor[key] = _;
+      }
   }
   if (target) Object.defineProperty(target, contextIn.name, descriptor);
   done = true;
-}
-;
+};
+
 function __runInitializers(thisArg, initializers, value) {
   var useValue = arguments.length > 2;
   for (var i = 0; i < initializers.length; i++) {
-    value = useValue ? initializers[i].call(thisArg, value) : initializers[i].call(thisArg);
+      value = useValue ? initializers[i].call(thisArg, value) : initializers[i].call(thisArg);
   }
   return useValue ? value : void 0;
-}
-;
+};
+
 function __propKey(x) {
   return typeof x === "symbol" ? x : "".concat(x);
-}
-;
+};
+
 function __setFunctionName(f, name, prefix) {
   if (typeof name === "symbol") name = name.description ? "[".concat(name.description, "]") : "";
-  return Object.defineProperty(f, "name", {
-    configurable: true,
-    value: prefix ? "".concat(prefix, " ", name) : name
-  });
-}
-;
+  return Object.defineProperty(f, "name", { configurable: true, value: prefix ? "".concat(prefix, " ", name) : name });
+};
+
 function __metadata(metadataKey, metadataValue) {
   if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(metadataKey, metadataValue);
 }
+
 function __awaiter(thisArg, _arguments, P, generator) {
-  function adopt(value) {
-    return value instanceof P ? value : new P(function (resolve) {
-      resolve(value);
-    });
-  }
+  function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
   return new (P || (P = Promise))(function (resolve, reject) {
-    function fulfilled(value) {
-      try {
-        step(generator.next(value));
-      } catch (e) {
-        reject(e);
-      }
-    }
-    function rejected(value) {
-      try {
-        step(generator["throw"](value));
-      } catch (e) {
-        reject(e);
-      }
-    }
-    function step(result) {
-      result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
-    }
-    step((generator = generator.apply(thisArg, _arguments || [])).next());
+      function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+      function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+      function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+      step((generator = generator.apply(thisArg, _arguments || [])).next());
   });
 }
+
 function __generator(thisArg, body) {
-  var _ = {
-      label: 0,
-      sent: function () {
-        if (t[0] & 1) throw t[1];
-        return t[1];
-      },
-      trys: [],
-      ops: []
-    },
-    f,
-    y,
-    t,
-    g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
-  return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function () {
-    return this;
-  }), g;
-  function verb(n) {
-    return function (v) {
-      return step([n, v]);
-    };
-  }
+  var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+  return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+  function verb(n) { return function (v) { return step([n, v]); }; }
   function step(op) {
-    if (f) throw new TypeError("Generator is already executing.");
-    while (g && (g = 0, op[0] && (_ = 0)), _) try {
-      if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
-      if (y = 0, t) op = [op[0] & 2, t.value];
-      switch (op[0]) {
-        case 0:
-        case 1:
-          t = op;
-          break;
-        case 4:
-          _.label++;
-          return {
-            value: op[1],
-            done: false
-          };
-        case 5:
-          _.label++;
-          y = op[1];
-          op = [0];
-          continue;
-        case 7:
-          op = _.ops.pop();
-          _.trys.pop();
-          continue;
-        default:
-          if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) {
-            _ = 0;
-            continue;
+      if (f) throw new TypeError("Generator is already executing.");
+      while (g && (g = 0, op[0] && (_ = 0)), _) try {
+          if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+          if (y = 0, t) op = [op[0] & 2, t.value];
+          switch (op[0]) {
+              case 0: case 1: t = op; break;
+              case 4: _.label++; return { value: op[1], done: false };
+              case 5: _.label++; y = op[1]; op = [0]; continue;
+              case 7: op = _.ops.pop(); _.trys.pop(); continue;
+              default:
+                  if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                  if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                  if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                  if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                  if (t[2]) _.ops.pop();
+                  _.trys.pop(); continue;
           }
-          if (op[0] === 3 && (!t || op[1] > t[0] && op[1] < t[3])) {
-            _.label = op[1];
-            break;
-          }
-          if (op[0] === 6 && _.label < t[1]) {
-            _.label = t[1];
-            t = op;
-            break;
-          }
-          if (t && _.label < t[2]) {
-            _.label = t[2];
-            _.ops.push(op);
-            break;
-          }
-          if (t[2]) _.ops.pop();
-          _.trys.pop();
-          continue;
-      }
-      op = body.call(thisArg, _);
-    } catch (e) {
-      op = [6, e];
-      y = 0;
-    } finally {
-      f = t = 0;
-    }
-    if (op[0] & 5) throw op[1];
-    return {
-      value: op[0] ? op[1] : void 0,
-      done: true
-    };
+          op = body.call(thisArg, _);
+      } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+      if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
   }
 }
-var __createBinding = Object.create ? function (o, m, k, k2) {
+
+var __createBinding = Object.create ? (function(o, m, k, k2) {
   if (k2 === undefined) k2 = k;
   var desc = Object.getOwnPropertyDescriptor(m, k);
   if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
-    desc = {
-      enumerable: true,
-      get: function () {
-        return m[k];
-      }
-    };
+      desc = { enumerable: true, get: function() { return m[k]; } };
   }
   Object.defineProperty(o, k2, desc);
-} : function (o, m, k, k2) {
+}) : (function(o, m, k, k2) {
   if (k2 === undefined) k2 = k;
   o[k2] = m[k];
-};
+});
+
 function __exportStar(m, o) {
   for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(o, p)) __createBinding(o, m, p);
 }
+
 function __values(o) {
-  var s = typeof Symbol === "function" && Symbol.iterator,
-    m = s && o[s],
-    i = 0;
+  var s = typeof Symbol === "function" && Symbol.iterator, m = s && o[s], i = 0;
   if (m) return m.call(o);
   if (o && typeof o.length === "number") return {
-    next: function () {
-      if (o && i >= o.length) o = void 0;
-      return {
-        value: o && o[i++],
-        done: !o
-      };
-    }
+      next: function () {
+          if (o && i >= o.length) o = void 0;
+          return { value: o && o[i++], done: !o };
+      }
   };
   throw new TypeError(s ? "Object is not iterable." : "Symbol.iterator is not defined.");
 }
+
 function __read(o, n) {
   var m = typeof Symbol === "function" && o[Symbol.iterator];
   if (!m) return o;
-  var i = m.call(o),
-    r,
-    ar = [],
-    e;
+  var i = m.call(o), r, ar = [], e;
   try {
-    while ((n === void 0 || n-- > 0) && !(r = i.next()).done) ar.push(r.value);
-  } catch (error) {
-    e = {
-      error: error
-    };
-  } finally {
-    try {
-      if (r && !r.done && (m = i["return"])) m.call(i);
-    } finally {
-      if (e) throw e.error;
-    }
+      while ((n === void 0 || n-- > 0) && !(r = i.next()).done) ar.push(r.value);
+  }
+  catch (error) { e = { error: error }; }
+  finally {
+      try {
+          if (r && !r.done && (m = i["return"])) m.call(i);
+      }
+      finally { if (e) throw e.error; }
   }
   return ar;
 }
 
 /** @deprecated */
 function __spread() {
-  for (var ar = [], i = 0; i < arguments.length; i++) ar = ar.concat(__read(arguments[i]));
+  for (var ar = [], i = 0; i < arguments.length; i++)
+      ar = ar.concat(__read(arguments[i]));
   return ar;
 }
 
 /** @deprecated */
 function __spreadArrays() {
   for (var s = 0, i = 0, il = arguments.length; i < il; i++) s += arguments[i].length;
-  for (var r = Array(s), k = 0, i = 0; i < il; i++) for (var a = arguments[i], j = 0, jl = a.length; j < jl; j++, k++) r[k] = a[j];
+  for (var r = Array(s), k = 0, i = 0; i < il; i++)
+      for (var a = arguments[i], j = 0, jl = a.length; j < jl; j++, k++)
+          r[k] = a[j];
   return r;
 }
+
 function __spreadArray(to, from, pack) {
   if (pack || arguments.length === 2) for (var i = 0, l = from.length, ar; i < l; i++) {
-    if (ar || !(i in from)) {
-      if (!ar) ar = Array.prototype.slice.call(from, 0, i);
-      ar[i] = from[i];
-    }
+      if (ar || !(i in from)) {
+          if (!ar) ar = Array.prototype.slice.call(from, 0, i);
+          ar[i] = from[i];
+      }
   }
   return to.concat(ar || Array.prototype.slice.call(from));
 }
+
 function __await(v) {
   return this instanceof __await ? (this.v = v, this) : new __await(v);
 }
+
 function __asyncGenerator(thisArg, _arguments, generator) {
   if (!Symbol.asyncIterator) throw new TypeError("Symbol.asyncIterator is not defined.");
-  var g = generator.apply(thisArg, _arguments || []),
-    i,
-    q = [];
-  return i = Object.create((typeof AsyncIterator === "function" ? AsyncIterator : Object).prototype), verb("next"), verb("throw"), verb("return", awaitReturn), i[Symbol.asyncIterator] = function () {
-    return this;
-  }, i;
-  function awaitReturn(f) {
-    return function (v) {
-      return Promise.resolve(v).then(f, reject);
-    };
-  }
-  function verb(n, f) {
-    if (g[n]) {
-      i[n] = function (v) {
-        return new Promise(function (a, b) {
-          q.push([n, v, a, b]) > 1 || resume(n, v);
-        });
-      };
-      if (f) i[n] = f(i[n]);
-    }
-  }
-  function resume(n, v) {
-    try {
-      step(g[n](v));
-    } catch (e) {
-      settle(q[0][3], e);
-    }
-  }
-  function step(r) {
-    r.value instanceof __await ? Promise.resolve(r.value.v).then(fulfill, reject) : settle(q[0][2], r);
-  }
-  function fulfill(value) {
-    resume("next", value);
-  }
-  function reject(value) {
-    resume("throw", value);
-  }
-  function settle(f, v) {
-    if (f(v), q.shift(), q.length) resume(q[0][0], q[0][1]);
-  }
+  var g = generator.apply(thisArg, _arguments || []), i, q = [];
+  return i = Object.create((typeof AsyncIterator === "function" ? AsyncIterator : Object).prototype), verb("next"), verb("throw"), verb("return", awaitReturn), i[Symbol.asyncIterator] = function () { return this; }, i;
+  function awaitReturn(f) { return function (v) { return Promise.resolve(v).then(f, reject); }; }
+  function verb(n, f) { if (g[n]) { i[n] = function (v) { return new Promise(function (a, b) { q.push([n, v, a, b]) > 1 || resume(n, v); }); }; if (f) i[n] = f(i[n]); } }
+  function resume(n, v) { try { step(g[n](v)); } catch (e) { settle(q[0][3], e); } }
+  function step(r) { r.value instanceof __await ? Promise.resolve(r.value.v).then(fulfill, reject) : settle(q[0][2], r); }
+  function fulfill(value) { resume("next", value); }
+  function reject(value) { resume("throw", value); }
+  function settle(f, v) { if (f(v), q.shift(), q.length) resume(q[0][0], q[0][1]); }
 }
+
 function __asyncDelegator(o) {
   var i, p;
-  return i = {}, verb("next"), verb("throw", function (e) {
-    throw e;
-  }), verb("return"), i[Symbol.iterator] = function () {
-    return this;
-  }, i;
-  function verb(n, f) {
-    i[n] = o[n] ? function (v) {
-      return (p = !p) ? {
-        value: __await(o[n](v)),
-        done: false
-      } : f ? f(v) : v;
-    } : f;
-  }
+  return i = {}, verb("next"), verb("throw", function (e) { throw e; }), verb("return"), i[Symbol.iterator] = function () { return this; }, i;
+  function verb(n, f) { i[n] = o[n] ? function (v) { return (p = !p) ? { value: __await(o[n](v)), done: false } : f ? f(v) : v; } : f; }
 }
+
 function __asyncValues(o) {
   if (!Symbol.asyncIterator) throw new TypeError("Symbol.asyncIterator is not defined.");
-  var m = o[Symbol.asyncIterator],
-    i;
-  return m ? m.call(o) : (o = typeof __values === "function" ? __values(o) : o[Symbol.iterator](), i = {}, verb("next"), verb("throw"), verb("return"), i[Symbol.asyncIterator] = function () {
-    return this;
-  }, i);
-  function verb(n) {
-    i[n] = o[n] && function (v) {
-      return new Promise(function (resolve, reject) {
-        v = o[n](v), settle(resolve, reject, v.done, v.value);
-      });
-    };
-  }
-  function settle(resolve, reject, d, v) {
-    Promise.resolve(v).then(function (v) {
-      resolve({
-        value: v,
-        done: d
-      });
-    }, reject);
-  }
+  var m = o[Symbol.asyncIterator], i;
+  return m ? m.call(o) : (o = typeof __values === "function" ? __values(o) : o[Symbol.iterator](), i = {}, verb("next"), verb("throw"), verb("return"), i[Symbol.asyncIterator] = function () { return this; }, i);
+  function verb(n) { i[n] = o[n] && function (v) { return new Promise(function (resolve, reject) { v = o[n](v), settle(resolve, reject, v.done, v.value); }); }; }
+  function settle(resolve, reject, d, v) { Promise.resolve(v).then(function(v) { resolve({ value: v, done: d }); }, reject); }
 }
+
 function __makeTemplateObject(cooked, raw) {
-  if (Object.defineProperty) {
-    Object.defineProperty(cooked, "raw", {
-      value: raw
-    });
-  } else {
-    cooked.raw = raw;
-  }
+  if (Object.defineProperty) { Object.defineProperty(cooked, "raw", { value: raw }); } else { cooked.raw = raw; }
   return cooked;
-}
-;
-var __setModuleDefault = Object.create ? function (o, v) {
-  Object.defineProperty(o, "default", {
-    enumerable: true,
-    value: v
-  });
-} : function (o, v) {
+};
+
+var __setModuleDefault = Object.create ? (function(o, v) {
+  Object.defineProperty(o, "default", { enumerable: true, value: v });
+}) : function(o, v) {
   o["default"] = v;
 };
-var ownKeys = function (o) {
+
+var ownKeys = function(o) {
   ownKeys = Object.getOwnPropertyNames || function (o) {
     var ar = [];
     for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) ar[ar.length] = k;
@@ -1274,6 +483,7 @@ var ownKeys = function (o) {
   };
   return ownKeys(o);
 };
+
 function __importStar(mod) {
   if (mod && mod.__esModule) return mod;
   var result = {};
@@ -1281,26 +491,29 @@ function __importStar(mod) {
   __setModuleDefault(result, mod);
   return result;
 }
+
 function __importDefault(mod) {
-  return mod && mod.__esModule ? mod : {
-    default: mod
-  };
+  return (mod && mod.__esModule) ? mod : { default: mod };
 }
+
 function __classPrivateFieldGet(receiver, state, kind, f) {
   if (kind === "a" && !f) throw new TypeError("Private accessor was defined without a getter");
   if (typeof state === "function" ? receiver !== state || !f : !state.has(receiver)) throw new TypeError("Cannot read private member from an object whose class did not declare it");
   return kind === "m" ? f : kind === "a" ? f.call(receiver) : f ? f.value : state.get(receiver);
 }
+
 function __classPrivateFieldSet(receiver, state, value, kind, f) {
   if (kind === "m") throw new TypeError("Private method is not writable");
   if (kind === "a" && !f) throw new TypeError("Private accessor was defined without a setter");
   if (typeof state === "function" ? receiver !== state || !f : !state.has(receiver)) throw new TypeError("Cannot write private member to an object whose class did not declare it");
-  return kind === "a" ? f.call(receiver, value) : f ? f.value = value : state.set(receiver, value), value;
+  return (kind === "a" ? f.call(receiver, value) : f ? f.value = value : state.set(receiver, value)), value;
 }
+
 function __classPrivateFieldIn(state, receiver) {
-  if (receiver === null || typeof receiver !== "object" && typeof receiver !== "function") throw new TypeError("Cannot use 'in' operator on non-object");
+  if (receiver === null || (typeof receiver !== "object" && typeof receiver !== "function")) throw new TypeError("Cannot use 'in' operator on non-object");
   return typeof state === "function" ? receiver === state : state.has(receiver);
 }
+
 function __addDisposableResource(env, value, async) {
   if (value !== null && value !== void 0) {
     if (typeof value !== "object" && typeof value !== "function") throw new TypeError("Object expected.");
@@ -1315,48 +528,37 @@ function __addDisposableResource(env, value, async) {
       if (async) inner = dispose;
     }
     if (typeof dispose !== "function") throw new TypeError("Object not disposable.");
-    if (inner) dispose = function () {
-      try {
-        inner.call(this);
-      } catch (e) {
-        return Promise.reject(e);
-      }
-    };
-    env.stack.push({
-      value: value,
-      dispose: dispose,
-      async: async
-    });
-  } else if (async) {
-    env.stack.push({
-      async: true
-    });
+    if (inner) dispose = function() { try { inner.call(this); } catch (e) { return Promise.reject(e); } };
+    env.stack.push({ value: value, dispose: dispose, async: async });
+  }
+  else if (async) {
+    env.stack.push({ async: true });
   }
   return value;
 }
-var _SuppressedError = typeof SuppressedError === "function" ? SuppressedError : function (error, suppressed, message) {
+
+var _SuppressedError = (/* unused pure expression or super */ null && (typeof SuppressedError === "function" ? SuppressedError : function (error, suppressed, message) {
   var e = new Error(message);
   return e.name = "SuppressedError", e.error = error, e.suppressed = suppressed, e;
-};
+}));
+
 function __disposeResources(env) {
   function fail(e) {
     env.error = env.hasError ? new _SuppressedError(e, env.error, "An error was suppressed during disposal.") : e;
     env.hasError = true;
   }
-  var r,
-    s = 0;
+  var r, s = 0;
   function next() {
     while (r = env.stack.pop()) {
       try {
         if (!r.async && s === 1) return s = 0, env.stack.push(r), Promise.resolve().then(next);
         if (r.dispose) {
           var result = r.dispose.call(r.value);
-          if (r.async) return s |= 2, Promise.resolve(result).then(next, function (e) {
-            fail(e);
-            return next();
-          });
-        } else s |= 1;
-      } catch (e) {
+          if (r.async) return s |= 2, Promise.resolve(result).then(next, function(e) { fail(e); return next(); });
+        }
+        else s |= 1;
+      }
+      catch (e) {
         fail(e);
       }
     }
@@ -1365,48 +567,60 @@ function __disposeResources(env) {
   }
   return next();
 }
-function __rewriteRelativeImportExtension(path, preserveJsx) {
+
+function __rewriteRelativeImportExtension(path, preserveJsx, extraExtensions, ignoreCase) {
   if (typeof path === "string" && /^\.\.?\//.test(path)) {
-    return path.replace(/\.(tsx)$|((?:\.d)?)((?:\.[^./]+?)?)\.([cm]?)ts$/i, function (m, tsx, d, ext, cm) {
-      return tsx ? preserveJsx ? ".jsx" : ".js" : d && (!ext || !cm) ? m : d + ext + "." + cm.toLowerCase() + "js";
-    });
+      if (extraExtensions) {
+          for (var extension in extraExtensions) {
+              var suffix = path.slice(-extension.length);
+              if (suffix === extension || ignoreCase && suffix.toLowerCase() === extension.toLowerCase()) {
+                  var output = extraExtensions[extension];
+                  return output === extension ? path : path.slice(0, -extension.length) + output;
+              }
+          }
+      }
+      return path.replace(/\.(tsx)$|((?:\.d)?)((?:\.[^./]+?)?)\.([cm]?)ts$/i, function (m, tsx, d, ext, cm) {
+          return tsx ? preserveJsx ? ".jsx" : ".js" : d && (!ext || !cm) ? m : (d + ext + "." + cm.toLowerCase() + "js");
+      });
   }
   return path;
 }
-/* harmony default export */ const tslib_es6 = ({
-  __extends: __extends,
-  __assign: __assign,
-  __rest: __rest,
-  __decorate: __decorate,
-  __param: __param,
-  __esDecorate: __esDecorate,
-  __runInitializers: __runInitializers,
-  __propKey: __propKey,
-  __setFunctionName: __setFunctionName,
-  __metadata: __metadata,
-  __awaiter: __awaiter,
-  __generator: __generator,
-  __createBinding: __createBinding,
-  __exportStar: __exportStar,
-  __values: __values,
-  __read: __read,
-  __spread: __spread,
-  __spreadArrays: __spreadArrays,
-  __spreadArray: __spreadArray,
-  __await: __await,
-  __asyncGenerator: __asyncGenerator,
-  __asyncDelegator: __asyncDelegator,
-  __asyncValues: __asyncValues,
-  __makeTemplateObject: __makeTemplateObject,
-  __importStar: __importStar,
-  __importDefault: __importDefault,
-  __classPrivateFieldGet: __classPrivateFieldGet,
-  __classPrivateFieldSet: __classPrivateFieldSet,
-  __classPrivateFieldIn: __classPrivateFieldIn,
-  __addDisposableResource: __addDisposableResource,
-  __disposeResources: __disposeResources,
-  __rewriteRelativeImportExtension: __rewriteRelativeImportExtension
-});
+
+/* harmony default export */ const tslib_es6 = ((/* unused pure expression or super */ null && ({
+  __extends,
+  __assign,
+  __rest,
+  __decorate,
+  __param,
+  __esDecorate,
+  __runInitializers,
+  __propKey,
+  __setFunctionName,
+  __metadata,
+  __awaiter,
+  __generator,
+  __createBinding,
+  __exportStar,
+  __values,
+  __read,
+  __spread,
+  __spreadArrays,
+  __spreadArray,
+  __await,
+  __asyncGenerator,
+  __asyncDelegator,
+  __asyncValues,
+  __makeTemplateObject,
+  __importStar,
+  __importDefault,
+  __classPrivateFieldGet,
+  __classPrivateFieldSet,
+  __classPrivateFieldIn,
+  __addDisposableResource,
+  __disposeResources,
+  __rewriteRelativeImportExtension,
+})));
+
 // EXTERNAL MODULE: external "@angular/core"
 var core_ = __webpack_require__(860);
 // EXTERNAL MODULE: external "@angular/common"
@@ -1436,9 +650,11 @@ function rng() {
     external_crypto_default().randomFillSync(rnds8Pool);
     poolPtr = 0;
   }
+
   return rnds8Pool.slice(poolPtr, poolPtr += 16);
 }
 ;// ./node_modules/uuid/dist/esm-node/stringify.js
+/* unused harmony import specifier */ var validate;
 
 /**
  * Convert array of 16 byte values to UUID string format of the form:
@@ -1446,14 +662,17 @@ function rng() {
  */
 
 const byteToHex = [];
+
 for (let i = 0; i < 256; ++i) {
   byteToHex.push((i + 0x100).toString(16).slice(1));
 }
+
 function unsafeStringify(arr, offset = 0) {
   // Note: Be careful editing this code!  It's been tuned for performance
   // and works in ways you may not expect. See https://github.com/uuidjs/uuid/pull/434
   return byteToHex[arr[offset + 0]] + byteToHex[arr[offset + 1]] + byteToHex[arr[offset + 2]] + byteToHex[arr[offset + 3]] + '-' + byteToHex[arr[offset + 4]] + byteToHex[arr[offset + 5]] + '-' + byteToHex[arr[offset + 6]] + byteToHex[arr[offset + 7]] + '-' + byteToHex[arr[offset + 8]] + byteToHex[arr[offset + 9]] + '-' + byteToHex[arr[offset + 10]] + byteToHex[arr[offset + 11]] + byteToHex[arr[offset + 12]] + byteToHex[arr[offset + 13]] + byteToHex[arr[offset + 14]] + byteToHex[arr[offset + 15]];
 }
+
 function stringify(arr, offset = 0) {
   const uuid = unsafeStringify(arr, offset); // Consistency check for valid UUID.  If this throws, it's likely due to one
   // of the following:
@@ -1464,10 +683,13 @@ function stringify(arr, offset = 0) {
   if (!validate(uuid)) {
     throw TypeError('Stringified UUID is invalid');
   }
+
   return uuid;
 }
+
 /* harmony default export */ const esm_node_stringify = ((/* unused pure expression or super */ null && (stringify)));
 ;// ./node_modules/uuid/dist/esm-node/v4.js
+
 
 
 
@@ -1475,6 +697,7 @@ function v4(options, buf, offset) {
   if (esm_node_native.randomUUID && !buf && !options) {
     return esm_node_native.randomUUID();
   }
+
   options = options || {};
   const rnds = options.random || (options.rng || rng)(); // Per 4.4, set bits for version and `clock_seq_hi_and_reserved`
 
@@ -1483,31 +706,250 @@ function v4(options, buf, offset) {
 
   if (buf) {
     offset = offset || 0;
+
     for (let i = 0; i < 16; ++i) {
       buf[offset + i] = rnds[i];
     }
+
     return buf;
   }
+
   return unsafeStringify(rnds);
 }
+
 /* harmony default export */ const esm_node_v4 = (v4);
+;// ./src/jumpChain.ts
+/**
+ * Resolves the jump host of `owner`. Returns null when `owner` has no jump host.
+ * `visited` holds the ids already in the chain (start it with the target host id); it is updated.
+ * A node with an empty address is returned as is: connecting stops there, the editor shows a placeholder.
+ */
+function resolveJumpStep(owner, hosts, visited) {
+    var _a, _b, _c, _d, _e;
+    const jump = owner.jumpHost;
+    if (!(jump === null || jump === void 0 ? void 0 : jump.enabled))
+        return null;
+    const mode = (_a = jump.mode) !== null && _a !== void 0 ? _a : (jump.hostId ? 'existing' : 'manual');
+    if (mode === 'existing' && (jump.hostId || !jump.host)) {
+        if (!jump.hostId)
+            return { kind: 'unselected' };
+        const existing = hosts.find(h => h.id === jump.hostId && h.type === 'ssh');
+        if (!existing)
+            return { kind: 'missing', hostId: jump.hostId };
+        if (visited.has(existing.id))
+            return { kind: 'loop', host: existing };
+        visited.add(existing.id);
+        if ((_b = jump.next) === null || _b === void 0 ? void 0 : _b.enabled) {
+            const node = Object.assign(Object.assign({}, existing), { id: `${existing.id}@${owner.id}`, jumpHost: jump.next });
+            visited.add(node.id);
+            return { kind: 'hop', node, existing, ownList: true };
+        }
+        return { kind: 'hop', node: existing, existing, ownList: false };
+    }
+    const node = {
+        id: `inline:${owner.id}`,
+        type: 'ssh',
+        name: jump.name || jump.host || 'Jump Host',
+        host: (_c = jump.host) !== null && _c !== void 0 ? _c : '',
+        port: (_d = jump.port) !== null && _d !== void 0 ? _d : 22,
+        username: (_e = jump.username) !== null && _e !== void 0 ? _e : '',
+        jumpHost: jump.next,
+    };
+    visited.add(node.id);
+    return { kind: 'hop', node, existing: null, ownList: false };
+}
+/**
+ * `ssh …` command for the host, with `-J hop1,hop2` for jump hosts. Returns null when a value
+ * would do more than intended once pasted into a terminal (see below). Never includes credentials.
+ */
+function buildSshCommand(host, hosts) {
+    // Команда вставляется в терминал (bash/zsh или PowerShell), поэтому значения хоста не должны
+    // выполнять лишнего: перевод строки, ' и метасимволы cmd.exe (& | < > ^) не копируем вовсе,
+    // ведущий "-" в адресе/пользователе (подстановка опций ssh) тоже; обычные значения — как есть,
+    // прочие — в одинарных кавычках (POSIX; в PowerShell одинарные кавычки тоже буквальные).
+    // eslint-disable-next-line no-control-regex
+    const isUnsafe = (v) => /[\u0000-\u001f\u007f'&|<>^]/.test(v);
+    const quote = (v) => /^[A-Za-z0-9_./][A-Za-z0-9._%+:@\/-]*$/.test(v) ? v : `'${v.replace(/'/g, `'\\''`)}'`;
+    if (host.type !== 'ssh' || !host.host) {
+        const kind = String(host.type || 'host');
+        const target = String(host.host || host.name || '');
+        if (isUnsafe(kind) || isUnsafe(target))
+            return null;
+        return `${quote(kind)}:${target ? quote(target) : ''}`;
+    }
+    const addr = String(host.host);
+    const user = host.username ? String(host.username) : '';
+    if (isUnsafe(addr) || isUnsafe(user) || /^\s*-/.test(addr) || /^\s*-/.test(user))
+        return null;
+    const validPort = (p) => { const n = Number(p); return Number.isInteger(n) && n >= 1 && n <= 65535 ? n : null; };
+    // Цепочка jump host — те же правила, что при подключении (resolveJumpStep);
+    // цикл / не найден / пустой адрес — цепочка обрывается, как при подключении
+    const hops = [];
+    const visited = new Set([host.id]);
+    const collectHops = (h) => {
+        const step = resolveJumpStep(h, hosts, visited);
+        if ((step === null || step === void 0 ? void 0 : step.kind) !== 'hop' || !step.node.host)
+            return true;
+        const jh = step.node;
+        if (!collectHops(jh))
+            return false;
+        const jAddr = String(jh.host);
+        const jUser = jh.username ? String(jh.username) : '';
+        if (isUnsafe(jAddr) || isUnsafe(jUser) || /^\s*-/.test(jAddr) || /^\s*-/.test(jUser) || /,/.test(jAddr + jUser))
+            return false;
+        const jPort = validPort(jh.port);
+        const jHost = jAddr.includes(':') ? `[${jAddr}]` : jAddr;
+        hops.push(`${jUser ? `${jUser}@` : ''}${jHost}${jPort && jPort !== 22 ? `:${jPort}` : ''}`);
+        return true;
+    };
+    if (!collectHops(host))
+        return null;
+    const jumpArg = hops.length ? ` -J ${quote(hops.join(','))}` : '';
+    const port = validPort(host.port);
+    const portArg = port && port !== 22 ? ` -p ${port}` : '';
+    return `ssh${jumpArg} ${user ? `${quote(user)}@` : ''}${quote(addr)}${portArg}`;
+}
+
+;// ./src/importMerge.ts
+/**
+ * What to add for the imported file: throws on a broken file (then nothing is changed).
+ * Groups with an existing name and identical hosts are skipped; every new host and group gets
+ * a new id from `newId`; jump host links and group links are moved to the new ids.
+ */
+function planImport(json, existingGroups, existingHosts, newId) {
+    const data = JSON.parse(json);
+    // validate the whole file before changing anything, so a broken file imports nothing
+    if (!data || typeof data !== 'object')
+        throw new Error('Invalid file');
+    if (data.groups !== undefined && !Array.isArray(data.groups))
+        throw new Error('Invalid file');
+    if (data.hosts !== undefined && !Array.isArray(data.hosts))
+        throw new Error('Invalid file');
+    const groups = Array.isArray(data.groups) ? data.groups.filter((g) => g && typeof g === 'object' && typeof g.name === 'string') : [];
+    const hosts = Array.isArray(data.hosts)
+        ? data.hosts.filter((h) => h && typeof h === 'object' && !h.deleted && !h._deleted && typeof h.name === 'string')
+        : [];
+    const knownGroups = [...existingGroups];
+    const addGroups = [];
+    let groupsSkipped = 0;
+    let hostsSkipped = 0;
+    // groups: one with the same name already exists → use it instead of creating a copy
+    const groupIdMap = new Map();
+    for (const g of groups) {
+        const same = knownGroups.find(x => x.name.trim().toLowerCase() === g.name.trim().toLowerCase());
+        if (same) {
+            if (g.id)
+                groupIdMap.set(g.id, same.id);
+            groupsSkipped++;
+            continue;
+        }
+        const id = newId();
+        if (g.id && !groupIdMap.has(g.id))
+            groupIdMap.set(g.id, id);
+        const group = Object.assign(Object.assign({}, g), { id });
+        addGroups.push(group);
+        knownGroups.push(group);
+    }
+    // hosts: an identical host already exists → skip it (re-importing a backup adds nothing);
+    // every imported host gets its own new id, even if the file repeats an id
+    const key = (h) => { var _a, _b; return [h.type, h.name, h.host, (_a = h.port) !== null && _a !== void 0 ? _a : '', (_b = h.username) !== null && _b !== void 0 ? _b : ''].map(v => String(v !== null && v !== void 0 ? v : '').trim().toLowerCase()).join('\u0000'); };
+    const existingByKey = new Map(existingHosts.map(h => [key(h), h]));
+    const hostIdMap = new Map();
+    const plan = [];
+    for (const h of hosts) {
+        const same = existingByKey.get(key(h));
+        if (same) {
+            if (h.id && !hostIdMap.has(h.id))
+                hostIdMap.set(h.id, same.id);
+            hostsSkipped++;
+            continue;
+        }
+        const id = newId();
+        if (h.id && !hostIdMap.has(h.id))
+            hostIdMap.set(h.id, id);
+        plan.push({ host: h, id });
+        existingByKey.set(key(h), Object.assign(Object.assign({}, h), { id }));
+    }
+    const remapJump = (jump, depth = 0) => {
+        if (!jump || typeof jump !== 'object' || depth > 16)
+            return undefined;
+        const copy = Object.assign({}, jump);
+        if (copy.hostId && hostIdMap.has(copy.hostId))
+            copy.hostId = hostIdMap.get(copy.hostId);
+        if (copy.next)
+            copy.next = remapJump(copy.next, depth + 1);
+        return copy;
+    };
+    const addHosts = plan.map(({ host: h, id }) => {
+        var _a;
+        const imported = Object.assign(Object.assign({}, h), { id, groupId: h.groupId ? ((_a = groupIdMap.get(h.groupId)) !== null && _a !== void 0 ? _a : null) : null, jumpHost: remapJump(h.jumpHost), lastConnected: undefined, hasCredentials: false });
+        // the plugin never sets profileId itself: from a file it could point a host at any Tabby profile
+        delete imported.profileId;
+        return imported;
+    });
+    return {
+        groups: addGroups,
+        hosts: addHosts,
+        groupsAdded: addGroups.length,
+        hostsAdded: addHosts.length,
+        groupsSkipped,
+        hostsSkipped,
+    };
+}
+
 ;// ./src/services/connectionManager.service.ts
+var ConnectionManagerService_1;
+
+
 
 
 
 
 const VAULT_TYPE = 'connection-manager:credentials';
-let ConnectionManagerService = class ConnectionManagerService {
-    constructor(config, profilesService, vault, app, tabsService, profileProviders) {
+const JUMP_PROFILE_PREFIX = 'connection-manager:jump:';
+const JUMP_PROFILE_GROUP = 'Tabby Home · jump hosts';
+let ConnectionManagerService = ConnectionManagerService_1 = class ConnectionManagerService {
+    constructor(config, profilesService, vault, app, tabsService, profileProviders, injector) {
         this.config = config;
         this.profilesService = profilesService;
         this.vault = vault;
         this.app = app;
         this.tabsService = tabsService;
         this.profileProviders = profileProviders;
+        this.injector = injector;
         this.connectedTabs = new Map();
         this.credentialsCache = new Map();
         this.cacheReady = false;
+        /** ids of the jump profiles this plugin keeps in memory only (never written to config.yaml) */
+        this.runtimeJumpProfileIds = new Set();
+        this.guardConfigSerialization();
+    }
+    /**
+     * Tabby may replace config.store.profiles with a new array (e.g. after deleting a profile in
+     * Settings). Re-apply the filter right before the config is written or read as text
+     * (config.yaml, the "Config file" editor, config sync), so in-memory jump profiles never leak.
+     */
+    guardConfigSerialization() {
+        const config = this.config;
+        if (config.__cmJumpGuard)
+            return;
+        const protect = () => {
+            var _a;
+            try {
+                this.protectProfilesFromSaving((_a = this.config.store) === null || _a === void 0 ? void 0 : _a.profiles);
+            }
+            catch ( /* config not loaded yet */_b) { /* config not loaded yet */ }
+        };
+        for (const method of ['save', 'readRaw']) {
+            const original = config[method];
+            if (typeof original !== 'function')
+                continue;
+            config[method] = function (...args) {
+                protect();
+                return original.apply(this, args);
+            };
+        }
+        Object.defineProperty(config, '__cmJumpGuard', { value: true });
     }
     // ─── Groups ────────────────────────────────────────────────────────────────
     getGroups() {
@@ -1637,23 +1079,12 @@ let ConnectionManagerService = class ConnectionManagerService {
         }, null, 2);
     }
     importData(json) {
-        var _a, _b, _c;
-        const data = JSON.parse(json);
-        this.normalizeHosts(true);
-        const groups = (_a = data.groups) !== null && _a !== void 0 ? _a : [];
-        const hosts = ((_b = data.hosts) !== null && _b !== void 0 ? _b : []).filter((h) => h && !h.deleted && !h._deleted);
-        const groupIdMap = new Map();
-        for (const g of groups) {
-            const newId = esm_node_v4();
-            groupIdMap.set(g.id, newId);
-            this.config.store.connectionManager.groups.push(Object.assign(Object.assign({}, g), { id: newId }));
-        }
-        for (const h of hosts) {
-            const newGroupId = h.groupId ? ((_c = groupIdMap.get(h.groupId)) !== null && _c !== void 0 ? _c : null) : null;
-            this.config.store.connectionManager.hosts.push(Object.assign(Object.assign({}, h), { id: esm_node_v4(), groupId: newGroupId, lastConnected: undefined, hasCredentials: false }));
-        }
+        // planImport throws on a broken file before anything is changed
+        const plan = planImport(json, this.getGroups(), this.normalizeHosts(true), () => esm_node_v4());
+        this.config.store.connectionManager.groups.push(...plan.groups);
+        this.config.store.connectionManager.hosts.push(...plan.hosts);
         this.config.save();
-        return { groupsAdded: groups.length, hostsAdded: hosts.length };
+        return { groupsAdded: plan.groupsAdded, hostsAdded: plan.hostsAdded, groupsSkipped: plan.groupsSkipped, hostsSkipped: plan.hostsSkipped };
     }
     // ─── Connection status ─────────────────────────────────────────────────────
     checkHostStatus(host) {
@@ -1663,7 +1094,7 @@ let ConnectionManagerService = class ConnectionManagerService {
                 return 'unknown';
             try {
                 // eslint-disable-next-line @typescript-eslint/no-require-imports
-                const net = __webpack_require__(/*! net */ 403);
+                const net = (external_net_namespaceFn());
                 const port = (_a = host.port) !== null && _a !== void 0 ? _a : (host.type === 'ssh' ? 22 : 23);
                 return yield new Promise(resolve => {
                     const socket = new net.Socket();
@@ -1846,13 +1277,18 @@ let ConnectionManagerService = class ConnectionManagerService {
     getAvailableProviders() {
         return this.profileProviders;
     }
+    /**
+     * The password and the key passphrase are NOT put into the profile: Tabby keeps the profile of
+     * an open tab for "restore tabs on start" in plain localStorage on disk. They go to Tabby's own
+     * SSH password storage in the Vault instead (see storeSshSecrets), where Tabby's SSH session
+     * looks them up by host/port/user and by key hash — also for restored and duplicated tabs.
+     */
     applySshCredentials(options, creds) {
-        var _a, _b;
+        var _a;
         if (!creds)
             return;
         if (creds.authType === 'password') {
             options.auth = 'password';
-            options.password = (_a = creds.password) !== null && _a !== void 0 ? _a : '';
         }
         else if (creds.authType === 'privateKey' && creds.privateKey) {
             const privateKeyPath = creds.privateKey;
@@ -1862,114 +1298,243 @@ let ConnectionManagerService = class ConnectionManagerService {
             }
             options.auth = 'publicKey';
             options.privateKeys = [privateKeyPath];
-            if (creds.passphrase) {
-                options.passphrase = creds.passphrase;
-            }
         }
         else if (creds.authType === 'agent') {
             options.auth = 'agent';
         }
-        else if (((_b = creds.authType) !== null && _b !== void 0 ? _b : 'none') === 'none') {
+        else if (((_a = creds.authType) !== null && _a !== void 0 ? _a : 'none') === 'none') {
             options.auth = null;
         }
+    }
+    /** Tabby's SSH password storage (tabby-ssh); null when the SSH plugin is not available */
+    getPasswordStorage() {
+        try {
+            const ssh = require('tabby-ssh');
+            return (ssh === null || ssh === void 0 ? void 0 : ssh.PasswordStorageService) ? this.injector.get(ssh.PasswordStorageService) : null;
+        }
+        catch (_a) {
+            return null;
+        }
+    }
+    /** Puts a host's password / key passphrase into Tabby's SSH password storage (Vault) */
+    storeSshSecrets(options, creds) {
+        var _a;
+        return __awaiter(this, void 0, void 0, function* () {
+            if (!creds || !this.vault.isEnabled())
+                return;
+            const storage = this.getPasswordStorage();
+            if (!storage)
+                return;
+            try {
+                if (creds.password && options.user) {
+                    const profile = { type: 'ssh', options: { host: options.host, port: (_a = options.port) !== null && _a !== void 0 ? _a : 22, user: options.user } };
+                    if ((yield storage.loadPassword(profile)) !== creds.password) {
+                        yield storage.savePassword(profile, creds.password);
+                    }
+                }
+                if (creds.passphrase && creds.privateKey) {
+                    // the same id Tabby uses: sha512 of the key file contents
+                    const contents = (yield require('fs').promises.readFile(creds.privateKey)).toString();
+                    const hash = require('crypto').createHash('sha512').update(contents).digest('hex');
+                    if ((yield storage.loadPrivateKeyPassword(hash)) !== creds.passphrase) {
+                        yield storage.savePrivateKeyPassword(hash, creds.passphrase);
+                    }
+                }
+            }
+            catch (e) {
+                console.error('[ConnectionManager] Could not store SSH credentials in the vault', e);
+            }
+        });
     }
     getJumpHostCandidates(currentHostId) {
         return this.getHosts().filter(h => h.type === 'ssh' && h.id !== currentHostId);
     }
+    /**
+     * Tabby's SSH session finds a jump host by profile id in ProfilesService.getProfiles(),
+     * so jump profiles have to be in config.store.profiles while Tabby runs. They are
+     * kept in memory only: hidden from profile lists (isBuiltin + isTemplate) and
+     * filtered out whenever the config is serialized, so they (and the passwords in them)
+     * never reach config.yaml.
+     */
     ensureRuntimeJumpProfile(profile) {
         var _a;
         const profiles = (_a = this.config.store.profiles) !== null && _a !== void 0 ? _a : (this.config.store.profiles = []);
         const idx = profiles.findIndex(p => p.id === profile.id);
+        if (idx !== -1 && !this.runtimeJumpProfileIds.has(profile.id)) {
+            // a persisted profile that one of the user's own profiles points to: keep it as it was
+            profiles[idx] = Object.assign(Object.assign({}, profiles[idx]), profile);
+            return;
+        }
+        const runtime = Object.assign(Object.assign({}, profile), { isBuiltin: true, isTemplate: true });
+        this.runtimeJumpProfileIds.add(profile.id);
         if (idx === -1) {
-            profiles.push(profile);
+            profiles.push(runtime);
         }
         else {
-            profiles[idx] = Object.assign(Object.assign({}, profiles[idx]), profile);
+            profiles[idx] = runtime;
+        }
+        this.protectProfilesFromSaving(profiles);
+    }
+    protectProfilesFromSaving(profiles) {
+        if (!Array.isArray(profiles) || !this.runtimeJumpProfileIds.size || Object.prototype.hasOwnProperty.call(profiles, 'toJSON'))
+            return;
+        const runtimeIds = this.runtimeJumpProfileIds;
+        Object.defineProperty(profiles, 'toJSON', {
+            value: function () {
+                return Array.prototype.filter.call(this, (p) => !(p && p.id && runtimeIds.has(p.id)));
+            },
+            enumerable: false,
+            configurable: true,
+            writable: true,
+        });
+    }
+    static isPluginJumpProfileId(id) {
+        return typeof id === 'string' && id.startsWith(JUMP_PROFILE_PREFIX);
+    }
+    /**
+     * Runs once on startup:
+     * 1. removes the "(jump)" profiles that older versions saved into config.yaml (one per
+     *    host + jump host pair, with the jump host password in plain text), unless one of
+     *    the user's own profiles uses it as its jump host;
+     * 2. registers in-memory jump profiles for all hosts, without touching the vault, so
+     *    tabs Tabby restores from the previous session still find their jump host.
+     */
+    initJumpProfiles() {
+        var _a, _b;
+        return __awaiter(this, void 0, void 0, function* () {
+            let removed = 0;
+            const profiles = this.config.store.profiles;
+            if (Array.isArray(profiles)) {
+                const referenced = new Set(profiles
+                    .filter(p => p && !ConnectionManagerService_1.isPluginJumpProfileId(p.id))
+                    .map(p => { var _a; return (_a = p.options) === null || _a === void 0 ? void 0 : _a.jumpHost; })
+                    .filter(Boolean));
+                const keep = profiles.filter(p => !p || !ConnectionManagerService_1.isPluginJumpProfileId(p.id) || referenced.has(p.id));
+                removed = profiles.length - keep.length;
+                if (removed > 0) {
+                    this.config.store.profiles = keep;
+                    yield this.config.save();
+                    console.info(`[ConnectionManager] Removed ${removed} saved jump host profiles from config.yaml`);
+                }
+            }
+            const hosts = this.getHosts();
+            const resolved = new Map();
+            for (const host of hosts) {
+                if (host.type !== 'ssh' || !((_a = host.jumpHost) === null || _a === void 0 ? void 0 : _a.enabled))
+                    continue;
+                try {
+                    const profile = yield this.resolveJumpHostProfile(host, null, new Set([host.id]), false);
+                    if (profile)
+                        resolved.set(host.id, profile);
+                }
+                catch ( /* a broken jump config must not stop startup */_c) { /* a broken jump config must not stop startup */ }
+            }
+            // Tabs restored from a session of an older version point to the old per-host ids
+            // ("connection-manager:jump:<host id>:<jump id>"): register those ids as aliases
+            for (const id of this.recoveredJumpProfileIds()) {
+                const profiles = (_b = this.config.store.profiles) !== null && _b !== void 0 ? _b : [];
+                if (profiles.some(p => p.id === id))
+                    continue;
+                const hostId = id.slice(JUMP_PROFILE_PREFIX.length).split(':')[0];
+                const target = resolved.get(hostId);
+                if (target)
+                    this.ensureRuntimeJumpProfile(Object.assign(Object.assign({}, target), { id }));
+            }
+            return removed;
+        });
+    }
+    /** Jump profile ids referenced by the tabs Tabby is about to restore */
+    recoveredJumpProfileIds() {
+        var _a;
+        try {
+            const raw = (_a = window.localStorage.tabsRecovery) !== null && _a !== void 0 ? _a : '';
+            const ids = new Set();
+            const re = /"jumpHost"\s*:\s*"(connection-manager:jump:[^"]+)"/g;
+            let m;
+            while ((m = re.exec(raw)))
+                ids.add(m[1]);
+            return [...ids];
+        }
+        catch (_b) {
+            return [];
         }
     }
-    resolveJumpHostProfile(host, creds, visited) {
+    resolveJumpHostProfile(host, creds, visited, useVault = true) {
+        var _a, _b;
         return __awaiter(this, void 0, void 0, function* () {
-            var _a, _b, _c, _d, _e, _f;
-            const jump = host.jumpHost;
-            if (!(jump === null || jump === void 0 ? void 0 : jump.enabled)) {
+            // hop rules: see resolveJumpStep (the same rules for Copy SSH command and the editor)
+            const step = resolveJumpStep(host, this.getHosts(), visited);
+            if ((step === null || step === void 0 ? void 0 : step.kind) === 'loop') {
+                console.warn(`[ConnectionManager] Jump host cycle detected for ${step.host.id}`);
+            }
+            if ((step === null || step === void 0 ? void 0 : step.kind) !== 'hop' || !step.node.host) {
                 return null;
             }
-            const mode = (_a = jump.mode) !== null && _a !== void 0 ? _a : (jump.hostId ? 'existing' : 'manual');
-            let jumpHost = null;
-            let jumpCreds = (_b = creds === null || creds === void 0 ? void 0 : creds.jumpHost) !== null && _b !== void 0 ? _b : null;
-            if (mode === 'existing' && jump.hostId) {
-                if (visited.has(jump.hostId)) {
-                    console.warn(`[ConnectionManager] Jump host cycle detected for ${jump.hostId}`);
-                    return null;
-                }
-                const existing = this.getHosts().find(h => h.id === jump.hostId && h.type === 'ssh');
-                if (!existing) {
-                    return null;
-                }
-                jumpHost = existing;
-                jumpCreds = yield this.getCredentials(existing.id);
+            const jumpHost = step.node;
+            // creds: credentials tree of this host position; jumpCreds: authentication of this hop;
+            // chainCreds: where the credentials of the next hop are
+            let jumpCreds = (_a = creds === null || creds === void 0 ? void 0 : creds.jumpHost) !== null && _a !== void 0 ? _a : null;
+            let chainCreds = jumpCreds;
+            if (step.existing) {
+                jumpCreds = useVault ? yield this.getCredentials(step.existing.id) : null;
+                // own list of hops: the next hop's credentials are in this host's tree, otherwise in the jump host's own
+                chainCreds = step.ownList ? ((_b = creds === null || creds === void 0 ? void 0 : creds.jumpHost) !== null && _b !== void 0 ? _b : null) : jumpCreds;
             }
-            else {
-                jumpHost = {
-                    id: `inline:${host.id}`,
-                    type: 'ssh',
-                    name: (_c = jump.name) !== null && _c !== void 0 ? _c : 'Jump Host',
-                    host: (_d = jump.host) !== null && _d !== void 0 ? _d : '',
-                    port: (_e = jump.port) !== null && _e !== void 0 ? _e : 22,
-                    username: (_f = jump.username) !== null && _f !== void 0 ? _f : '',
-                    jumpHost: jump.next,
-                };
-            }
-            if (!jumpHost.host) {
-                return null;
-            }
-            visited.add(jumpHost.id);
-            const jumpOptions = yield this.buildProfileOptions(jumpHost, jumpCreds, visited);
+            const jumpOptions = yield this.buildProfileOptions(jumpHost, jumpCreds, visited, useVault, chainCreds);
+            // One profile per jump host (not per target host): hosts behind the same bastion share it.
+            // Inline jump configs belong to their host, their id ("inline:<host id>") is unique already.
             const profile = {
-                id: `connection-manager:jump:${host.id}:${jumpHost.id}`,
+                id: `${JUMP_PROFILE_PREFIX}${jumpHost.id}`,
                 type: 'ssh',
                 name: `${jumpHost.name || jumpHost.host} (jump)`,
-                group: '',
+                group: JUMP_PROFILE_GROUP,
                 options: jumpOptions,
             };
             this.ensureRuntimeJumpProfile(profile);
             return profile;
         });
     }
-    buildProfileOptions(host, creds, visited = new Set()) {
-        var _a, _b, _c, _d, _e, _f, _g, _h;
+    buildProfileOptions(host, creds, visited = new Set(), useVault = true, chainCreds = creds) {
+        var _a, _b, _c, _d, _e, _f, _g;
         return __awaiter(this, void 0, void 0, function* () {
-        if (host.type === 'ssh') {
-            if (host.id) {
-                visited.add(host.id);
+            if (host.type === 'ssh') {
+                if (host.id) {
+                    visited.add(host.id);
+                }
+                const options = {
+                    host: (_a = host.host) !== null && _a !== void 0 ? _a : '',
+                    port: (_b = host.port) !== null && _b !== void 0 ? _b : 22,
+                    user: (_c = host.username) !== null && _c !== void 0 ? _c : '',
+                    jumpHost: null,
+                    proxyCommand: null,
+                };
+                this.applySshCredentials(options, creds);
+                if (useVault && creds && (creds.authType === 'password' || creds.authType === 'privateKey')) {
+                    yield this.storeSshSecrets(options, {
+                        password: creds.authType === 'password' ? creds.password : undefined,
+                        privateKey: creds.authType === 'privateKey' ? creds.privateKey : undefined,
+                        passphrase: creds.authType === 'privateKey' ? creds.passphrase : undefined,
+                    });
+                }
+                const jumpProfile = yield this.resolveJumpHostProfile(host, chainCreds, visited, useVault);
+                if (jumpProfile) {
+                    options.jumpHost = jumpProfile.id;
+                }
+                return options;
             }
-            const options = {
-                host: (_a = host.host) !== null && _a !== void 0 ? _a : '',
-                port: (_b = host.port) !== null && _b !== void 0 ? _b : 22,
-                user: (_c = host.username) !== null && _c !== void 0 ? _c : '',
-                jumpHost: null,
-                proxyCommand: null,
-            };
-            this.applySshCredentials(options, creds);
-            const jumpProfile = yield this.resolveJumpHostProfile(host, creds, visited);
-            if (jumpProfile) {
-                options.jumpHost = jumpProfile.id;
+            if (host.type === 'telnet') {
+                return {
+                    host: (_d = host.host) !== null && _d !== void 0 ? _d : '',
+                    port: (_e = host.port) !== null && _e !== void 0 ? _e : 23,
+                };
             }
-            return options;
-        }
-        if (host.type === 'telnet') {
-            return {
-                host: (_d = host.host) !== null && _d !== void 0 ? _d : '',
-                port: (_e = host.port) !== null && _e !== void 0 ? _e : 23,
-            };
-        }
-        if (host.type === 'serial') {
-            return {
-                port: (_f = host.host) !== null && _f !== void 0 ? _f : '',
-                baudrate: (_g = host.port) !== null && _g !== void 0 ? _g : 9600,
-            };
-        }
-        return {};
+            if (host.type === 'serial') {
+                return {
+                    port: (_f = host.host) !== null && _f !== void 0 ? _f : '',
+                    baudrate: (_g = host.port) !== null && _g !== void 0 ? _g : 9600,
+                };
+            }
+            return {};
         });
     }
 };
@@ -1979,19 +1544,101 @@ ConnectionManagerService.ctorParameters = () => [
     { type: external_tabby_core_.VaultService },
     { type: external_tabby_core_.AppService },
     { type: external_tabby_core_.TabsService },
-    { type: Array, decorators: [{ type: core_.Inject, args: [external_tabby_core_.ProfileProvider,] }] }
+    { type: Array, decorators: [{ type: core_.Inject, args: [external_tabby_core_.ProfileProvider,] }] },
+    { type: core_.Injector }
 ];
-ConnectionManagerService = __decorate([
+ConnectionManagerService = ConnectionManagerService_1 = __decorate([
     (0,core_.Injectable)({ providedIn: 'root' }),
     __metadata("design:paramtypes", [external_tabby_core_.ConfigService,
         external_tabby_core_.ProfilesService,
         external_tabby_core_.VaultService,
         external_tabby_core_.AppService,
-        external_tabby_core_.TabsService, Array])
+        external_tabby_core_.TabsService, Array, core_.Injector])
 ], ConnectionManagerService);
 
 
+;// ./src/api.ts
+// Types shared by the plugin. The original api.ts was not shipped with the
+// package (type-only files are erased at compile time), so it was
+// reconstructed from how these objects are used across the sources.
+/** Tags as an array: older configs and imported files may hold a comma-separated string */
+function normalizeTags(raw) {
+    if (Array.isArray(raw))
+        return raw.map(t => String(t).trim()).filter(Boolean);
+    if (typeof raw === 'string')
+        return raw.split(',').map(t => t.trim()).filter(Boolean);
+    return [];
+}
+
+;// ./src/search.ts
+// Search rules of the Home panel. No Angular / Tabby imports: this file is also compiled for the unit tests.
+
+/** Own tags of the host + tags of its group, without duplicates (case-insensitive) */
+function mergeHostTags(host, group) {
+    const all = [...normalizeTags(host.tags), ...normalizeTags(group === null || group === void 0 ? void 0 : group.tags)];
+    const seen = new Set();
+    return all.filter(t => {
+        const key = t.toLowerCase();
+        if (seen.has(key))
+            return false;
+        seen.add(key);
+        return true;
+    });
+}
+/**
+ * Does the host match the search query: `type:`, `name:`, `user:`, `tag:`, `group:` filters,
+ * plain words, `&&` (all) or `||` (any). The host also gets the tags of its group.
+ */
+function hostMatchesQuery(host, group, query) {
+    var _a;
+    if (!query)
+        return true;
+    const groupName = (_a = group === null || group === void 0 ? void 0 : group.name) !== null && _a !== void 0 ? _a : '';
+    // the host's own tags plus the tags of its group
+    const tags = mergeHostTags(host, group);
+    const matchToken = (token) => {
+        var _a, _b, _c, _d, _e;
+        // "/tag:prod" (slash left from the command list) works like "tag:prod"
+        const t = token.trim().replace(/^\/(?=(tag|group|user|type|name):)/, '');
+        if (!t)
+            return true;
+        const colonIdx = t.indexOf(':');
+        if (colonIdx > 0) {
+            const prefix = t.slice(0, colonIdx);
+            const val = t.slice(colonIdx + 1);
+            switch (prefix) {
+                case 'type':
+                    return ((_a = host.type) !== null && _a !== void 0 ? _a : '').toLowerCase() === val;
+                case 'name':
+                    return host.name.toLowerCase().includes(val);
+                case 'user':
+                    return ((_b = host.username) !== null && _b !== void 0 ? _b : '').toLowerCase().includes(val);
+                case 'tag':
+                    return tags.some(tag => tag.toLowerCase().includes(val));
+                case 'group':
+                    return groupName.toLowerCase().includes(val);
+            }
+        }
+        return (host.name.toLowerCase().includes(t) ||
+            ((_c = host.host) !== null && _c !== void 0 ? _c : '').toLowerCase().includes(t) ||
+            ((_d = host.username) !== null && _d !== void 0 ? _d : '').toLowerCase().includes(t) ||
+            tags.some(tag => tag.toLowerCase().includes(t)) ||
+            ((_e = host.notes) !== null && _e !== void 0 ? _e : '').toLowerCase().includes(t) ||
+            groupName.toLowerCase().includes(t));
+    };
+    const q = query.toLowerCase();
+    if (q.includes('||')) {
+        return q.split('||').some(token => matchToken(token));
+    }
+    if (q.includes('&&')) {
+        return q.split('&&').every(token => matchToken(token));
+    }
+    return matchToken(q);
+}
+
 ;// ./src/components/hostEditor.component.ts
+
+
 
 
 
@@ -2007,16 +1654,20 @@ let HostEditorComponent = class HostEditorComponent {
             groupId: null,
         };
         this.groups = [];
+        /** Hosts edited at once (bulk credential editing); length > 1 means bulk mode */
         this.bulkHosts = [];
         this.credentials = { authType: 'none' };
-        this.jumpHostCredentials = { authType: 'none' };
+        /** Jump hosts in connection order (first hop first) */
+        this.jumpHops = [];
         this.vaultEnabled = false;
         this.showPassword = false;
         this.showPassphrase = false;
-        this.showJumpPassword = false;
-        this.showJumpPassphrase = false;
         this.bulkUsernameMixed = false;
         this.jumpHostCandidates = [];
+        /** All hosts, to follow jump hosts that have their own jump host */
+        this.allHosts = [];
+        /** Tags as typed in the editor; parsed into host.tags on save */
+        this.tagsText = '';
         this.connectionTypes = [
             { id: 'ssh', label: 'SSH', defaultPort: 22 },
             { id: 'telnet', label: 'Telnet', defaultPort: 23 },
@@ -2027,6 +1678,8 @@ let HostEditorComponent = class HostEditorComponent {
     ngOnInit() {
         return __awaiter(this, void 0, void 0, function* () {
             this.groups = this.manager.getGroups();
+            this.tagsText = normalizeTags(this.host.tags).join(', ');
+            this.allHosts = this.manager.getHosts();
             this.jumpHostCandidates = this.manager.getJumpHostCandidates(this.host.id);
             if (this.host.type === 'ssh' && !this.host.jumpHost) {
                 this.host.jumpHost = { enabled: false, mode: 'existing', port: 22, authType: 'none' };
@@ -2038,12 +1691,122 @@ let HostEditorComponent = class HostEditorComponent {
                 const creds = yield this.manager.getCredentials(this.host.id);
                 if (creds) {
                     this.credentials = creds;
-                    if (creds.jumpHost) {
-                        this.jumpHostCredentials = creds.jumpHost;
-                    }
                 }
             }
+            this.jumpHops = this.hopsFromConfig(this.host.jumpHost, this.credentials.jumpHost);
+            if (!this.jumpHops.length)
+                this.jumpHops = [this.newHop()];
         });
+    }
+    // ─── Jump hosts ────────────────────────────────────────────────────────────
+    newHop() {
+        return { mode: 'existing', hostId: null, host: '', port: 22, username: '', creds: { authType: 'none' } };
+    }
+    /** Saved config (nearest hop first, linked by `next`) → editor rows (first hop first) */
+    hopsFromConfig(config, creds) {
+        var _a, _b, _c, _d, _e, _f, _g, _h;
+        const rows = [];
+        let node = config;
+        let nodeCreds = creds;
+        for (let depth = 0; node && depth < 16; depth++) {
+            const mode = (_a = node.mode) !== null && _a !== void 0 ? _a : (node.hostId ? 'existing' : 'manual');
+            rows.push({
+                mode,
+                hostId: (_b = node.hostId) !== null && _b !== void 0 ? _b : null,
+                name: node.name,
+                host: (_c = node.host) !== null && _c !== void 0 ? _c : '',
+                port: (_d = node.port) !== null && _d !== void 0 ? _d : 22,
+                username: (_e = node.username) !== null && _e !== void 0 ? _e : '',
+                creds: mode === 'manual'
+                    ? { authType: (_g = (_f = nodeCreds === null || nodeCreds === void 0 ? void 0 : nodeCreds.authType) !== null && _f !== void 0 ? _f : node.authType) !== null && _g !== void 0 ? _g : 'none', password: nodeCreds === null || nodeCreds === void 0 ? void 0 : nodeCreds.password, privateKey: nodeCreds === null || nodeCreds === void 0 ? void 0 : nodeCreds.privateKey, passphrase: nodeCreds === null || nodeCreds === void 0 ? void 0 : nodeCreds.passphrase }
+                    : { authType: 'none' },
+            });
+            if (!((_h = node.next) === null || _h === void 0 ? void 0 : _h.enabled))
+                break;
+            node = node.next;
+            nodeCreds = nodeCreds === null || nodeCreds === void 0 ? void 0 : nodeCreds.jumpHost;
+        }
+        return rows.reverse();
+    }
+    /** Editor rows → config saved on the host (nearest hop first, linked by `next`) */
+    buildJumpConfig(enabled = true) {
+        var _a, _b;
+        let next;
+        for (const row of this.jumpHops) {
+            const node = row.mode === 'existing'
+                ? { enabled: true, mode: 'existing', hostId: (_a = row.hostId) !== null && _a !== void 0 ? _a : undefined }
+                : {
+                    enabled: true,
+                    mode: 'manual',
+                    name: row.name,
+                    host: row.host.trim(),
+                    port: Number(row.port) || 22,
+                    username: row.username.trim(),
+                    authType: (_b = row.creds.authType) !== null && _b !== void 0 ? _b : 'none',
+                };
+            if (next)
+                node.next = next;
+            next = node;
+        }
+        if (next)
+            next.enabled = enabled;
+        return next;
+    }
+    /** Credentials of the manual hops, nested the same way as the config */
+    buildJumpCredentials() {
+        var _a;
+        let next;
+        for (const row of this.jumpHops) {
+            const node = row.mode === 'manual'
+                ? { authType: (_a = row.creds.authType) !== null && _a !== void 0 ? _a : 'none', password: row.creds.password, privateKey: row.creds.privateKey, passphrase: row.creds.passphrase }
+                : { authType: 'none' };
+            if (next)
+                node.jumpHost = next;
+            next = node;
+        }
+        return next;
+    }
+    addJumpHop() {
+        this.jumpHops.push(this.newHop());
+    }
+    removeJumpHop(index) {
+        this.jumpHops.splice(index, 1);
+        if (!this.jumpHops.length) {
+            this.jumpHops.push(this.newHop());
+            this.setJumpHostEnabled(false);
+        }
+    }
+    moveJumpHop(index, delta) {
+        const to = index + delta;
+        if (to < 0 || to >= this.jumpHops.length)
+            return;
+        const [row] = this.jumpHops.splice(index, 1);
+        this.jumpHops.splice(to, 0, row);
+    }
+    onHopModeChange(row) {
+        if (row.mode === 'manual') {
+            row.hostId = null;
+            row.port = row.port || 22;
+        }
+    }
+    onHopKeyFileChange(row, event) {
+        var _a;
+        const input = event.target;
+        if (!((_a = input.files) === null || _a === void 0 ? void 0 : _a.length))
+            return;
+        const privateKeyPath = this.getSelectedFilePath(input.files[0]);
+        if (privateKeyPath) {
+            row.creds.privateKey = privateKeyPath;
+            return;
+        }
+        console.error('[ConnectionManager] Could not resolve jump private key file path');
+        input.value = '';
+    }
+    hopCandidates(row) {
+        return this.jumpHostCandidates;
+    }
+    trackHop(index) {
+        return index;
     }
     onTypeChange() {
         const t = this.availableTypes.find(t => t.id === this.host.type);
@@ -2069,18 +1832,16 @@ let HostEditorComponent = class HostEditorComponent {
         return this.editMode ? '' : 'root';
     }
     get isValid() {
-        var _a, _b, _c;
+        var _a;
         if (this.bulkHosts.length > 1)
             return !!(this.host.username && this.host.username.trim());
         if (!(this.host.name && this.host.type && this.host.host))
             return false;
         if (this.host.type !== 'ssh' || !((_a = this.host.jumpHost) === null || _a === void 0 ? void 0 : _a.enabled))
             return true;
-        const jump = this.host.jumpHost;
-        if (((_b = jump.mode) !== null && _b !== void 0 ? _b : 'existing') === 'existing') {
-            return !!jump.hostId;
-        }
-        return !!((_c = jump.host) === null || _c === void 0 ? void 0 : _c.trim());
+        return this.jumpHops.length > 0 && this.jumpHops.every(row => row.mode === 'existing'
+            ? !!row.hostId && row.hostId !== this.host.id
+            : !!row.host.trim());
     }
     onPrivateKeyFileChange(event) {
         var _a;
@@ -2096,97 +1857,120 @@ let HostEditorComponent = class HostEditorComponent {
         console.error('[ConnectionManager] Could not resolve private key file path');
         input.value = '';
     }
-    onJumpPrivateKeyFileChange(event) {
-        var _a;
-        const input = event.target;
-        if (!((_a = input.files) === null || _a === void 0 ? void 0 : _a.length))
-            return;
-        const file = input.files[0];
-        const privateKeyPath = this.getSelectedFilePath(file);
-        if (privateKeyPath) {
-            this.jumpHostCredentials.privateKey = privateKeyPath;
-            return;
-        }
-        console.error('[ConnectionManager] Could not resolve jump private key file path');
-        input.value = '';
-    }
+    /** Absolute path of a picked file: File.path (older Electron) or webUtils (newer) */
     getSelectedFilePath(file) {
-        var _a, _b, _c;
+        var _a, _b;
         const legacyPath = file.path;
         if (legacyPath) {
             return legacyPath;
         }
         try {
-            const electronRequire = typeof require === 'function' ? require : (_b = (_a = globalThis) === null || _a === void 0 ? void 0 : _a.window) === null || _b === void 0 ? void 0 : _b.require;
-            return (_c = electronRequire === null || electronRequire === void 0 ? void 0 : electronRequire('electron')) === null || _c === void 0 ? void 0 : _c.webUtils.getPathForFile(file);
+            // __non_webpack_require__ is emitted as the runtime `require` (webpack must not bundle 'electron')
+            const electronRequire = typeof require === 'function' ? require : (_a = globalThis === null || globalThis === void 0 ? void 0 : globalThis.window) === null || _a === void 0 ? void 0 : _a.require;
+            return (_b = electronRequire === null || electronRequire === void 0 ? void 0 : electronRequire('electron')) === null || _b === void 0 ? void 0 : _b.webUtils.getPathForFile(file);
         }
-        catch (_d) {
+        catch (_c) {
             return undefined;
         }
     }
     setJumpHostEnabled(enabled) {
-        var _a, _b, _c;
         if (!this.host.jumpHost) {
             this.host.jumpHost = { enabled, mode: 'existing', port: 22, authType: 'none' };
         }
         this.host.jumpHost.enabled = enabled;
-        this.host.jumpHost.mode = (_a = this.host.jumpHost.mode) !== null && _a !== void 0 ? _a : 'existing';
-        this.host.jumpHost.port = (_b = this.host.jumpHost.port) !== null && _b !== void 0 ? _b : 22;
-        this.host.jumpHost.authType = (_c = this.host.jumpHost.authType) !== null && _c !== void 0 ? _c : 'none';
+        if (enabled && !this.jumpHops.length)
+            this.jumpHops = [this.newHop()];
     }
-    onJumpModeChange() {
-        var _a;
-        if (!this.host.jumpHost) {
-            this.host.jumpHost = { enabled: true, mode: 'existing', port: 22, authType: 'none' };
-        }
-        if (this.host.jumpHost.mode === 'manual') {
-            this.host.jumpHost.port = (_a = this.host.jumpHost.port) !== null && _a !== void 0 ? _a : 22;
-            this.host.jumpHost.hostId = undefined;
-        }
-    }
-    get selectedJumpHost() {
-        var _a, _b;
-        const id = (_b = (_a = this.host.jumpHost) === null || _a === void 0 ? void 0 : _a.hostId) !== null && _b !== void 0 ? _b : null;
-        return id ? this.jumpHostCandidates.find(h => h.id === id) : null;
-    }
-    get jumpHostLabel() {
-        var _a, _b, _c, _d, _e;
-        const selected = this.selectedJumpHost;
-        if (selected) {
-            return `${(_a = selected.username) !== null && _a !== void 0 ? _a : 'user'}@${selected.host}:${(_b = selected.port) !== null && _b !== void 0 ? _b : 22}`;
-        }
-        const jump = this.host.jumpHost;
-        if (jump === null || jump === void 0 ? void 0 : jump.host) {
-            return `${(_c = jump.username) !== null && _c !== void 0 ? _c : 'user'}@${jump.host}:${(_d = jump.port) !== null && _d !== void 0 ? _d : 22}`;
-        }
-        return (_e = jump === null || jump === void 0 ? void 0 : jump.hostId) !== null && _e !== void 0 ? _e : 'Select jump host';
+    /**
+     * Full connection path, first hop first — the same rules the plugin uses to connect
+     * (resolveJumpStep): the rows of the list, and if the first row is a host from the
+     * list, the jump hosts from that host's own settings before it; a host met twice ends the chain.
+     */
+    get jumpChain() {
+        const hops = [];
+        let inheritedFrom = null;
+        let loop = null;
+        const label = (user, host, port) => `${user || 'user'}@${host}${port && Number(port) !== 22 ? `:${port}` : ''}`;
+        const visited = new Set(this.host.id ? [this.host.id] : []);
+        // the same hop rules as when connecting (resolveJumpStep); hops are met target side first
+        const walk = (owner, depth, inherited) => {
+            var _a;
+            if (depth > 16)
+                return;
+            const step = resolveJumpStep(owner, this.allHosts, visited);
+            if (!step)
+                return;
+            if (step.kind === 'unselected') {
+                hops.unshift({ label: 'Select jump host', inline: false, inherited: !!inherited });
+                return;
+            }
+            if (step.kind === 'missing') {
+                hops.unshift({ label: 'Jump host not found', inline: false, inherited: !!inherited });
+                return;
+            }
+            if (step.kind === 'loop') {
+                loop = step.host.name;
+                return;
+            }
+            const jh = step.existing;
+            if (jh) {
+                hops.unshift({ label: label(jh.username, jh.host, jh.port), inline: false, inherited: !!inherited });
+                if (!step.ownList && ((_a = jh.jumpHost) === null || _a === void 0 ? void 0 : _a.enabled)) {
+                    // continues with the jump host's own settings
+                    inheritedFrom = inheritedFrom !== null && inheritedFrom !== void 0 ? inheritedFrom : jh.name;
+                    walk(step.node, depth + 1, jh.name);
+                    return;
+                }
+            }
+            else {
+                const n = step.node;
+                hops.unshift({ label: n.host ? label(n.username, n.host, n.port) : 'Jump host', inline: true, inherited: !!inherited });
+            }
+            walk(step.node, depth + 1, inherited);
+        };
+        walk({ id: this.host.id, jumpHost: this.buildJumpConfig() }, 0, null);
+        return { hops, loop, inheritedFrom };
     }
     get targetHostLabel() {
-        var _a, _b;
-        return `${(_a = this.host.username) !== null && _a !== void 0 ? _a : 'user'}@${this.host.host || 'target'}:${(_b = this.host.port) !== null && _b !== void 0 ? _b : 22}`;
+        var _a;
+        const port = (_a = this.host.port) !== null && _a !== void 0 ? _a : 22;
+        return `${this.host.username || 'user'}@${this.host.host || 'target'}${Number(port) !== 22 ? `:${port}` : ''}`;
+    }
+    /** Tags the host gets from its group (shown under the Tags field) */
+    get groupTags() {
+        const group = this.groups.find(g => g.id === this.host.groupId);
+        return normalizeTags(group === null || group === void 0 ? void 0 : group.tags);
     }
     parseTags(value) {
         this.host.tags = value.split(',').map(t => t.trim()).filter(t => t);
     }
     save() {
+        var _a, _b, _c, _d, _e, _f;
         return __awaiter(this, void 0, void 0, function* () {
             if (!this.isValid)
                 return;
-            var _a, _b, _c;
-            if ((_a = this.host.jumpHost) === null || _a === void 0 ? void 0 : _a.enabled) {
-                this.host.jumpHost.authType = (_b = this.jumpHostCredentials.authType) !== null && _b !== void 0 ? _b : 'none';
+            if (this.bulkHosts.length <= 1) {
+                this.parseTags((_a = this.tagsText) !== null && _a !== void 0 ? _a : '');
             }
-            else if (this.host.jumpHost) {
-                this.host.jumpHost = Object.assign(Object.assign({}, this.host.jumpHost), { enabled: false });
+            const jumpEnabled = this.host.type === 'ssh' && !!((_b = this.host.jumpHost) === null || _b === void 0 ? void 0 : _b.enabled);
+            const jumpCredentials = this.buildJumpCredentials();
+            if (this.bulkHosts.length <= 1 && this.host.type === 'ssh' && this.host.jumpHost) {
+                this.host.jumpHost = (_c = this.buildJumpConfig(jumpEnabled)) !== null && _c !== void 0 ? _c : Object.assign(Object.assign({}, this.host.jumpHost), { enabled: false });
             }
-            const credentialsToSave = Object.assign(Object.assign({}, this.credentials), { jumpHost: this.jumpHostCredentials });
-            const hasCredentials = this.vaultEnabled && (this.credentials.authType !== 'none' || (((_c = this.host.jumpHost) === null || _c === void 0 ? void 0 : _c.enabled) && this.jumpHostCredentials.authType !== 'none'));
+            // jump host credentials are kept even while the jump host is switched off
+            const credentialsToSave = Object.assign(Object.assign({}, this.credentials), { jumpHost: this.host.type === 'ssh' ? jumpCredentials : undefined });
+            const hasJumpCredentials = this.host.type === 'ssh' && this.jumpHops.some(row => { var _a; return row.mode === 'manual' && ((_a = row.creds.authType) !== null && _a !== void 0 ? _a : 'none') !== 'none'; });
+            const hasCredentials = this.vaultEnabled && (this.credentials.authType !== 'none' || hasJumpCredentials);
             if (this.bulkHosts.length > 1) {
                 for (const host of this.bulkHosts) {
-                    this.manager.updateHost(host.id, { username: this.host.username, hasCredentials });
+                    // keep each host's own jump host credentials, only the host login is replaced
+                    const own = this.vaultEnabled ? yield this.manager.getCredentials(host.id) : null;
+                    const merged = Object.assign(Object.assign({}, this.credentials), { jumpHost: own === null || own === void 0 ? void 0 : own.jumpHost });
+                    const keep = this.vaultEnabled && (merged.authType !== 'none' || ((_e = (_d = merged.jumpHost) === null || _d === void 0 ? void 0 : _d.authType) !== null && _e !== void 0 ? _e : 'none') !== 'none' || !!((_f = merged.jumpHost) === null || _f === void 0 ? void 0 : _f.jumpHost));
+                    this.manager.updateHost(host.id, { username: this.host.username, hasCredentials: keep });
                     if (this.vaultEnabled) {
-                        if (hasCredentials)
-                            yield this.manager.saveCredentials(host.id, credentialsToSave);
+                        if (keep)
+                            yield this.manager.saveCredentials(host.id, merged);
                         else
                             yield this.manager.deleteCredentials(host.id);
                     }
@@ -2232,8 +2016,8 @@ HostEditorComponent.propDecorators = {
 HostEditorComponent = __decorate([
     (0,core_.Component)({
         selector: 'host-editor',
-        template: __webpack_require__(/*! ./hostEditor.component.pug */ 585),
-        styles: [__webpack_require__(/*! ./hostEditor.component.scss */ 380)]
+        template: (hostEditor_component_namespaceFn()),
+        styles: [(components_hostEditor_component_namespaceFn())]
     }),
     __metadata("design:paramtypes", [ng_bootstrap_.NgbActiveModal,
         ConnectionManagerService])
@@ -2241,6 +2025,7 @@ HostEditorComponent = __decorate([
 
 
 ;// ./src/components/groupEditor.component.ts
+
 
 
 
@@ -2270,12 +2055,17 @@ let GroupEditorComponent = class GroupEditorComponent {
             name: '',
             color: '',
         };
+        /** Tags as typed in the editor; parsed into group.tags on save */
+        this.tagsText = '';
         this.colorPresets = [
             '#e74c3c', '#e67e22', '#f1c40f',
             '#2ecc71', '#1abc9c', '#3498db',
             '#9b59b6', '#e91e63', '#607d8b',
         ];
         this.palette = CM_GROUP_PALETTE;
+    }
+    ngOnInit() {
+        this.tagsText = normalizeTags(this.group.tags).join(', ');
     }
     isPaletteColor(key) {
         return !!cmGroupColor(key);
@@ -2287,11 +2077,14 @@ let GroupEditorComponent = class GroupEditorComponent {
     save() {
         if (!this.isValid)
             return;
+        const tags = normalizeTags(this.tagsText);
         if (this.editMode && this.group.id) {
-            this.manager.updateGroup(this.group.id, this.group);
+            this.manager.updateGroup(this.group.id, Object.assign(Object.assign({}, this.group), { tags }));
         }
         else {
-            this.manager.addGroup(this.group.name, this.group.color);
+            const created = this.manager.addGroup(this.group.name, this.group.color);
+            if (tags.length)
+                this.manager.updateGroup(created.id, { tags });
         }
         this.activeModal.close();
     }
@@ -2306,7 +2099,7 @@ GroupEditorComponent.ctorParameters = () => [
 GroupEditorComponent = __decorate([
     (0,core_.Component)({
         selector: 'group-editor',
-        template: __webpack_require__(/*! ./groupEditor.component.pug */ 764),
+        template: (groupEditor_component_namespaceFn()),
     }),
     __metadata("design:paramtypes", [ng_bootstrap_.NgbActiveModal,
         ConnectionManagerService])
@@ -2315,6 +2108,7 @@ GroupEditorComponent = __decorate([
 
 ;// ./src/components/multiExecTab.component.ts
 var MultiExecTabComponent_1;
+
 
 
 
@@ -2408,63 +2202,64 @@ let MultiExecTabComponent = MultiExecTabComponent_1 = class MultiExecTabComponen
         });
     }
     attachPane(pane, container) {
-            const containerEl = container.element.nativeElement;
-            const paneEl = containerEl.closest('.me-pane');
-            const panesEl = containerEl.closest('.me-panes');
-            if (panesEl) {
-                panesEl.style.gridAutoRows = 'minmax(0, 1fr)';
-                panesEl.style.gridAutoColumns = 'minmax(0, 1fr)';
-            }
-            if (paneEl) {
-                paneEl.style.minWidth = '0';
-                paneEl.style.minHeight = '0';
-                paneEl.style.width = '100%';
-                paneEl.style.height = '100%';
-            }
-            containerEl.style.display = 'contents';
-            containerEl.style.flex = '0 0 auto';
-            containerEl.style.width = 'auto';
-            containerEl.style.height = 'auto';
-            containerEl.style.minHeight = '0';
-            containerEl.style.minWidth = '0';
-            containerEl.style.overflow = 'visible';
-            if (!pane.attached) {
-                pane.tab.insertIntoContainer(container);
-                pane.attached = true;
-                pane.container = container;
-                const frontendReady = pane.tab.frontendReady;
-                if (frontendReady === null || frontendReady === void 0 ? void 0 : frontendReady.subscribe) {
-                    frontendReady.subscribe(() => {
-                        if (!this.panes.includes(pane))
-                            return;
-                        pane.tab.emitVisibility(true);
-                        this.normalizePaneLayout(pane);
-                        this.setupScrollTracking(pane);
-                        this.fitPane(pane);
-                    });
-                }
-                setTimeout(() => {
+        const containerEl = container.element.nativeElement;
+        const paneEl = containerEl.closest('.me-pane');
+        const panesEl = containerEl.closest('.me-panes');
+        if (panesEl) {
+            panesEl.style.gridAutoRows = 'minmax(0, 1fr)';
+            panesEl.style.gridAutoColumns = 'minmax(0, 1fr)';
+        }
+        if (paneEl) {
+            paneEl.style.minWidth = '0';
+            paneEl.style.minHeight = '0';
+            paneEl.style.width = '100%';
+            paneEl.style.height = '100%';
+        }
+        containerEl.style.display = 'contents';
+        containerEl.style.flex = '0 0 auto';
+        containerEl.style.width = 'auto';
+        containerEl.style.height = 'auto';
+        containerEl.style.minHeight = '0';
+        containerEl.style.minWidth = '0';
+        containerEl.style.overflow = 'visible';
+        if (!pane.attached) {
+            pane.tab.insertIntoContainer(container);
+            pane.attached = true;
+            pane.container = container;
+            const frontendReady = pane.tab.frontendReady;
+            if (frontendReady === null || frontendReady === void 0 ? void 0 : frontendReady.subscribe) {
+                frontendReady.subscribe(() => {
                     if (!this.panes.includes(pane))
                         return;
-                    pane.tab.emitFocused();
                     pane.tab.emitVisibility(true);
                     this.normalizePaneLayout(pane);
                     this.setupScrollTracking(pane);
                     this.fitPane(pane);
-                }, 0);
-                setTimeout(() => {
-                    if (!this.panes.includes(pane))
-                        return;
-                    pane.tab.emitVisibility(true);
-                    this.fitPane(pane);
-                }, 300);
+                });
             }
-            else {
-                pane.container = container;
+            setTimeout(() => {
+                if (!this.panes.includes(pane))
+                    return;
+                pane.tab.emitFocused();
+                pane.tab.emitVisibility(true);
                 this.normalizePaneLayout(pane);
-            }
+                this.setupScrollTracking(pane);
+                this.fitPane(pane);
+            }, 0);
+            setTimeout(() => {
+                if (!this.panes.includes(pane))
+                    return;
+                pane.tab.emitVisibility(true);
+                this.fitPane(pane);
+            }, 300);
+        }
+        else {
+            pane.container = container;
+            this.normalizePaneLayout(pane);
+        }
         setTimeout(() => this.fitPane(pane), 80);
     }
+    /** Lets the terminal shrink inside the grid cell (min-size 0, full width/height) */
     normalizePaneLayout(pane) {
         var _a;
         try {
@@ -2572,6 +2367,7 @@ let MultiExecTabComponent = MultiExecTabComponent_1 = class MultiExecTabComponen
             this.scheduleResize(delay);
         setTimeout(() => { var _a, _b; return (_b = (_a = this.broadcastCapture) === null || _a === void 0 ? void 0 : _a.nativeElement) === null || _b === void 0 ? void 0 : _b.focus(); }, 700);
     }
+    /** Debounced window resize + fit of all panes */
     scheduleResize(delay = 0) {
         if (this.resizeTimer)
             clearTimeout(this.resizeTimer);
@@ -2581,83 +2377,55 @@ let MultiExecTabComponent = MultiExecTabComponent_1 = class MultiExecTabComponen
             this.fitAllPanes();
         }, delay);
     }
-    fitPane(pane) {
-        var _a, _b;
-        try {
-            const frontend = pane.tab.frontend;
-            if (!(frontend === null || frontend === void 0 ? void 0 : frontend.fitAddon) || !((_a = frontend === null || frontend === void 0 ? void 0 : frontend.xterm) === null || _a === void 0 ? void 0 : _a.element))
-                return;
-            const xtermEl = frontend.xterm.element;
-            const paneEl = xtermEl.closest('.me-pane');
-            let containerEl = xtermEl.parentElement;
-            while (containerEl && !containerEl.classList.contains('me-pane-body') && !containerEl.classList.contains('me-pane')) {
-                containerEl = containerEl.parentElement;
-            }
-            if (!containerEl && paneEl)
-                containerEl = paneEl;
-            if (containerEl) {
-                this.normalizePaneLayout(pane);
-                const layoutEl = paneEl !== null && paneEl !== void 0 ? paneEl : containerEl;
-                const header = layoutEl.querySelector('.me-pane-header');
-                const toolbar = layoutEl.querySelector('terminal-toolbar, .terminal-toolbar');
-                const headerH = containerEl.classList.contains('me-pane') ? ((_b = header === null || header === void 0 ? void 0 : header.offsetHeight) !== null && _b !== void 0 ? _b : 0) : 0;
-                const toolbarH = (_b = toolbar === null || toolbar === void 0 ? void 0 : toolbar.offsetHeight) !== null && _b !== void 0 ? _b : 0;
-                const stableXtermParent = xtermEl.parentElement;
-                if (stableXtermParent) {
-                    const baseHeight = containerEl.clientHeight || layoutEl.clientHeight;
-                    const nextHeight = Math.max(0, baseHeight - headerH - toolbarH);
-                    stableXtermParent.style.height = `${nextHeight}px`;
-                    stableXtermParent.style.maxHeight = `${nextHeight}px`;
-                    stableXtermParent.style.minHeight = '0';
-                    stableXtermParent.style.overflow = 'hidden';
-                }
-            }
-            frontend.fitAddon.fit();
+    /**
+     * Sizes the xterm parent to the pane height minus header/toolbar, then runs fitAddon.
+     * Shared by fitPane() and fitAllPanes().
+     */
+    fitPaneFrontend(pane) {
+        var _a, _b, _c;
+        const frontend = pane.tab.frontend;
+        if (!(frontend === null || frontend === void 0 ? void 0 : frontend.fitAddon) || !((_a = frontend === null || frontend === void 0 ? void 0 : frontend.xterm) === null || _a === void 0 ? void 0 : _a.element))
+            return;
+        const xtermEl = frontend.xterm.element;
+        // Walk up to the pane; the ViewContainerRef anchor may be display: contents.
+        const paneEl = xtermEl.closest('.me-pane');
+        let containerEl = xtermEl.parentElement;
+        while (containerEl && !containerEl.classList.contains('me-pane-body') && !containerEl.classList.contains('me-pane')) {
+            containerEl = containerEl.parentElement;
         }
-        catch ( /* ignore */_c) { /* ignore */ }
+        if (!containerEl && paneEl)
+            containerEl = paneEl;
+        if (containerEl) {
+            this.normalizePaneLayout(pane);
+            const layoutEl = paneEl !== null && paneEl !== void 0 ? paneEl : containerEl;
+            const header = layoutEl.querySelector('.me-pane-header');
+            const toolbar = layoutEl.querySelector('terminal-toolbar, .terminal-toolbar');
+            const headerH = containerEl.classList.contains('me-pane') ? ((_b = header === null || header === void 0 ? void 0 : header.offsetHeight) !== null && _b !== void 0 ? _b : 0) : 0;
+            const toolbarH = (_c = toolbar === null || toolbar === void 0 ? void 0 : toolbar.offsetHeight) !== null && _c !== void 0 ? _c : 0;
+            const stableXtermParent = xtermEl.parentElement;
+            if (stableXtermParent) {
+                const baseHeight = containerEl.clientHeight || layoutEl.clientHeight;
+                const nextHeight = Math.max(0, baseHeight - headerH - toolbarH);
+                stableXtermParent.style.height = `${nextHeight}px`;
+                stableXtermParent.style.maxHeight = `${nextHeight}px`;
+                stableXtermParent.style.minHeight = '0';
+                stableXtermParent.style.overflow = 'hidden';
+            }
+        }
+        frontend.fitAddon.fit();
+    }
+    fitPane(pane) {
+        try {
+            this.fitPaneFrontend(pane);
+        }
+        catch ( /* ignore */_a) { /* ignore */ }
     }
     fitAllPanes() {
-        var _a, _b;
         for (const pane of this.panes) {
             try {
-                const frontend = pane.tab.frontend;
-                if (!(frontend === null || frontend === void 0 ? void 0 : frontend.fitAddon) || !((_a = frontend === null || frontend === void 0 ? void 0 : frontend.xterm) === null || _a === void 0 ? void 0 : _a.element))
-                    continue;
-                const xtermEl = frontend.xterm.element;
-                // Walk up to the pane; the ViewContainerRef anchor may be display: contents.
-                const paneEl = xtermEl.closest('.me-pane');
-                let containerEl = xtermEl.parentElement;
-                while (containerEl && !containerEl.classList.contains('me-pane-body') && !containerEl.classList.contains('me-pane')) {
-                    containerEl = containerEl.parentElement;
-                }
-                if (!containerEl && paneEl)
-                    containerEl = paneEl;
-                if (containerEl) {
-                    this.normalizePaneLayout(pane);
-                    const layoutEl = paneEl !== null && paneEl !== void 0 ? paneEl : containerEl;
-                    const header = layoutEl.querySelector('.me-pane-header');
-                    const toolbar = layoutEl.querySelector('terminal-toolbar, .terminal-toolbar');
-                    const headerH = containerEl.classList.contains('me-pane') ? ((_b = header === null || header === void 0 ? void 0 : header.offsetHeight) !== null && _b !== void 0 ? _b : 0) : 0;
-                    const toolbarH = (_b = toolbar === null || toolbar === void 0 ? void 0 : toolbar.offsetHeight) !== null && _b !== void 0 ? _b : 0;
-                    const stableXtermParent = xtermEl.parentElement;
-                    if (stableXtermParent) {
-                        const baseHeight = containerEl.clientHeight || layoutEl.clientHeight;
-                        const nextHeight = Math.max(0, baseHeight - headerH - toolbarH);
-                        stableXtermParent.style.height = `${nextHeight}px`;
-                        stableXtermParent.style.maxHeight = `${nextHeight}px`;
-                        stableXtermParent.style.minHeight = '0';
-                        stableXtermParent.style.overflow = 'hidden';
-                    }
-                    if (false && toolbarH > 0) {
-                        // Ép xterm parent xuống đúng phần height còn lại sau toolbar
-                        const xtermParent = xtermEl.parentElement;
-                        xtermParent.style.maxHeight = `${containerEl.offsetHeight - toolbarH}px`;
-                        xtermParent.style.overflow = 'hidden';
-                    }
-                }
-                frontend.fitAddon.fit();
+                this.fitPaneFrontend(pane);
             }
-            catch ( /* ignore */_c) { /* ignore */ }
+            catch ( /* ignore */_a) { /* ignore */ }
         }
     }
     ngOnDestroy() {
@@ -2738,6 +2506,7 @@ let MultiExecTabComponent = MultiExecTabComponent_1 = class MultiExecTabComponen
             this.addHostHighlightIndex = -1;
         }, 150);
     }
+    /** Attaches a newly added pane as soon as its container is rendered */
     attachPaneWhenReady(pane, attempts = 0) {
         if (!this.panes.includes(pane) || pane.attached)
             return;
@@ -2836,10 +2605,11 @@ let MultiExecTabComponent = MultiExecTabComponent_1 = class MultiExecTabComponen
     // ─── Grid layout ───────────────────────────────────────────────────────────
     trackByPane(index, pane) {
         var _a, _b;
-        return (_b = (_a = pane === null || pane === void 0 ? void 0 : pane.tab) === null || _a === void 0 ? void 0 : _a.id) !== null && _b !== void 0 ? _b : (pane === null || pane === void 0 ? void 0 : pane.host.id);
+        return (_b = (_a = pane === null || pane === void 0 ? void 0 : pane.tab) === null || _a === void 0 ? void 0 : _a.id) !== null && _b !== void 0 ? _b : pane === null || pane === void 0 ? void 0 : pane.host.id;
     }
     get gridStyle() {
         const n = this.panes.length;
+        // Pick the column count from the window aspect ratio so cells stay close to square
         const usableWidth = Math.max(320, window.innerWidth || 0);
         const usableHeight = Math.max(240, (window.innerHeight || 0) - 110);
         const aspect = usableWidth / usableHeight;
@@ -3026,6 +2796,7 @@ let MultiExecTabComponent = MultiExecTabComponent_1 = class MultiExecTabComponen
                 if ((_b = xterm === null || xterm === void 0 ? void 0 : xterm.modes) === null || _b === void 0 ? void 0 : _b.applicationCursorKeysMode)
                     paneData = '\x1bO' + data[2];
             }
+            ;
             pane.tab.sendInput(paneData);
         }
     }
@@ -3114,8 +2885,8 @@ MultiExecTabComponent.propDecorators = {
 MultiExecTabComponent = MultiExecTabComponent_1 = __decorate([
     (0,core_.Component)({
         selector: 'multi-exec-tab',
-        template: __webpack_require__(/*! ./multiExecTab.component.pug */ 141),
-        styles: [__webpack_require__(/*! ./multiExecTab.component.scss */ 348)]
+        template: (multiExecTab_component_namespaceFn()),
+        styles: [(components_multiExecTab_component_namespaceFn())]
     }),
     __metadata("design:paramtypes", [core_.Injector,
         ConnectionManagerService])
@@ -3123,6 +2894,36 @@ MultiExecTabComponent = MultiExecTabComponent_1 = __decorate([
 
 
 ;// ./src/components/connectionPanel.component.ts
+
+
+
+
+
+
+
+
+
+
+
+// Tabby hotkeys that keep working while the Home search field has focus
+const HOME_SEARCH_TAB_ACTIONS = {
+    'next-tab': 'nextTab',
+    'previous-tab': 'previousTab',
+    'next-mru-tab': 'nextMRUTab',
+    'previous-mru-tab': 'previousMRUTab',
+    'toggle-last-tab': 'toggleLastTab',
+    'reopen-tab': 'reopenLastTab',
+};
+// Compact card width: shared across Home instances; reset only when the plugin runtime restarts.
+const homeCompactSizing = {
+    width: 0,
+    canvas: null,
+    measurements: new Map(),
+};
+/**
+ * Single selection model shared by checkboxes, Cmd/Ctrl+Click, Shift+Click,
+ * the context menu, Connect, bulk Edit and MultiExec.
+ */
 class HostSelectionStore {
     constructor() {
         this.selectedHostIds = new Set();
@@ -3166,17 +2967,10 @@ class HostSelectionStore {
             this.lastSelectedHostId = null;
     }
 }
-
-
-
-
-
-
-
-
 let ConnectionPanelComponent = class ConnectionPanelComponent extends external_tabby_core_.BaseTabComponent {
     constructor(injector, manager, ngbModal, zone, app) {
         super(injector);
+        this.injector = injector;
         this.manager = manager;
         this.ngbModal = ngbModal;
         this.zone = zone;
@@ -3184,7 +2978,6 @@ let ConnectionPanelComponent = class ConnectionPanelComponent extends external_t
         this.searchQuery = '';
         this.groups = [];
         this.hosts = [];
-        this.viewMode = 'grid';
         this.selectedGroup = null;
         // ─── Keyboard nav ──────────────────────────────────────────────────────────
         this.selectedSearchIndex = -1;
@@ -3202,6 +2995,8 @@ let ConnectionPanelComponent = class ConnectionPanelComponent extends external_t
         ];
         this.showSuggestions = false;
         this.suggestionIndex = 0;
+        /** an item was picked with the arrow keys (then Enter applies a value instead of connecting) */
+        this.suggestionNavigated = false;
         // ─── Sort ──────────────────────────────────────────────────────────────────
         this.sortMode = this.loadSortMode();
         // ─── Connection status ─────────────────────────────────────────────────────
@@ -3220,10 +3015,24 @@ let ConnectionPanelComponent = class ConnectionPanelComponent extends external_t
         this.draggedHost = null;
         this.dragOverHostId = null;
         this.dragOverGroupId = null;
+        // ─── Recent / submenus ─────────────────────────────────────────────────────
         this.recentExpanded = false;
         this.submenuKey = null;
+        this.homeSearchKeyEvent = null;
+        this.homeSearchCommandHandled = false;
+        this.homePanelDisposed = false;
+        this.hotkeys = injector.get(external_tabby_core_.HotkeysService);
+        this.viewMode = this.loadViewMode();
         this.title = 'Tabby Home';
         this.icon = 'fas fa-server';
+    }
+    get panelElement() {
+        try {
+            return this.injector.get(core_.ElementRef).nativeElement;
+        }
+        catch (_a) {
+            return null;
+        }
     }
     get activeHostId() {
         return this.selection.activeHostId;
@@ -3239,20 +3048,93 @@ let ConnectionPanelComponent = class ConnectionPanelComponent extends external_t
     }
     ngOnInit() {
         this.refresh();
-        this.focused$.subscribe(() => {
-            this.refresh();
-            setTimeout(() => {
-                var _a, _b;
-                if (document.querySelector('.modal.show'))
+        // Tabby ignores hotkeys while a text input is focused, so tab navigation
+        // (Ctrl+Tab, Ctrl+Shift+Tab, tab-N, new/close tab) is handled here for the search field.
+        const navigationSub = this.hotkeys.unfilteredHotkey$.subscribe(hotkey => {
+            var _a;
+            const search = (_a = this.searchInput) === null || _a === void 0 ? void 0 : _a.nativeElement;
+            if (!this.isHomeSearchFocused(search))
+                return;
+            const action = HOME_SEARCH_TAB_ACTIONS[hotkey];
+            const numbered = /^tab-([1-9][0-9]*)$/.exec(hotkey);
+            if (!action && !numbered && hotkey !== 'new-tab' && hotkey !== 'close-tab')
+                return;
+            if (this.homeSearchKeyEvent) {
+                this.homeSearchCommandHandled = true;
+                this.homeSearchKeyEvent.preventDefault();
+            }
+            // Leave focus intact until all normal (filtered) subscribers have run.
+            Promise.resolve().then(() => {
+                if (!this.isHomeSearchFocused(search))
                     return;
-                (_b = (_a = this.searchInput) === null || _a === void 0 ? void 0 : _a.nativeElement) === null || _b === void 0 ? void 0 : _b.focus();
-            }, 50);
+                if (hotkey === 'close-tab') {
+                    this.app.closeTab(this, true);
+                }
+                else if (hotkey === 'new-tab') {
+                    this.openNewTerminalTab();
+                }
+                else if (action && typeof this.app[action] === 'function') {
+                    this.app[action]();
+                }
+                else if (numbered) {
+                    const tab = this.app.tabs[Number(numbered[1]) - 1];
+                    if (tab)
+                        this.app.selectTab(tab);
+                }
+            });
         });
+        const focusSub = this.focused$.subscribe(() => {
+            this.refresh();
+            this.scheduleHomeSearchFocus();
+        });
+        this.destroyed$.subscribe(() => {
+            this.homePanelDisposed = true;
+            clearTimeout(this.homeSearchFocusTimer);
+            navigationSub.unsubscribe();
+            focusSub.unsubscribe();
+        });
+    }
+    ngAfterViewInit() {
+        var _a;
+        // Initial activation can precede ngOnInit's focused$ subscription.
+        // ViewChild is now available, so seed focus independently of that event.
+        this.scheduleHomeSearchFocus();
+        // Compact card width depends on the font metrics: re-measure once web fonts are loaded
+        if ((_a = document.fonts) === null || _a === void 0 ? void 0 : _a.ready) {
+            document.fonts.ready.then(() => {
+                if (!this.homePanelDisposed)
+                    this.zone.run(() => this.updateCompactCardWidth());
+            });
+        }
+    }
+    isHomeSearchFocused(search) {
+        return this.app.activeTab === this && !!search && document.activeElement === search && !document.querySelector('.modal.show');
+    }
+    openNewTerminalTab() {
+        try {
+            // Same service as Tabby's built-in new-tab handler; tabby-local is loaded at runtime by Tabby
+            this.injector.get(require('tabby-local').TerminalService).openTab();
+        }
+        catch (e) {
+            console.error('[ConnectionManager] Could not open a new terminal tab', e);
+        }
+    }
+    scheduleHomeSearchFocus() {
+        clearTimeout(this.homeSearchFocusTimer);
+        this.homeSearchFocusTimer = setTimeout(() => {
+            var _a, _b;
+            if (!this.homePanelDisposed)
+                this.updateCompactCardWidth();
+            if (this.homePanelDisposed || this.app.activeTab !== this || document.querySelector('.modal.show'))
+                return;
+            (_b = (_a = this.searchInput) === null || _a === void 0 ? void 0 : _a.nativeElement) === null || _b === void 0 ? void 0 : _b.focus();
+        }, 50);
     }
     refresh() {
         var _a;
         this.groups = this.manager.getGroups();
         this.hosts = this.manager.getHosts();
+        // Drop state that points to hosts which no longer exist
         const existingIds = new Set(this.hosts.map(h => h.id));
         this.hostStatuses = Object.fromEntries(Object.entries(this.hostStatuses).filter(([id]) => existingIds.has(id)));
         for (const id of [...this.multiExecTargetIds]) {
@@ -3265,6 +3147,7 @@ let ConnectionPanelComponent = class ConnectionPanelComponent extends external_t
         if (this.searchQuery && this.selectedSearchIndex >= this.searchResults.length)
             this.selectedSearchIndex = -1;
         this.reconcileSelection();
+        this.updateCompactCardWidth();
     }
     // ─── Navigation ────────────────────────────────────────────────────────────
     openGroup(group) {
@@ -3280,6 +3163,16 @@ let ConnectionPanelComponent = class ConnectionPanelComponent extends external_t
         this.hideContextMenu();
     }
     onKeyDown(event) {
+        var _a;
+        if (event.defaultPrevented)
+            return;
+        const isActiveTab = this.app.activeTab === this || this.hasFocus;
+        if (!isActiveTab || document.querySelector('.modal.show'))
+            return;
+        const target = event.target;
+        const hostEl = this.panelElement;
+        if (target && target !== document.body && !(hostEl && hostEl.contains(target)))
+            return;
         const active = document.activeElement;
         const isTextInput = (active === null || active === void 0 ? void 0 : active.tagName) === 'INPUT' || (active === null || active === void 0 ? void 0 : active.tagName) === 'TEXTAREA' || (active === null || active === void 0 ? void 0 : active.isContentEditable);
         if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'a' && !isTextInput) {
@@ -3321,7 +3214,9 @@ let ConnectionPanelComponent = class ConnectionPanelComponent extends external_t
             return;
         }
         if (event.key === 'Backspace' && this.selectedGroup && !this.searchQuery) {
-            if ((active === null || active === void 0 ? void 0 : active.tagName) === 'INPUT' || (active === null || active === void 0 ? void 0 : active.tagName) === 'TEXTAREA')
+            // the empty Home search box counts as "nothing focused": Home focuses it on its own
+            const inEmptySearch = active === ((_a = this.searchInput) === null || _a === void 0 ? void 0 : _a.nativeElement);
+            if (((active === null || active === void 0 ? void 0 : active.tagName) === 'INPUT' || (active === null || active === void 0 ? void 0 : active.tagName) === 'TEXTAREA') && !inEmptySearch)
                 return;
             event.preventDefault();
             this.backToRoot();
@@ -3341,20 +3236,40 @@ let ConnectionPanelComponent = class ConnectionPanelComponent extends external_t
     }
     // ─── Search keyboard nav ───────────────────────────────────────────────────
     onSearchKeyDown(event) {
-        if (this.showSuggestions) {
+        // Recognize configured commands before the input's default action.
+        // HotkeysService deduplicates the same event when it reaches document.
+        this.homeSearchKeyEvent = event;
+        this.homeSearchCommandHandled = false;
+        try {
+            this.hotkeys.pushKeyEvent('keydown', event);
+        }
+        finally {
+            this.homeSearchKeyEvent = null;
+        }
+        if (this.homeSearchCommandHandled)
+            return;
+        if (event.key === 'Tab' && (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey))
+            return;
+        const suggestions = this.showSuggestions ? this.visibleSuggestions : [];
+        if (suggestions.length) {
             if (event.key === 'ArrowDown') {
                 event.preventDefault();
-                this.suggestionIndex = (this.suggestionIndex + 1) % this.searchSuggestions.length;
+                this.suggestionIndex = (this.suggestionIndex + 1) % suggestions.length;
+                this.suggestionNavigated = true;
                 return;
             }
             if (event.key === 'ArrowUp') {
                 event.preventDefault();
-                this.suggestionIndex = (this.suggestionIndex - 1 + this.searchSuggestions.length) % this.searchSuggestions.length;
+                this.suggestionIndex = (this.suggestionIndex - 1 + suggestions.length) % suggestions.length;
+                this.suggestionNavigated = true;
                 return;
             }
-            if (event.key === 'Enter' || event.key === 'Tab') {
+            // Commands are always applied; for values (tag:, group:…) Enter still connects to the
+            // first result unless a value was picked with the arrows — Tab always applies
+            const applies = event.key === 'Tab' || (event.key === 'Enter' && (suggestions[0].kind === 'command' || this.suggestionNavigated));
+            if (applies) {
                 event.preventDefault();
-                this.applySuggestion(this.searchSuggestions[this.suggestionIndex]);
+                this.applySuggestion(suggestions[Math.min(this.suggestionIndex, suggestions.length - 1)]);
                 return;
             }
             if (event.key === 'Escape') {
@@ -3386,22 +3301,128 @@ let ConnectionPanelComponent = class ConnectionPanelComponent extends external_t
         }
     }
     onSearchInput() {
-        if (this.searchQuery.endsWith('/')) {
-            this.showSuggestions = true;
-            this.suggestionIndex = 0;
+        // any text change (typing, paste, cut, word delete) invalidates the keyboard selection
+        this.selectedSearchIndex = -1;
+        this.dropCommandSlash();
+        this.updateSuggestions();
+    }
+    /**
+     * "/tag:" typed by hand (instead of picking the command from the list) becomes "tag:",
+     * so it works as a filter and the value suggestions open right away.
+     */
+    dropCommandSlash() {
+        const q = this.searchQuery || '';
+        const opIdx = Math.max(q.lastIndexOf('&&'), q.lastIndexOf('||'));
+        let start = opIdx >= 0 ? opIdx + 2 : 0;
+        while (start < q.length && q[start] === ' ')
+            start++;
+        if (!/^\/(tag|group|user|type|name):/i.test(q.slice(start)))
+            return;
+        this.searchQuery = q.slice(0, start) + q.slice(start + 1);
+        setTimeout(() => {
+            var _a;
+            const input = (_a = this.searchInput) === null || _a === void 0 ? void 0 : _a.nativeElement;
+            if (input && document.activeElement === input)
+                input.setSelectionRange(input.value.length, input.value.length);
+        }, 0);
+    }
+    updateSuggestions() {
+        this.suggestionIndex = 0;
+        this.suggestionNavigated = false;
+        this.showSuggestions = this.visibleSuggestions.length > 0;
+    }
+    /**
+     * What the user is typing at the end of the query (the part after the last && / ||):
+     * "/ta" → a command, "tag:pr" → a value of a filter.
+     */
+    get suggestionContext() {
+        const q = this.searchQuery || '';
+        const opIdx = Math.max(q.lastIndexOf('&&'), q.lastIndexOf('||'));
+        let start = opIdx >= 0 ? opIdx + 2 : 0;
+        while (start < q.length && q[start] === ' ')
+            start++;
+        const segment = q.slice(start);
+        const valueMatch = /^(tag|group|user|type):(.*)$/i.exec(segment);
+        if (valueMatch) {
+            return { kind: 'value', start, prefix: valueMatch[1].toLowerCase(), value: valueMatch[2] };
         }
-        else {
-            this.showSuggestions = false;
+        const slash = segment.lastIndexOf('/');
+        if (slash >= 0 && /^[a-z&|:]*$/i.test(segment.slice(slash + 1))) {
+            return { kind: 'command', start: start + slash, filter: segment.slice(slash + 1).toLowerCase() };
         }
+        return null;
+    }
+    get visibleSuggestions() {
+        var _a;
+        const ctx = this.suggestionContext;
+        if (!ctx)
+            return [];
+        if (ctx.kind === 'command') {
+            return this.searchSuggestions
+                .filter(s => !ctx.filter || s.label.toLowerCase().includes(ctx.filter))
+                .map(s => (Object.assign(Object.assign({}, s), { kind: 'command' })));
+        }
+        const typed = ctx.value.trim().toLowerCase();
+        const counts = new Map();
+        const add = (value) => {
+            var _a;
+            const v = (value !== null && value !== void 0 ? value : '').trim();
+            if (v)
+                counts.set(v, ((_a = counts.get(v)) !== null && _a !== void 0 ? _a : 0) + 1);
+        };
+        for (const host of this.hosts) {
+            if (ctx.prefix === 'tag')
+                this.getHostTags(host).forEach(add);
+            else if (ctx.prefix === 'group')
+                add((_a = this.getHostGroup(host)) === null || _a === void 0 ? void 0 : _a.name);
+            else if (ctx.prefix === 'user')
+                add(host.username);
+            else if (ctx.prefix === 'type')
+                add(host.type);
+        }
+        if (ctx.prefix === 'group') {
+            for (const g of this.groups)
+                if (!counts.has(g.name))
+                    counts.set(g.name, 0);
+        }
+        const section = { tag: 'Tags', group: 'Groups', user: 'Users', type: 'Types' }[ctx.prefix];
+        const icon = { tag: 'fas fa-tag', group: 'fas fa-folder', user: 'fas fa-user', type: 'fas fa-plug' }[ctx.prefix];
+        return [...counts.entries()]
+            .filter(([v]) => v.toLowerCase().includes(typed) && v.toLowerCase() !== typed)
+            .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+            .slice(0, 12)
+            .map(([v, n]) => ({ label: v, hint: `${n} host${n === 1 ? '' : 's'}`, icon, section, kind: 'value' }));
+    }
+    get suggestionsTitle() {
+        const first = this.visibleSuggestions[0];
+        return (first === null || first === void 0 ? void 0 : first.kind) === 'value' ? `${first.section} — Tab to insert` : 'Filter & operator shortcuts';
     }
     onSearchBlur() {
         setTimeout(() => { this.showSuggestions = false; }, 150);
     }
     applySuggestion(s) {
-        this.searchQuery = this.searchQuery.slice(0, -1) + s.label;
-        this.showSuggestions = false;
-        this.suggestionIndex = 0;
-        setTimeout(() => { var _a, _b; return (_b = (_a = this.searchInput) === null || _a === void 0 ? void 0 : _a.nativeElement) === null || _b === void 0 ? void 0 : _b.focus(); }, 0);
+        const ctx = this.suggestionContext;
+        const q = this.searchQuery || '';
+        if (s.kind === 'value' && (ctx === null || ctx === void 0 ? void 0 : ctx.kind) === 'value') {
+            this.searchQuery = q.slice(0, ctx.start + ctx.prefix.length + 1) + s.label;
+        }
+        else {
+            const start = (ctx === null || ctx === void 0 ? void 0 : ctx.kind) === 'command' ? ctx.start : Math.max(0, q.length - 1);
+            const before = q.slice(0, start);
+            const label = s.label === '&&' || s.label === '||' ? `${before.trim() ? ' ' : ''}${s.label} ` : s.label;
+            this.searchQuery = before + label;
+        }
+        this.selectedSearchIndex = -1;
+        // after "tag:" the list of tags shows up right away
+        this.updateSuggestions();
+        setTimeout(() => {
+            var _a;
+            const input = (_a = this.searchInput) === null || _a === void 0 ? void 0 : _a.nativeElement;
+            if (!input)
+                return;
+            input.focus();
+            input.setSelectionRange(input.value.length, input.value.length);
+        }, 0);
     }
     selectSearchResult(index) {
         this.selectedSearchIndex = index;
@@ -3432,6 +3453,65 @@ let ConnectionPanelComponent = class ConnectionPanelComponent extends external_t
             this.manager.config.save();
         }
         catch (_a) { }
+    }
+    // ─── View mode ─────────────────────────────────────────────────────────────
+    get compactCardWidth() {
+        return homeCompactSizing.width || 180;
+    }
+    /**
+     * Compact cards share one width, wide enough for the longest host/group name and
+     * description (measured with a canvas in the search field's font). The width only grows.
+     */
+    updateCompactCardWidth() {
+        var _a;
+        const search = (_a = this.searchInput) === null || _a === void 0 ? void 0 : _a.nativeElement;
+        if (!search || !search.isConnected)
+            return;
+        const rootSize = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+        const family = getComputedStyle(search).fontFamily;
+        if (!homeCompactSizing.canvas)
+            homeCompactSizing.canvas = document.createElement('canvas');
+        const context = homeCompactSizing.canvas.getContext('2d');
+        if (!context)
+            return;
+        const measure = (text, size, weight) => {
+            const font = weight + ' ' + size + 'px ' + family;
+            const value = String(text == null ? '' : text);
+            const key = font + '\n' + value;
+            if (!homeCompactSizing.measurements.has(key)) {
+                context.font = font;
+                homeCompactSizing.measurements.set(key, context.measureText(value).width);
+            }
+            return homeCompactSizing.measurements.get(key);
+        };
+        // Horizontal padding/borders (26), icon + gap, and menu clearance (30).
+        const titlePadding = 26 + rootSize * 1.25 + 8 + 30;
+        let required = homeCompactSizing.width;
+        for (const host of this.hosts) {
+            const groupDot = this.getHostGroupColor(host) ? 14 : 0;
+            required = Math.max(required, measure(host.name, rootSize, 600) + titlePadding + groupDot, measure(this.getHostDescription(host), rootSize * 0.85, 400) + 26);
+        }
+        for (const group of this.groups) {
+            required = Math.max(required, measure(group.name, rootSize, 600) + titlePadding, measure(this.hostCountInGroup(group.id) + ' hosts', rootSize * 0.85, 400) + 26);
+        }
+        // Keep the session high-water mark even after renaming/deleting a host.
+        homeCompactSizing.width = Math.max(homeCompactSizing.width, Math.ceil(required) + (required > homeCompactSizing.width ? 2 : 0));
+    }
+    loadViewMode() {
+        try {
+            const saved = this.manager.config.store.connectionManager.viewMode;
+            if (['grid', 'list', 'compact'].includes(saved))
+                return saved;
+        }
+        catch (_a) { }
+        return 'grid';
+    }
+    setViewMode(mode) {
+        if (!['grid', 'list', 'compact'].includes(mode))
+            return;
+        this.viewMode = mode;
+        this.manager.config.store.connectionManager.viewMode = mode;
+        this.manager.config.save();
     }
     get sortLabel() {
         switch (this.sortMode) {
@@ -3510,48 +3590,45 @@ let ConnectionPanelComponent = class ConnectionPanelComponent extends external_t
     hostCountInGroup(groupId) {
         return this.hosts.filter(h => h.groupId === groupId).length;
     }
+    /** Own tags of the host + tags of its group, without duplicates */
+    getHostTags(host, group = this.getHostGroup(host)) {
+        return mergeHostTags(host, group);
+    }
+    /** Values of the tag: filters in the current query (to highlight matching chips) */
+    get searchedTags() {
+        const q = (this.searchQuery || '').toLowerCase();
+        const out = [];
+        const re = /(?:^|&&|\|\||\s)\s*tag:([^\s&|]+)/g;
+        let m;
+        while ((m = re.exec(q)))
+            out.push(m[1]);
+        return out;
+    }
+    /** Chips shown on cards and list rows: own tags first, then the ones from the group */
+    getHostTagChips(host) {
+        const group = this.getHostGroup(host);
+        const own = normalizeTags(host.tags);
+        const ownKeys = new Set(own.map(t => t.toLowerCase()));
+        const fromGroup = normalizeTags(group === null || group === void 0 ? void 0 : group.tags).filter(t => !ownKeys.has(t.toLowerCase()));
+        const searched = this.searchedTags;
+        const chip = (tag, isGroup) => {
+            var _a;
+            return ({
+                tag,
+                fromGroup: isGroup,
+                group: (_a = group === null || group === void 0 ? void 0 : group.name) !== null && _a !== void 0 ? _a : '',
+                match: searched.some(s => tag.toLowerCase().includes(s)),
+            });
+        };
+        return [...own.map(t => chip(t, false)), ...fromGroup.map(t => chip(t, true))];
+    }
+    getGroupTags(group) {
+        return normalizeTags(group.tags);
+    }
     matchesSearch(host) {
-        var _a, _b;
         if (!this.searchQuery)
             return true;
-        const groupName = (_b = (_a = this.groups.find(g => g.id === host.groupId)) === null || _a === void 0 ? void 0 : _a.name) !== null && _b !== void 0 ? _b : '';
-        const matchToken = (token) => {
-            var _a, _b, _c, _d, _e, _f, _g;
-            const t = token.trim();
-            if (!t)
-                return true;
-            const colonIdx = t.indexOf(':');
-            if (colonIdx > 0) {
-                const prefix = t.slice(0, colonIdx);
-                const val = t.slice(colonIdx + 1);
-                switch (prefix) {
-                    case 'type':
-                        return ((_a = host.type) !== null && _a !== void 0 ? _a : '').toLowerCase() === val;
-                    case 'name':
-                        return host.name.toLowerCase().includes(val);
-                    case 'user':
-                        return ((_b = host.username) !== null && _b !== void 0 ? _b : '').toLowerCase().includes(val);
-                    case 'tag':
-                        return ((_c = host.tags) !== null && _c !== void 0 ? _c : []).some(tag => tag.toLowerCase().includes(val));
-                    case 'group':
-                        return groupName.toLowerCase().includes(val);
-                }
-            }
-            return (host.name.toLowerCase().includes(t) ||
-                ((_d = host.host) !== null && _d !== void 0 ? _d : '').toLowerCase().includes(t) ||
-                ((_e = host.username) !== null && _e !== void 0 ? _e : '').toLowerCase().includes(t) ||
-                ((_f = host.tags) !== null && _f !== void 0 ? _f : []).some(tag => tag.toLowerCase().includes(t)) ||
-                ((_g = host.notes) !== null && _g !== void 0 ? _g : '').toLowerCase().includes(t) ||
-                groupName.toLowerCase().includes(t));
-        };
-        const q = this.searchQuery.toLowerCase();
-        if (q.includes('||')) {
-            return q.split('||').some(token => matchToken(token));
-        }
-        if (q.includes('&&')) {
-            return q.split('&&').every(token => matchToken(token));
-        }
-        return matchToken(q);
+        return hostMatchesQuery(host, this.groups.find(g => g.id === host.groupId), this.searchQuery);
     }
     // ─── Connection status ─────────────────────────────────────────────────────
     checkAllStatuses() {
@@ -3655,6 +3732,7 @@ let ConnectionPanelComponent = class ConnectionPanelComponent extends external_t
     get groupsByName() {
         return [...this.groups].sort((a, b) => a.name.localeCompare(b.name));
     }
+    /** Hosts a "⋮" action applies to: the whole selection if the host is part of it, else just the host */
     getMoveScope(host) {
         return this.selectedHostIds.has(host.id) && this.selectedHostIds.size > 1 ? this.selectedHosts : [host];
     }
@@ -3753,6 +3831,7 @@ let ConnectionPanelComponent = class ConnectionPanelComponent extends external_t
     onBlankAreaMouseDown(event) {
         this.blankAreaMouseDown = event.button === 0 && this.isBlankAreaTarget(event.target);
     }
+    /** Click on empty space clears the selection (same as the Cancel button) */
     onBlankAreaClick(event) {
         var _a;
         const startedOnBlank = this.blankAreaMouseDown;
@@ -3813,6 +3892,7 @@ let ConnectionPanelComponent = class ConnectionPanelComponent extends external_t
     selectOnly(hostId) {
         this.selection.selectOnly(hostId);
     }
+    /** Shift+Click: select from the anchor (last clicked host) to this host in the current view */
     selectRangeTo(hostId, additive = false) {
         const hosts = this.currentViewHosts;
         const anchorId = this.lastSelectedHostId && hosts.some(h => h.id === this.lastSelectedHostId)
@@ -3986,6 +4066,7 @@ let ConnectionPanelComponent = class ConnectionPanelComponent extends external_t
             event === null || event === void 0 ? void 0 : event.stopPropagation();
             event === null || event === void 0 ? void 0 : event.preventDefault();
             this.prepareForHostDelete();
+            // let the menu close before the blocking confirm() dialog
             yield new Promise(resolve => setTimeout(resolve, 0));
             if (!confirm(`Delete "${host.name}"?`)) {
                 this.restorePanelFocus();
@@ -4055,34 +4136,35 @@ let ConnectionPanelComponent = class ConnectionPanelComponent extends external_t
         this.hideContextMenu();
         this.refresh();
     }
+    /** One host — regular Edit; several — bulk edit of username/credentials of the SSH hosts */
     bulkEditSelected(hosts = this.selectedHosts) {
         return __awaiter(this, void 0, void 0, function* () {
-        if (hosts.length === 1) {
-            yield this.editHost(hosts[0], { stopPropagation() { } });
+            if (hosts.length === 1) {
+                yield this.editHost(hosts[0], { stopPropagation() { } });
+                this.hideContextMenu();
+                return;
+            }
+            if (!hosts.length)
+                return;
+            const sshHosts = hosts.filter(h => h.type === 'ssh');
+            const baseHost = sshHosts[0];
+            if (!baseHost) {
+                alert('Credentials can only be edited for SSH hosts.');
+                return;
+            }
+            const firstUsername = baseHost.username || '';
+            const sameUsername = sshHosts.every(h => (h.username || '') === firstUsername);
+            const modal = this.ngbModal.open(HostEditorComponent, { size: 'lg' });
+            modal.componentInstance.host = Object.assign(Object.assign({}, baseHost), { username: sameUsername ? firstUsername : '' });
+            modal.componentInstance.editMode = true;
+            modal.componentInstance.bulkHosts = sshHosts.map(h => (Object.assign({}, h)));
+            modal.componentInstance.bulkUsernameMixed = !sameUsername;
             this.hideContextMenu();
-            return;
-        }
-        if (!hosts.length)
-            return;
-        const sshHosts = hosts.filter(h => h.type === 'ssh');
-        const baseHost = sshHosts[0];
-        if (!baseHost) {
-            alert('Credentials can only be edited for SSH hosts.');
-            return;
-        }
-        const firstUsername = baseHost.username || '';
-        const sameUsername = sshHosts.every(h => (h.username || '') === firstUsername);
-        const modal = this.ngbModal.open(HostEditorComponent, { size: 'lg' });
-        modal.componentInstance.host = Object.assign(Object.assign({}, baseHost), { username: sameUsername ? firstUsername : '' });
-        modal.componentInstance.editMode = true;
-        modal.componentInstance.bulkHosts = sshHosts.map(h => Object.assign({}, h));
-        modal.componentInstance.bulkUsernameMixed = !sameUsername;
-        this.hideContextMenu();
-        try {
-            yield modal.result;
-            this.refresh();
-        }
-        catch ( /* dismissed */_a) { /* dismissed */ }
+            try {
+                yield modal.result;
+                this.refresh();
+            }
+            catch ( /* dismissed */_a) { /* dismissed */ }
         });
     }
     exportSelected(hosts = this.selectedHosts) {
@@ -4105,65 +4187,7 @@ let ConnectionPanelComponent = class ConnectionPanelComponent extends external_t
         this.hideContextMenu();
     }
     buildSshCommand(host) {
-        // Команда вставляется в терминал (bash/zsh или PowerShell), поэтому значения хоста не должны
-        // выполнять лишнего: перевод строки, ' и метасимволы cmd.exe (& | < > ^) не копируем вовсе,
-        // ведущий "-" в адресе/пользователе (подстановка опций ssh) тоже; обычные значения — как есть,
-        // прочие — в одинарных кавычках (POSIX; в PowerShell одинарные кавычки тоже буквальные).
-        const isUnsafe = v => /[\u0000-\u001f\u007f'&|<>^]/.test(v);
-        const quote = v => /^[A-Za-z0-9_./][A-Za-z0-9._%+:@\/-]*$/.test(v) ? v : `'${v.replace(/'/g, `'\\''`)}'`;
-        if (host.type !== 'ssh' || !host.host) {
-            const kind = String(host.type || 'host');
-            const target = String(host.host || host.name || '');
-            if (isUnsafe(kind) || isUnsafe(target))
-                return null;
-            return `${quote(kind)}:${target ? quote(target) : ''}`;
-        }
-        const addr = String(host.host);
-        const user = host.username ? String(host.username) : '';
-        if (isUnsafe(addr) || isUnsafe(user) || /^\s*-/.test(addr) || /^\s*-/.test(user))
-            return null;
-        const validPort = p => { const n = Number(p); return Number.isInteger(n) && n >= 1 && n <= 65535 ? n : null; };
-        // Цепочка jump host — тот же разбор, что при подключении (resolveJumpHostProfile):
-        // existing -> хост из списка (со своим jump host), manual -> inline-настройки + next; цикл/не найден -> без jump
-        const hops = [];
-        const visited = new Set([host.id]);
-        const collectHops = (h) => {
-            var _a, _b, _c;
-            const jump = h.jumpHost;
-            if (!(jump === null || jump === void 0 ? void 0 : jump.enabled))
-                return true;
-            const mode = (_a = jump.mode) !== null && _a !== void 0 ? _a : (jump.hostId ? 'existing' : 'manual');
-            let jh;
-            if (mode === 'existing' && jump.hostId) {
-                if (visited.has(jump.hostId))
-                    return true;
-                jh = this.hosts.find(x => x.id === jump.hostId && x.type === 'ssh');
-                if (!jh)
-                    return true;
-            }
-            else {
-                jh = { id: `inline:${h.id}`, host: (_b = jump.host) !== null && _b !== void 0 ? _b : '', port: (_c = jump.port) !== null && _c !== void 0 ? _c : 22, username: jump.username, jumpHost: jump.next };
-            }
-            if (!jh.host)
-                return true;
-            visited.add(jh.id);
-            if (!collectHops(jh))
-                return false;
-            const jAddr = String(jh.host);
-            const jUser = jh.username ? String(jh.username) : '';
-            if (isUnsafe(jAddr) || isUnsafe(jUser) || /^\s*-/.test(jAddr) || /^\s*-/.test(jUser) || /,/.test(jAddr + jUser))
-                return false;
-            const jPort = validPort(jh.port);
-            const jHost = jAddr.includes(':') ? `[${jAddr}]` : jAddr;
-            hops.push(`${jUser ? `${jUser}@` : ''}${jHost}${jPort && jPort !== 22 ? `:${jPort}` : ''}`);
-            return true;
-        };
-        if (!collectHops(host))
-            return null;
-        const jumpArg = hops.length ? ` -J ${quote(hops.join(','))}` : '';
-        const port = validPort(host.port);
-        const portArg = port && port !== 22 ? ` -p ${port}` : '';
-        return `ssh${jumpArg} ${user ? `${quote(user)}@` : ''}${quote(addr)}${portArg}`;
+        return buildSshCommand(host, this.hosts);
     }
     copySshCommands(hosts = this.selectedHosts) {
         if (hosts.length !== 1)
@@ -4229,6 +4253,7 @@ let ConnectionPanelComponent = class ConnectionPanelComponent extends external_t
         divider();
         item('Delete', 'fas fa-trash', () => this.deleteSelected(hosts), true);
         document.body.appendChild(menu);
+        // keep the menu inside the window
         const rect = menu.getBoundingClientRect();
         menu.style.left = `${Math.max(4, Math.min(x, window.innerWidth - rect.width - 4))}px`;
         menu.style.top = `${Math.max(4, Math.min(y, window.innerHeight - rect.height - 4))}px`;
@@ -4251,7 +4276,7 @@ let ConnectionPanelComponent = class ConnectionPanelComponent extends external_t
     restorePanelFocus() {
         setTimeout(() => {
             var _a, _b;
-            if (document.querySelector('.modal.show'))
+            if (this.app.activeTab !== this || document.querySelector('.modal.show'))
                 return;
             (_b = (_a = this.searchInput) === null || _a === void 0 ? void 0 : _a.nativeElement) === null || _b === void 0 ? void 0 : _b.focus();
         }, 0);
@@ -4324,7 +4349,9 @@ let ConnectionPanelComponent = class ConnectionPanelComponent extends external_t
             try {
                 const result = this.manager.importData(reader.result);
                 this.refresh();
-                alert(`Imported: ${result.groupsAdded} groups, ${result.hostsAdded} hosts`);
+                const skipped = result.hostsSkipped + result.groupsSkipped;
+                alert(`Imported: ${result.groupsAdded} groups, ${result.hostsAdded} hosts` +
+                    (skipped ? `\nAlready there, skipped: ${result.groupsSkipped} groups, ${result.hostsSkipped} hosts` : ''));
             }
             catch (_a) {
                 alert('Import failed: invalid file format');
@@ -4345,6 +4372,7 @@ let ConnectionPanelComponent = class ConnectionPanelComponent extends external_t
     getHostIconColor(host) {
         return this.getHostIconBg(host);
     }
+    /** Theme palette colors, so icons follow the active Tabby color scheme */
     getHostIconBg(host) {
         switch (host.type) {
             case 'ssh': return 'var(--bs-cyan)';
@@ -4372,15 +4400,15 @@ ConnectionPanelComponent.ctorParameters = () => [
 ConnectionPanelComponent.propDecorators = {
     searchInput: [{ type: core_.ViewChild, args: ['searchInput',] }],
     multiExecInput: [{ type: core_.ViewChild, args: ['multiExecInput',] }],
-    onKeyDown: [{ type: core_.HostListener, args: ['keydown', ['$event'],] }],
+    onKeyDown: [{ type: core_.HostListener, args: ['document:keydown', ['$event'],] }],
     onMouseUp: [{ type: core_.HostListener, args: ['mouseup', ['$event'],] }],
     onDocumentClick: [{ type: core_.HostListener, args: ['document:click', ['$event'],] }]
 };
 ConnectionPanelComponent = __decorate([
     (0,core_.Component)({
         selector: 'connection-panel',
-        template: __webpack_require__(/*! ./connectionPanel.component.pug */ 132),
-        styles: [__webpack_require__(/*! ./connectionPanel.component.scss */ 425)]
+        template: (connectionPanel_component_namespaceFn()),
+        styles: [(components_connectionPanel_component_namespaceFn())]
     }),
     __metadata("design:paramtypes", [core_.Injector,
         ConnectionManagerService,
@@ -4403,6 +4431,7 @@ let ConnectionManagerConfigProvider = class ConnectionManagerConfigProvider exte
                 groups: [],
                 hosts: [],
                 sortMode: 'lastConnected',
+                viewMode: 'grid',
             },
             hotkeys: {
                 'connection-manager-open': [],
@@ -4439,7 +4468,7 @@ let ConnectionManagerToolbarButtonProvider = class ConnectionManagerToolbarButto
             }];
     }
     openOrFocus() {
-        // Nếu tab panel đã mở thì focus vào đó
+        // If the Home tab is already open, focus it
         const existing = this.app.tabs.find(t => t instanceof ConnectionPanelComponent);
         if (existing) {
             this.app.selectTab(existing);
@@ -4495,6 +4524,7 @@ ConnectionManagerHotkeyProvider = __decorate([
 
 
 
+
 // Split-token без единой восстановимой вкладки (остаток Home-вкладки из прошлых сессий)
 function isEmptySplitToken(token) {
     if (!token) {
@@ -4523,10 +4553,108 @@ function dropEmptyRecoveredTabs() {
     }
     catch (_a) { }
 }
+const SECRET_OPTION_KEYS = ['password', 'passphrase'];
+/** Calls fn for every plugin-made profile inside a tab recovery token (split tabs included) */
+function forEachPluginProfile(node, fn, depth = 0) {
+    if (!node || typeof node !== 'object' || depth > 32) {
+        return;
+    }
+    if (Array.isArray(node)) {
+        node.forEach(n => forEachPluginProfile(n, fn, depth + 1));
+        return;
+    }
+    const profile = node.profile;
+    if (typeof (profile === null || profile === void 0 ? void 0 : profile.id) === 'string' && profile.id.startsWith('connection-manager:') && profile.options && typeof profile.options === 'object') {
+        fn(profile);
+    }
+    for (const key of Object.keys(node)) {
+        if (key !== 'profile') {
+            forEachPluginProfile(node[key], fn, depth + 1);
+        }
+    }
+}
+/**
+ * Older versions put the Vault password / key passphrase into the profile of the tabs they
+ * opened, and Tabby saves those profiles for "restore tabs" in plain localStorage. Collect them
+ * (only from tabs opened by this plugin); they are moved to Tabby's SSH password storage in the
+ * Vault first and removed afterwards (scrubSecrets), so restored tabs still log in without asking.
+ */
+function collectSecretsFromRecoveredTabs() {
+    const found = [];
+    try {
+        const raw = window.localStorage.tabsRecovery;
+        if (!raw) {
+            return found;
+        }
+        forEachPluginProfile(JSON.parse(raw), profile => {
+            const options = profile.options;
+            if (options.password == null && options.passphrase == null) {
+                return;
+            }
+            found.push({
+                options: { host: options.host, port: options.port, user: options.user },
+                password: typeof options.password === 'string' ? options.password : undefined,
+                privateKey: Array.isArray(options.privateKeys) ? options.privateKeys[0] : undefined,
+                passphrase: typeof options.passphrase === 'string' ? options.passphrase : undefined,
+            });
+        });
+    }
+    catch (_a) { }
+    return found;
+}
+/** Removes passwords / passphrases from saved tab recovery data and from open plugin tabs */
+function scrubSecrets(app) {
+    const strip = (profile) => {
+        for (const key of SECRET_OPTION_KEYS) {
+            delete profile.options[key];
+        }
+    };
+    try {
+        const raw = window.localStorage.tabsRecovery;
+        if (raw) {
+            const tokens = JSON.parse(raw);
+            forEachPluginProfile(tokens, strip);
+            window.localStorage.tabsRecovery = JSON.stringify(tokens);
+        }
+    }
+    catch (_a) { }
+    // tabs already restored from the old data keep the secret in memory, and Tabby would save it again
+    const tabs = [];
+    const collect = (tab) => {
+        tabs.push(tab);
+        if (typeof (tab === null || tab === void 0 ? void 0 : tab.getAllTabs) === 'function')
+            tab.getAllTabs().forEach(collect);
+    };
+    app.tabs.forEach(collect);
+    for (const tab of tabs) {
+        const profile = tab === null || tab === void 0 ? void 0 : tab.profile;
+        if (typeof (profile === null || profile === void 0 ? void 0 : profile.id) === 'string' && profile.id.startsWith('connection-manager:') && profile.options) {
+            strip(profile);
+        }
+    }
+}
 /** @hidden */
 let ConnectionManagerModule = class ConnectionManagerModule {
-    constructor(app, hotkeys) {
+    constructor(app, hotkeys, config, manager) {
         dropEmptyRecoveredTabs();
+        const recoveredSecrets = collectSecretsFromRecoveredTabs();
+        // Jump host profiles live in memory only: drop the ones older versions saved to config.yaml
+        // and register them again for tabs restored from the previous session
+        let jumpProfilesInitialized = false;
+        config.ready$.subscribe(ready => {
+            if (!ready || jumpProfilesInitialized)
+                return;
+            jumpProfilesInitialized = true;
+            manager.initJumpProfiles().catch(e => console.error('[ConnectionManager] Jump profile cleanup failed', e));
+            if (recoveredSecrets.length) {
+                (() => __awaiter(this, void 0, void 0, function* () {
+                    for (const secret of recoveredSecrets) {
+                        yield manager.storeSshSecrets(secret.options, secret).catch(() => null);
+                    }
+                    scrubSecrets(app);
+                }))();
+            }
+        });
         app.ready$.subscribe(() => {
             if (!app.tabs.some(t => t instanceof ConnectionPanelComponent)) {
                 app.openNewTabRaw({ type: ConnectionPanelComponent, inputs: {} });
@@ -4547,7 +4675,9 @@ let ConnectionManagerModule = class ConnectionManagerModule {
 };
 ConnectionManagerModule.ctorParameters = () => [
     { type: external_tabby_core_.AppService },
-    { type: external_tabby_core_.HotkeysService }
+    { type: external_tabby_core_.HotkeysService },
+    { type: external_tabby_core_.ConfigService },
+    { type: ConnectionManagerService }
 ];
 ConnectionManagerModule = __decorate([
     (0,core_.NgModule)({
@@ -4575,19 +4705,14 @@ ConnectionManagerModule = __decorate([
             MultiExecTabComponent,
         ],
     }),
-    __metadata("design:paramtypes", [external_tabby_core_.AppService, external_tabby_core_.HotkeysService])
+    __metadata("design:paramtypes", [external_tabby_core_.AppService, external_tabby_core_.HotkeysService, external_tabby_core_.ConfigService, ConnectionManagerService])
 ], ConnectionManagerModule);
 /* harmony default export */ const src = (ConnectionManagerModule);
 
 
-
-})();
 
 /******/ 	return __webpack_exports__;
 /******/ })()
 ;
 });
 //# sourceMappingURL=index.js.map
-
-
-

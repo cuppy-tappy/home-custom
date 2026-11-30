@@ -1,207 +1,150 @@
-# home-custom
-tabby plugin
+# Tabby Home Custom — plugin for Tabby
+
+**English** · [Русский](https://github.com/cuppy-tappy/home-custom/blob/main/README.ru.md)
 
 > **This plugin is an extended fork of [tabby-home](https://www.npmjs.com/package/tabby-home) by its original author. All core functionality belongs to them — this fork adds extra features on top.**
 
-A connection manager home panel plugin for [Tabby](https://tabby.sh) — organize and manage all your SSH, Telnet, and Serial connections in one place.
+A home tab for [Tabby](https://tabby.sh) with all your SSH, Telnet and Serial connections in one place: groups with colors, fast search, MultiExec across several servers and jump hosts.
 
-## What's new in 1.3.1
+## What's new in 1.4.0
 
-- **MultiExec: arrow keys in full-screen programs** — arrow keys, Home and End typed in the broadcast bar are now sent the same way each terminal would send them itself. Programs like `htop`, `mc` or `vim` no longer receive stray characters or extra lines when you navigate with the arrows in several windows at once.
+> [!WARNING]
+> **Updating from 1.3.x or earlier.** Older versions saved every jump host as a "… (jump)" profile in Tabby's `config.yaml` — a separate copy for each host behind it, and **with the jump host password in plain text** if the password was stored in the Vault.
+>
+> - On the first start, 1.4.0 removes these copies (profile ids starting with `connection-manager:jump:`). Your hosts, groups, Vault credentials and your own Tabby profiles are not touched. A "(jump)" profile that one of your own profiles uses as its jump host is kept.
+> - **Change those jump host passwords** if your `config.yaml` was synced (Config sync), backed up or shared: the old file still contains them.
+> - Older versions also put the host password and key passphrase into the tab data Tabby keeps for "restore tabs on start" (plain local storage). On the first start 1.4.0 moves them into Tabby's own encrypted SSH password storage and removes them from there.
+> - Tabs restored from the previous session keep working, everything else carries over as is — no action needed.
 
-## What's new in 1.3.0
+- **No more "(jump)" profiles in config.yaml** — jump host profiles now live in memory only, one per jump host, grouped under "Tabby Home · jump hosts" in Settings → Profiles and hidden from the profile selector. They are never written to `config.yaml`, the Config file editor or Config sync.
+- **Passwords stay in the Vault** — passwords and key passphrases are no longer put into the tab profile (which Tabby keeps in plain local storage to restore tabs). They go to Tabby's own SSH password storage in the Vault, so restored and duplicated tabs log in without asking. **Key passphrases now actually work** — before, Tabby ignored the saved passphrase and asked for it every time.
+- **Compact view** — a third view mode next to Grid and List: smaller cards, more hosts on one screen, long names wrap instead of being cut off. The chosen view is saved and restored after a restart. Thanks to [@bumfuzzleme](https://github.com/bumfuzzleme) ([#2](https://github.com/cuppy-tappy/home-custom/pull/2)).
+- **Tab hotkeys in the search box** — the search box is focused when Home opens, and Tabby's tab hotkeys now work while you type in it ([#2](https://github.com/cuppy-tappy/home-custom/pull/2)).
+- **Tags are back** — the host editor has the **Tags** field again, so `tag:` search works for hosts you create or edit. Tags saved as a plain string in older configs are recognized too.
+- **Group tags** — give a group tags (e.g. `prod`) and every host in it gets them in search, on top of its own tags. The host editor shows which tags come from the group.
+- **Several jump hosts** — **Connection Type → Via Jump Host** now has a list: **+ Add jump host**, reorder with the arrows, remove with ×. Each hop is a host from your list or entered manually (with its own login). Below the list you see the whole path, e.g. `You → ops@edge → admin@bastion:2200 → deploy@app-01`, exactly as the plugin connects; loops are flagged.
+- **Tags are visible** — tags are shown on host and group cards, in the list view and in search results; tags that come from the group have a dashed outline and a folder icon, the tag you search for is highlighted.
+- **Smarter search suggestions** — type `/` and keep typing to filter commands (`/ta` → `tag:`, `Tab` inserts it). After `tag:`, `group:`, `user:` or `type:` you get the existing values with host counts.
+- **Keyboard shortcuts fixed** — `Esc`, `Ctrl/Cmd + A`, `Enter`, `Delete` and `Backspace` now work after clicking a card or empty space, not only while something inside the panel has focus.
+- **Safer import** — re-importing a backup no longer duplicates hosts and groups (identical ones are skipped and reported), jump host links survive the import, and a broken file changes nothing.
+- **Open source build** — the plugin is now built from the TypeScript sources in `src/`, so fixes and pull requests are made in readable code instead of the bundled `dist/index.js`.
 
-- **Move to** — move a host to another group (or out of any group) from the card **⋮** menu. If several hosts are selected and the menu is opened on one of them, all selected hosts are moved.
-- **Group colors** — give a group a color from an 8-color palette (Blue, Teal, Red, Amber, Purple, Pink, Green, Gray). The group card gets a colored folder icon and a colored stripe, and its hosts show a colored dot (Recent, search results, MultiExec chips). Colors adapt to light, dark, and colored themes.
-- **Copy SSH command with jump host** — for hosts behind a jump host, the copied command now includes `-J` (including multi-hop chains), so it connects the same way the plugin does.
-- **Card size restored** — grid cards are at least 280px wide again (as in 1.1.x) and stretch to fill the row; long names and addresses show the full text on hover.
+## Demo
 
-## What's new in 1.2.0
-
-- **No more empty tabs on startup** — Tabby Home no longer leaves a blank tab after restart, and stale empty tabs from previous sessions are cleaned up automatically. Only one Home tab is opened; the toolbar button and hotkey focus it instead of opening a duplicate.
-- **Theme-aware colors** — all colors follow the active Tabby color scheme (light, dark, and colored themes like TokyoNight), with readable text, visible card borders, and host icons colored from the theme palette.
-- **Checkboxes select hosts for real** — ticking a checkbox adds the host to the same selection used by `Cmd`/`Ctrl+Click` and MultiExec. `Shift+Click` on a checkbox selects a range.
-- **Click empty space to clear the selection** — works like the **Cancel** button.
-- **Sort order is remembered** — the selected sort mode is saved and restored across groups, Home reopening, and Tabby restarts.
-- **Copy SSH command** — now also in the card **⋮** menu (it was previously only in the right-click menu).
-- **Recent: Show more / Show less** — expand the Recent section to see up to 10 recent hosts.
-- **`Cmd+F` / `Ctrl+F`** — focus the search box.
-- **Status tooltips** — hover the status dot to see `online` / `offline` / `checking`.
-- **Layout and accessibility** — cards fill the full window width, the header wraps on narrow windows, buttons show a visible keyboard focus ring, and icon buttons have labels.
-- **MultiExec** — the **Add host…** field and the **×** remove buttons on host chips are easier to see and click.
-
-## Features
-
-All features from the original [tabby-home](https://www.npmjs.com/package/tabby-home), plus:
-
-- **Multi-selection with keyboard modifiers** — select multiple hosts using `Ctrl+Click` (Windows/Linux), `Cmd+Click` (macOS), or `Shift+Click` for range selection
-- **Checkbox selection** — in Selection mode, checkboxes and modifier clicks share one selection, which is exactly what MultiExec, Connect and bulk Edit act on
-- **Jump Host support** — connect via a jump host (bastion): pick an existing host or configure one inline
-- **Bulk credential editing** — when multiple hosts are selected, update username and/or password across all of them at once
-- **Persistent sort order** — your sort choice survives restarts
-- **Move to** — move one or several hosts to a group from the **⋮** menu
-- **Group colors** — palette colors for groups, with a matching dot on their hosts
-- **Copy SSH command** — a ready-to-paste `ssh` command, including `-J` for jump hosts
-- **Theme-aware UI** — adapts to any Tabby color scheme
-
----
-
-### Original features
-
-- **Connection panel** — opens automatically on startup as a home tab
-- **Groups** — organize hosts into color-coded groups with nested navigation
-- **Smart search** — filter by name, host, username, tag, group, or connection type using query syntax
-- **Sort** — sort by default order, alphabetical name, or most recently connected
-- **Grid / List view** — toggle between card grid and compact list layout
-- **Connection status** — ping all hosts to check online/offline status at a glance
-- **Selection mode** — select multiple hosts to open tabs or launch MultiExec
-- **MultiExec** — broadcast keystrokes to multiple SSH sessions simultaneously in a split-pane view
-- **Drag & drop** — reorder hosts, move them between groups, or drop them into a MultiExec tab
-- **Import / Export** — backup and restore connections as JSON
-- **Hotkey** — configurable keyboard shortcut to jump to the connection panel
-- **Vault integration** — credentials (password, private key, passphrase) stored securely in Tabby's vault
+[![Tabby Home Custom demo — click to watch the full-quality video](https://raw.githubusercontent.com/cuppy-tappy/home-custom/main/docs/home-custom-demo-en.gif)](https://github.com/cuppy-tappy/home-custom/blob/main/docs/home-custom-demo-en.mp4)
 
 ## Installation
 
-Inside Tabby, go to **Settings → Plugins**, search for `tabby-home-custom`, then click **Install**.
+1. In Tabby open **Settings → Plugins**.
+2. Search for `tabby-home-custom` → **Install**.
+3. Restart Tabby — the **Tabby Home** tab opens on startup.
 
-Or install manually:
+<details>
+<summary>Manual installation</summary>
 
 ```bash
-# Windows
-cd %APPDATA%\tabby\plugins
-npm install tabby-home-custom
-
 # macOS
-cd ~/Library/Application\ Support/tabby/plugins
-npm install tabby-home-custom
-
+cd ~/Library/Application\ Support/tabby/plugins && npm install tabby-home-custom
 # Linux
-cd ~/.config/tabby/plugins
-npm install tabby-home-custom
+cd ~/.config/tabby/plugins && npm install tabby-home-custom
+# Windows
+cd %APPDATA%\tabby\plugins && npm install tabby-home-custom
 ```
 
-Restart Tabby after installation.
+</details>
 
-## Usage
+## Features
 
-### Selecting hosts
+### Organize
 
-Use keyboard modifiers while clicking hosts to build a selection:
+![Groups with colors and live status](https://raw.githubusercontent.com/cuppy-tappy/home-custom/main/docs/screens/groups-en.jpg)
 
-| Action | Behavior |
-|--------|----------|
-| `Ctrl + Click` *(Windows/Linux)* / `Cmd + Click` *(macOS)* | Toggle a single host in or out of the selection |
-| `Shift + Click` | Select a range between the last selected host and the clicked host |
-| Click a checkbox *(Selection mode)* | Toggle the host — same as `Ctrl`/`Cmd + Click` |
-| `Shift + Click` a checkbox | Select a range — same as `Shift + Click` on a card |
-| Click empty space | Clear the selection (same as **Cancel**) |
-| `Ctrl/Cmd + A` | Select all hosts in the current view |
-| `Enter` | Connect to the selected hosts |
-| `Delete` | Delete the selected hosts |
-| `Esc` | Clear the selection |
+| Feature | What it does |
+|---|---|
+| **Groups** | Folders for hosts: click a group to open it, `Backspace` or the mouse back button goes back |
+| **Tags** | Comma-separated tags on hosts and groups (`prod, web`); a host also gets the tags of its group. Shown on cards and in lists (group tags with a dashed outline); find them with `tag:` |
+| **Group colors** | 8 palette colors (Blue, Teal, Red, Amber, Purple, Pink, Green, Gray): a colored folder and stripe on the group, a matching dot on its hosts in Recent, search and MultiExec |
+| **Move to** | **⋮ → Move to** moves a host — or every selected host — to another group or out of any group |
+| **Drag & drop** | Reorder hosts, drop them into a group or into an open MultiExec tab |
+| **Grid / Compact / List** | Three view modes; Compact fits more hosts on screen and wraps long names. The choice is remembered |
+| **Sort** | Default → Name → Recent first; remembered across groups and restarts |
+| **Recent** | The last hosts you connected to, **Show more** expands to 10 |
+| **Import / Export** | Back up and restore connections as JSON; hosts and groups that already exist are skipped on import |
+| **Theme-aware** | Follows any Tabby color scheme — light, dark or colored |
 
-Checked checkboxes, highlighted cards, and the hosts passed to MultiExec are always the same set.
+![Compact view](https://raw.githubusercontent.com/cuppy-tappy/home-custom/main/docs/screens/compact-en.jpg)
 
-### Card menu and right-click menu
+### Find
 
-- **⋮ menu** on a host card: Connect, Duplicate, Copy SSH command, Move to, Edit, Delete
-- **⋮ menu** on a group card: Color, Edit, Delete
-- **Right-click** a host (or a selection): Connect, Open tabs, Export, Copy SSH command, Edit / Bulk edit, Duplicate, Delete
+![Search by tag](https://raw.githubusercontent.com/cuppy-tappy/home-custom/main/docs/screens/search-en.jpg)
 
-### Move to
+Type in the search box (`Cmd/Ctrl + F`). `↑` / `↓` + `Enter` connects to a result. Type `/` for the command list — keep typing to filter it (`/ta` → `tag:`), `Tab` inserts. After `tag:`, `group:`, `user:` or `type:` the existing values are suggested with host counts.
 
-Open **⋮** on a host card → **Move to** and pick a group (sorted alphabetically), or **No group** to move the host out of its group. The current group is marked and disabled.
+| Query | Finds |
+|---|---|
+| `type:ssh` / `type:telnet` / `type:serial` | Connections of that type |
+| `name:web` · `user:admin` · `tag:prod` · `group:dc1` | By name, user, tag or group |
+| `web && prod` | All terms (AND) |
+| `web \|\| db` | Any term (OR) |
 
-- If several hosts are selected and you open **⋮** on one of them, all selected hosts are moved (the menu shows the count, e.g. *Move to (3)*).
-- If you open **⋮** on a host that is not selected, only that host is moved.
+Tabby's tab hotkeys (next / previous tab, tab N, new tab, close tab) keep working while the cursor is in the search box.
 
-Group counters and the open list update immediately, and the selection is cleared. Drag & drop and the group field in the host editor still work as before.
+### Select
 
-### Group colors
+![Selected hosts with bulk actions](https://raw.githubusercontent.com/cuppy-tappy/home-custom/main/docs/screens/select-en.jpg)
 
-Open **⋮** on a group card → **Color** (or **Edit** on the group) and pick one of 8 palette colors, or **No color**:
+| Action | Result |
+|---|---|
+| `Ctrl + Click` / `Cmd + Click` | Add or remove a host from the selection |
+| `Shift + Click` | Select a range |
+| **Select** → checkboxes | The same selection, with `Shift` for ranges |
+| `Ctrl/Cmd + A` · `Enter` · `Delete` · `Esc` | Select all · connect · delete · clear |
+| Click empty space | Clear the selection |
+| Right-click | Connect, Open tabs, Export, Copy SSH command, Edit / Bulk edit, Duplicate, Delete |
 
-- the group card gets a colored folder icon and a 3px colored stripe on the left;
-- hosts of that group show a colored dot next to their name in **Recent**, search results, and MultiExec chips — hover the dot to see the group name.
+Checked boxes, highlighted cards and the hosts sent to MultiExec are always the same set.
 
-Groups without a color look exactly as before. The color is stored as a palette key (e.g. `blue`), and the shade adapts to the current Tabby theme.
+### Connect
 
-### Copy SSH command
+![Copy SSH command from the card menu](https://raw.githubusercontent.com/cuppy-tappy/home-custom/main/docs/screens/ssh-en.jpg)
 
-Copies a ready-to-paste command, for example:
+| Feature | What it does |
+|---|---|
+| **Connection status** | One click pings every host: `online` / `offline` / `checking` |
+| **Jump host** | **Connection Type → Via Jump Host** → **+ Add jump host** for every hop, in connection order (↑ ↓ to reorder). A hop is a host from the list or entered manually; the full path is shown below |
+| **Copy SSH command** | A ready command, with `-J 'hop1,hop2'` for jump hosts; credentials are never included |
+| **Vault** | Password, private key path and passphrase are stored encrypted in Tabby's vault; at connect time they are handed to Tabby's own SSH password storage, never written in plain text |
+| **Bulk edit** | Select several hosts → **Edit** to change the username and/or password on all of them |
+| **One Home tab** | The toolbar button and the hotkey focus the existing tab; no empty tabs after a restart |
 
 ```bash
-ssh user@10.1.2.230
 ssh admin@db.example.com -p 2222
 ssh -J jump@bastion.corp:2200 user@10.1.2.230
 ```
 
-- Hosts behind a jump host get `-J` with the full chain (`-J 'hop1,hop2'` for multiple hops), matching how the plugin connects.
-- Credentials are not included — `ssh` uses your own keys / agent or asks for a password.
+### MultiExec
 
-### Jump Host
+![MultiExec: one command in three terminals](https://raw.githubusercontent.com/cuppy-tappy/home-custom/main/docs/screens/multiexec-en.jpg)
 
-Open **New Host** or **Edit** on a host and set **Connection Type** to **Via Jump Host**:
+Select hosts → **MultiExec** (or drop a host card into a MultiExec tab, or use **Add host…**). Click the broadcast bar and type: every keystroke goes to all targeted terminals at once.
 
-- **Select existing jump host** — pick another host from your list as the bastion
-- **Create inline jump host config** — enter the jump host address, port, username, and auth type directly
+- Panes are laid out automatically to fit the window; drag a pane header to reorder.
+- Host chips toggle targets, **All** / **None** select or clear them, **×** removes a host.
+- Arrow keys, Home and End are sent the way each terminal expects, so `htop`, `mc` and `vim` work in all panes.
 
-The jump host is used transparently when connecting, and it is included as `-J` in **Copy SSH command**.
+### Hotkey
 
-### Bulk Credential Editing
+**Settings → Hotkeys → Tabby Home: Open** (`connection-manager-open`) jumps back to the home tab from anywhere.
 
-1. Select two or more hosts (via Selection mode or keyboard modifiers)
-2. Click **Edit** in the Hosts toolbar (tooltip: *Edit credentials for selected hosts*), or right-click → **Bulk edit**
-3. Enter a **username** and/or **password** — only non-empty fields are applied; other values stay untouched
+## Building from source
 
-### Sorting
+Sources are in `src/` (TypeScript components, HTML templates, SCSS styles). The bundle in `dist/` is generated — do not edit it by hand.
 
-Click the sort button in the header to cycle through **Default → Name → Recent first**. The choice applies to the Hosts list and to hosts inside groups, and it is saved in Tabby's config. The **Recent** section is always ordered by last connection.
-
-### Keyboard shortcuts in the panel
-
-| Shortcut | Action |
-|----------|--------|
-| `Cmd + F` / `Ctrl + F` | Focus the search box |
-| `↑` / `↓` + `Enter` in search | Pick a search result and connect |
-| `Backspace` / mouse back button | Leave the current group |
-
-## Search Query Syntax
-
-Type in the search box to filter hosts. Supports:
-
-| Syntax | Description |
-|--------|-------------|
-| `type:ssh` | Filter SSH connections |
-| `type:telnet` | Filter Telnet connections |
-| `type:serial` | Filter Serial connections |
-| `name:web` | Filter by host name |
-| `user:admin` | Filter by username |
-| `tag:prod` | Filter by tag |
-| `group:dc1` | Filter by group name |
-| `web && prod` | Match ALL terms (AND) |
-| `web \|\| db` | Match ANY term (OR) |
-
-Type `/` at the end of your query to show the suggestion dropdown.
-
-## MultiExec
-
-MultiExec lets you work on multiple servers at the same time:
-
-1. Open the connection panel → click **Select** → tick hosts (or use `Cmd`/`Ctrl`/`Shift + Click`) → click **MultiExec**
-2. Or drag a host card and drop it into an open MultiExec tab
-3. Or use the **Add host…** field in the MultiExec bar to add another host
-
-In the MultiExec tab, click the **broadcast bar** and type — keystrokes are sent to all targeted panes at once. Use the host chips in the **Broadcast** row to toggle targets, **All** / **None** to select or clear them, and **×** on a chip to remove that host.
-
-## Hotkey
-
-Go to **Settings → Hotkeys** and assign a shortcut to **Tabby Home: Open** (`connection-manager-open`) to quickly switch back to the home panel from any tab.
-
-## Credits
-
-Based on [tabby-home](https://www.npmjs.com/package/tabby-home) — all core features and architecture are from the original plugin. This fork only extends it with additional functionality.
+```bash
+npm ci
+npm run build   # writes dist/index.js and dist/index.js.map
+npm test        # unit tests: search, jump host chains, Copy SSH command, import
+```
 
 ## License
 

@@ -1,0 +1,488 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--bs-body-bg);
+}
+
+.me-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.me-layout--drag-over {
+  outline: 2px dashed var(--bs-primary);
+  outline-offset: -3px;
+}
+
+.me-drag-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(var(--bs-primary-rgb), 0.15);
+  border: 2px dashed var(--bs-primary);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--bs-primary);
+  pointer-events: none;
+}
+
+.me-drop-hint, .me-loading {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: color-mix(in srgb, var(--bs-body-color) 80%, transparent);
+  min-height: 0;
+}
+
+.me-drop-hint {
+  font-size: 0.85rem;
+  gap: 4px;
+  border: 2px dashed color-mix(in srgb, var(--bs-body-color) 30%, transparent);
+  margin: 12px;
+  border-radius: 8px;
+}
+
+.me-panes {
+  flex: 1 1 auto;
+  display: grid;
+  gap: 3px;
+  overflow: hidden;
+  background: var(--bs-body-bg);
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  align-items: stretch;
+  align-content: stretch;
+  grid-auto-rows: minmax(0, 1fr);
+  grid-auto-columns: minmax(0, 1fr);
+}
+
+.me-pane {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  border-top: 3px solid color-mix(in srgb, var(--bs-body-color) 20%, transparent);
+  transition: border-top-color 0.15s;
+}
+
+.me-pane--active {
+  border-top-color: var(--bs-primary);
+}
+
+.me-pane--drag-over {
+  border-top-color: var(--bs-warning);
+  outline: 1px dashed var(--bs-warning);
+}
+
+.me-pane-header {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 6px;
+  background: color-mix(in srgb, var(--bs-body-color) 8%, transparent);
+  font-size: 0.7rem;
+  color: var(--bs-body-color);
+  flex: 0 0 auto;
+  cursor: grab;
+  border-bottom: 1px solid color-mix(in srgb, var(--bs-body-color) 30%, transparent);
+}
+
+.me-pane-header:active {
+  cursor: grabbing;
+}
+
+.me-pane-header i {
+  font-size: 0.65rem;
+}
+
+.me-pane-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.me-pane-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  margin-left: 4px;
+  background: color-mix(in srgb, var(--bs-body-color) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--bs-body-color) 45%, transparent);
+  border-radius: 4px;
+  color: var(--bs-body-color);
+  cursor: pointer;
+  padding: 0;
+  font-size: 0.68rem;
+  line-height: 1;
+  opacity: 1;
+  transition: opacity 0.15s, background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.me-pane-close:hover {
+  background: color-mix(in srgb, var(--bs-danger) 15%, transparent);
+  border-color: color-mix(in srgb, var(--bs-danger) 50%, transparent);
+  color: var(--bs-danger);
+  opacity: 1;
+}
+
+.me-pane-body {
+  display: contents;
+}
+
+.me-pane ::ng-deep ssh-tab, .me-pane ::ng-deep telnet-tab, .me-pane ::ng-deep serial-tab, .me-pane ::ng-deep base-terminal-tab, .me-pane ::ng-deep [class*=-tab] {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.me-pane ::ng-deep .content {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+.me-pane ::ng-deep terminal-toolbar {
+  flex-shrink: 0;
+}
+
+.me-pane ::ng-deep .terminal-toolbar-spacer {
+  display: none;
+}
+
+.me-cmdbar {
+  flex: 0 0 auto;
+  border-top: 1px solid color-mix(in srgb, var(--bs-body-color) 20%, transparent);
+  background: var(--bs-body-bg);
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.me-cmdbar-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.me-cmdbar-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: color-mix(in srgb, var(--bs-body-color) 80%, transparent);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.me-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.me-chip-wrap {
+  display: inline-flex;
+  align-items: center;
+}
+
+.me-chip-wrap:hover .me-chip-remove {
+  opacity: 1;
+}
+
+.me-chip-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  box-sizing: border-box;
+  background: color-mix(in srgb, var(--bs-body-color) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--bs-body-color) 30%, transparent);
+  border-radius: 4px;
+  color: var(--bs-body-color);
+  cursor: pointer;
+  padding: 0;
+  font-size: 0.62rem;
+  line-height: 1;
+  opacity: 0.9;
+  transition: opacity 0.15s, color 0.15s, background 0.15s, border-color 0.15s;
+  margin-left: 4px;
+}
+
+.me-chip-remove:hover {
+  color: var(--bs-danger);
+  background: color-mix(in srgb, var(--bs-danger) 15%, transparent);
+  border-color: color-mix(in srgb, var(--bs-danger) 50%, transparent);
+  opacity: 1;
+}
+
+.me-chip-remove i {
+  pointer-events: none;
+}
+
+.me-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 100px;
+  font-size: 0.75rem;
+  font-weight: 650;
+  border: 1px solid color-mix(in srgb, var(--bs-body-color) 45%, transparent);
+  background: color-mix(in srgb, var(--bs-body-color) 8%, transparent);
+  color: var(--bs-body-color);
+  opacity: 1;
+  cursor: pointer;
+  transition: all 0.15s;
+  user-select: none;
+}
+
+.me-chip i {
+  font-size: 0.6rem;
+}
+
+.me-group-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.me-chip--on {
+  border-color: var(--bs-primary);
+  background: rgba(var(--bs-primary-rgb), 0.24);
+  color: var(--bs-body-color);
+  opacity: 1;
+  box-shadow: 0 0 0 2px rgba(var(--bs-primary-rgb), 0.14);
+}
+
+.me-chip:hover:not(.me-chip--on) {
+  border-color: rgba(var(--bs-primary-rgb), 0.5);
+  color: var(--bs-primary);
+  opacity: 1;
+}
+
+.me-addhost-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.me-addhost-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: color-mix(in srgb, var(--bs-body-color) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--bs-body-color) 45%, transparent);
+  border-radius: 4px;
+  padding: 2px 7px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.me-addhost-input-wrap:hover {
+  border-color: color-mix(in srgb, var(--bs-body-color) 70%, transparent);
+}
+
+.me-addhost-input-wrap:focus-within {
+  border-color: var(--bs-primary);
+}
+
+.me-addhost-icon {
+  font-size: 0.65rem;
+  color: color-mix(in srgb, var(--bs-body-color) 85%, transparent);
+  flex-shrink: 0;
+}
+
+.me-addhost-input {
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--bs-body-color);
+  font-size: 0.72rem;
+  font-weight: 600;
+  width: 90px;
+  min-width: 0;
+  transition: width 0.15s;
+}
+
+.me-addhost-input:focus {
+  width: 160px;
+}
+
+.me-addhost-input::placeholder {
+  color: color-mix(in srgb, var(--bs-body-color) 80%, transparent);
+  opacity: 1;
+}
+
+.me-addhost-clear {
+  font-size: 0.6rem;
+  color: color-mix(in srgb, var(--bs-body-color) 80%, transparent);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 0.1s;
+}
+
+.me-addhost-clear:hover {
+  color: var(--bs-body-color);
+}
+
+.me-addhost-results {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  right: 0;
+  min-width: 210px;
+  max-height: 240px;
+  overflow-y: auto;
+  background: var(--bs-body-bg);
+  border: 1px solid color-mix(in srgb, var(--bs-body-color) 25%, transparent);
+  border-radius: 6px;
+  box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.45);
+  z-index: 200;
+  padding: 4px 0;
+}
+
+.me-addhost-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 5px 12px;
+  background: none;
+  border: none;
+  color: var(--bs-body-color);
+  font-size: 0.8rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.1s, color 0.1s;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.me-addhost-item:hover, .me-addhost-item--active {
+  background: rgba(var(--bs-primary-rgb), 0.15);
+  color: var(--bs-primary);
+}
+
+.me-addhost-empty {
+  padding: 6px 12px;
+  font-size: 0.75rem;
+  color: color-mix(in srgb, var(--bs-body-color) 80%, transparent);
+}
+
+.me-btn {
+  padding: 2px 9px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 650;
+  border: 1px solid color-mix(in srgb, var(--bs-body-color) 45%, transparent);
+  background: color-mix(in srgb, var(--bs-body-color) 8%, transparent);
+  color: var(--bs-body-color);
+  opacity: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+
+.me-btn:focus-visible {
+  outline: 2px solid var(--bs-primary);
+  outline-offset: 1px;
+}
+
+.me-btn:hover {
+  background: var(--bs-primary);
+  border-color: var(--bs-primary);
+  color: var(--theme-primary-fg, var(--bs-white));
+  opacity: 1;
+}
+
+.me-broadcast-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  border: 1px solid color-mix(in srgb, var(--bs-body-color) 45%, transparent);
+  background: color-mix(in srgb, var(--bs-body-color) 8%, transparent);
+  color: var(--bs-body-color);
+  font-size: 0.78rem;
+  cursor: text;
+  outline: none;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+  user-select: none;
+}
+
+.me-broadcast-row:focus, .me-broadcast-row--active {
+  border-color: var(--bs-primary);
+  background: rgba(var(--bs-primary-rgb), 0.12);
+  color: var(--bs-body-color);
+  box-shadow: 0 0 0 2px rgba(var(--bs-primary-rgb), 0.14);
+}
+
+.me-broadcast-row--empty {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.me-broadcast-icon {
+  font-size: 0.72rem;
+  flex-shrink: 0;
+}
+
+.me-broadcast-hint {
+  font-style: italic;
+}
+
+.me-broadcast-typing {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--bs-primary);
+  font-weight: 600;
+}
+
+.me-broadcast-cursor {
+  animation: me-blink 1s step-end infinite;
+}
+
+@keyframes me-blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}

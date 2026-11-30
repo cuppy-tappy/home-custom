@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "baseUrl": "./src",
+    "module": "es2015",
+    "target": "es2016",
+    "moduleResolution": "node",
+    "lib": ["dom", "es2021"],
+    "types": ["node"],
+    "importHelpers": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "useDefineForClassFields": false,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "skipLibCheck": true,
+    "noImplicitAny": false,
+    "strictNullChecks": false,
+    "removeComments": false,
+    "sourceMap": true,
+    "declaration": false
+  },
+  "include": ["src"]
+}

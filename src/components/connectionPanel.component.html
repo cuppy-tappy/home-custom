@@ -1,0 +1,286 @@
+
+<input id="cm-import-file" type="file" accept=".json" style="display:none" (change)="importConnections($event)">
+<div class="content" [class.home-compact]="viewMode === 'compact'" [style.--home-card-width]="compactCardWidth + 'px'" (mousedown)="onBlankAreaMouseDown($event)" (click)="onBlankAreaClick($event)">
+  <!-- ── Header ──────────────────────────────────────────────────────────────-->
+  <div class="header-section">
+    <div class="header-top">
+      <div class="header-left">
+        <button class="back-btn" *ngIf="selectedGroup" title="Back" aria-label="Back" (click)="backToRoot()"><i class="fas fa-arrow-left"></i></button>
+        <h3>{{ selectedGroup ? selectedGroup.name : 'Tabby Home' }}</h3>
+      </div>
+      <div class="header-right">
+        <button class="view-btn" [ngbTooltip]="sortLabel" [attr.aria-label]="sortLabel" [openDelay]="40" container="body" (click)="cycleSortMode()"><i [class]="sortIcon"></i></button>
+        <button class="view-btn" ngbTooltip="Check connection status" aria-label="Check connection status" [openDelay]="40" container="body" (click)="checkAllStatuses()" [class.active]="isCheckingStatus"><i class="fas fa-wifi"></i></button>
+        <button class="view-btn" ngbTooltip="Export connections" aria-label="Export connections" [openDelay]="40" container="body" (click)="exportConnections()"><i class="fas fa-file-export"></i></button>
+        <button class="view-btn" ngbTooltip="Import connections" aria-label="Import connections" [openDelay]="40" container="body" (click)="triggerImport()"><i class="fas fa-file-import"></i></button>
+        <div class="header-divider"></div>
+        <button class="view-btn" [class.active]="viewMode === 'grid'" (click)="setViewMode('grid')" ngbTooltip="Grid" aria-label="Grid view" [openDelay]="40" container="body"><i class="fas fa-th-large"></i></button>
+        <button class="view-btn" [class.active]="viewMode === 'compact'" (click)="setViewMode('compact')" ngbTooltip="Compact grid" aria-label="Compact grid" [openDelay]="40" container="body"><i class="fas fa-th"></i></button>
+        <button class="view-btn" [class.active]="viewMode === 'list'" (click)="setViewMode('list')" ngbTooltip="List" aria-label="List view" [openDelay]="40" container="body"><i class="fas fa-list"></i></button>
+      </div>
+    </div>
+    <div class="search-wrap">
+      <input class="form-control" #searchInput type="text" placeholder="Search connections... (press / for commands)" [(ngModel)]="searchQuery" (keydown)="onSearchKeyDown($event)" (input)="onSearchInput()" (blur)="onSearchBlur()">
+      <button class="search-clear" *ngIf="searchQuery" (click)="clearSearch()"><i class="fas fa-times"></i></button>
+      <div class="search-suggestions" *ngIf="showSuggestions &amp;&amp; visibleSuggestions.length">
+        <div class="suggestions-header"><span class="suggestions-trigger" *ngIf="visibleSuggestions[0]?.kind !== 'value'">/</span><span>{{ suggestionsTitle }}</span></div>
+        <ng-container *ngFor="let s of visibleSuggestions; let i = index">
+          <div class="suggestions-section-label" *ngIf="i === 0 || s.section !== visibleSuggestions[i - 1].section">{{ s.section }}</div>
+          <div class="suggestion-item" [class.active]="i === suggestionIndex" (mousedown)="applySuggestion(s)">
+            <div class="suggestion-icon"><i [class]="s.icon"></i></div>
+            <div class="suggestion-body"><code class="suggestion-label">{{ s.label }}</code><span class="suggestion-hint">{{ s.hint }}</span></div>
+          </div>
+        </ng-container>
+        <div class="suggestions-footer" *ngIf="visibleSuggestions[0]?.kind !== 'value'"><kbd>↑↓</kbd><span>navigate</span><kbd>↵</kbd><span>apply</span><kbd>Esc</kbd><span>close</span></div><div class="suggestions-footer" *ngIf="visibleSuggestions[0]?.kind === 'value'"><kbd>Tab</kbd><span>insert</span><kbd>↑↓</kbd><span>choose, then ↵</span><kbd>Esc</kbd><span>close</span></div>
+      </div>
+    </div>
+  </div>
+  <!-- ── Scroll body ──────────────────────────────────────────────────────────-->
+  <div class="scroll-container">
+    <!-- SEARCH RESULTS-->
+    <ng-container *ngIf="searchQuery">
+      <div class="group-title"><span>{{ searchResults.length }} result{{ searchResults.length !== 1 ? 's' : '' }} for "{{ searchQuery }}"</span></div>
+      <div class="list-group" *ngIf="searchResults.length">
+        <div class="list-item" *ngFor="let host of searchResults; let i = index" [class.list-item--selected]="isHostSelected(host)" [class.list-item--active]="isHostActive(host)" [class.keyboard-selected]="i === selectedSearchIndex" (click)="onSearchResultClick(host, i, $event)" (contextmenu)="onHostContextMenu(host, $event)" (dblclick)="onHostDoubleClick(host, $event)" draggable="true" (dragstart)="onDragStart(host, $event)" (dragend)="onDragEnd($event)" [class.drag-over]="dragOverHostId === host.id" (dragover)="onDragOverHost($event, host.id)" (dragleave)="onDragLeave()" (drop)="onDropOnHost(host)"><span class="status-dot" [attr.title]="getHostStatus(host) !== 'unknown' ? 'Status: ' + getHostStatus(host) : null" [ngClass]="{'status-online': getHostStatus(host) === 'online', 'status-offline': getHostStatus(host) === 'offline', 'status-checking': getHostStatus(host) === 'checking'}"></span><span class="icon" [style.color]="getHostIconColor(host)"><i [class]="getHostIcon(host)"></i></span>
+          <div class="list-body"><span class="list-title"><span class="group-dot group-dot--inline" *ngIf="!selectedGroup &amp;&amp; getHostGroupColor(host)" [style.background]="getHostGroupColor(host)" [title]="getHostGroup(host)?.name"></span>{{ host.name }}</span><span class="list-sub">{{ getHostDescription(host) }}</span><div class="host-tags" *ngIf="getHostTagChips(host).length"><span class="host-tag" *ngFor="let c of getHostTagChips(host)" [class.host-tag--group]="c.fromGroup" [class.host-tag--match]="c.match" [title]="c.fromGroup ? 'Tag from group ' + c.group : 'Tag'"><i class="fas fa-folder" *ngIf="c.fromGroup"></i>{{ c.tag }}</span></div><span class="list-group-tag" *ngIf="getHostGroup(host)" (click)="openGroupFromSearch(host, $event)"><i class="fas fa-folder me-1"></i>{{ getHostGroup(host)?.name }}</span></div>
+          <div class="card-options" ngbDropdown placement="bottom-end top-end" (openChange)="submenuKey = null">
+            <button class="btn-dots" ngbDropdownToggle title="Actions" aria-label="Actions" (click)="$event.stopPropagation()"><i class="fas fa-ellipsis-v"></i></button>
+            <div class="dropdown-menu" ngbDropdownMenu>
+              <button class="dropdown-item" ngbDropdownItem (click)="connect(host); $event.stopPropagation()"><i class="fas fa-play me-2"></i>Connect</button>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-item" ngbDropdownItem (click)="duplicateHost(host, $event)"><i class="fas fa-copy me-2"></i>Duplicate</button><button class="dropdown-item" ngbDropdownItem *ngIf="getMoveScope(host).length === 1" (click)="copySshCommands([host]); $event.stopPropagation()"><i class="fas fa-terminal me-2"></i>Copy SSH command</button>
+              <button class="cm-submenu-toggle" type="button" (click)="toggleSubmenu('move:' + host.id, $event)" [attr.aria-expanded]="submenuKey === 'move:' + host.id"><i class="fas fa-folder-open me-2"></i>Move to{{ getMoveScope(host).length > 1 ? ' (' + getMoveScope(host).length + ')' : '' }}<i class="fas cm-submenu-chevron" [class.fa-chevron-down]="submenuKey === 'move:' + host.id" [class.fa-chevron-right]="submenuKey !== 'move:' + host.id"></i></button><div class="cm-submenu" *ngIf="submenuKey === 'move:' + host.id"><button class="dropdown-item" ngbDropdownItem *ngFor="let g of groupsByName" [disabled]="isMoveTargetCurrent(host, g.id)" [title]="g.name" (click)="moveToGroup(host, g.id, $event)"><i class="fas fa-folder me-2"></i><span class="cm-submenu-label">{{ g.name }}</span><i class="fas fa-check ms-auto" *ngIf="isMoveTargetCurrent(host, g.id)"></i></button><div class="cm-submenu-empty" *ngIf="!groupsByName.length">No groups</div><button class="dropdown-item" ngbDropdownItem *ngIf="canMoveToNoGroup(host)" (click)="moveToGroup(host, null, $event)"><i class="fas fa-times-circle me-2"></i>No group</button></div><button class="dropdown-item" ngbDropdownItem (click)="editHost(host, $event)"><i class="fas fa-pencil-alt me-2"></i>Edit</button>
+              <button class="dropdown-item text-danger" ngbDropdownItem (click)="deleteHost(host, $event)"><i class="fas fa-trash me-2"></i>Delete</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="empty-state" *ngIf="!searchResults.length"><i class="fas fa-search fa-2x mb-2"></i>
+        <p>No results found</p>
+      </div>
+    </ng-container>
+    <!-- ROOT VIEW-->
+    <ng-container *ngIf="!selectedGroup &amp;&amp; !searchQuery">
+      <!-- Recent-->
+      <ng-container *ngIf="recentHosts.length">
+        <div class="group-title"><span>Recent</span><button class="btn-new" *ngIf="recentHosts.length > 1" (click)="recentExpanded = !recentExpanded" [attr.aria-expanded]="recentExpanded"><i [class]="recentExpanded ? 'fas fa-chevron-up' : 'fas fa-chevron-down'"></i>{{ recentExpanded ? 'Show less' : 'Show more' }}</button></div>
+        <div class="connection-group connection-group--recent" [class.connection-group--expanded]="recentExpanded" *ngIf="viewMode !== 'list'">
+          <div class="card" *ngFor="let host of (viewMode === 'compact' &amp;&amp; !recentExpanded ? recentHosts.slice(0, 3) : recentHosts)" [class.card--selected]="isHostSelected(host)" [class.card--active]="isHostActive(host)" draggable="true" (dragstart)="onDragStart(host, $event)" (dragend)="onDragEnd($event)" [class.drag-over]="dragOverHostId === host.id" (dragover)="onDragOverHost($event, host.id)" (dragleave)="onDragLeave()" (drop)="onDropOnHost(host)" (click)="onHostClick(host, $event)" (contextmenu)="onHostContextMenu(host, $event)" (dblclick)="onHostDoubleClick(host, $event)">
+            <div class="card-body">
+              <div class="card-top"><span class="icon" [style.color]="getHostIconColor(host)"><i [class]="getHostIcon(host)"></i></span><span class="group-dot" *ngIf="!selectedGroup &amp;&amp; getHostGroupColor(host)" [style.background]="getHostGroupColor(host)" [title]="getHostGroup(host)?.name"></span>
+                <h6 [title]="host.name">{{ host.name }}</h6>
+              </div><div class="host-tags" *ngIf="getHostTagChips(host).length"><span class="host-tag" *ngFor="let c of getHostTagChips(host)" [class.host-tag--group]="c.fromGroup" [class.host-tag--match]="c.match" [title]="c.fromGroup ? 'Tag from group ' + c.group : 'Tag'"><i class="fas fa-folder" *ngIf="c.fromGroup"></i>{{ c.tag }}</span></div>
+              <div class="info-text">
+                <p [title]="getHostDescription(host)">{{ getHostDescription(host) }}</p>
+              </div>
+            </div><span class="status-dot card-status-dot" [attr.title]="getHostStatus(host) !== 'unknown' ? 'Status: ' + getHostStatus(host) : null" [ngClass]="{'status-online': getHostStatus(host) === 'online', 'status-offline': getHostStatus(host) === 'offline', 'status-checking': getHostStatus(host) === 'checking'}"></span>
+            <div class="card-options" ngbDropdown placement="bottom-end top-end" (openChange)="submenuKey = null">
+              <button class="btn-dots" ngbDropdownToggle title="Actions" aria-label="Actions" (click)="$event.stopPropagation()"><i class="fas fa-ellipsis-v"></i></button>
+              <div class="dropdown-menu" ngbDropdownMenu>
+                <button class="dropdown-item" ngbDropdownItem (click)="connect(host); $event.stopPropagation()"><i class="fas fa-play me-2"></i>Connect</button>
+                <div class="dropdown-divider"></div>
+                <button class="dropdown-item" ngbDropdownItem (click)="duplicateHost(host, $event)"><i class="fas fa-copy me-2"></i>Duplicate</button><button class="dropdown-item" ngbDropdownItem *ngIf="getMoveScope(host).length === 1" (click)="copySshCommands([host]); $event.stopPropagation()"><i class="fas fa-terminal me-2"></i>Copy SSH command</button>
+                <button class="cm-submenu-toggle" type="button" (click)="toggleSubmenu('move:' + host.id, $event)" [attr.aria-expanded]="submenuKey === 'move:' + host.id"><i class="fas fa-folder-open me-2"></i>Move to{{ getMoveScope(host).length > 1 ? ' (' + getMoveScope(host).length + ')' : '' }}<i class="fas cm-submenu-chevron" [class.fa-chevron-down]="submenuKey === 'move:' + host.id" [class.fa-chevron-right]="submenuKey !== 'move:' + host.id"></i></button><div class="cm-submenu" *ngIf="submenuKey === 'move:' + host.id"><button class="dropdown-item" ngbDropdownItem *ngFor="let g of groupsByName" [disabled]="isMoveTargetCurrent(host, g.id)" [title]="g.name" (click)="moveToGroup(host, g.id, $event)"><i class="fas fa-folder me-2"></i><span class="cm-submenu-label">{{ g.name }}</span><i class="fas fa-check ms-auto" *ngIf="isMoveTargetCurrent(host, g.id)"></i></button><div class="cm-submenu-empty" *ngIf="!groupsByName.length">No groups</div><button class="dropdown-item" ngbDropdownItem *ngIf="canMoveToNoGroup(host)" (click)="moveToGroup(host, null, $event)"><i class="fas fa-times-circle me-2"></i>No group</button></div><button class="dropdown-item" ngbDropdownItem (click)="editHost(host, $event)"><i class="fas fa-pencil-alt me-2"></i>Edit</button>
+                <button class="dropdown-item text-danger" ngbDropdownItem (click)="deleteHost(host, $event)"><i class="fas fa-trash me-2"></i>Delete</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="list-group connection-group--recent-list" [class.connection-group--expanded]="recentExpanded" *ngIf="viewMode === 'list'">
+          <div class="list-item" *ngFor="let host of (recentExpanded ? recentHosts : recentHosts.slice(0, 2))" [class.list-item--selected]="isHostSelected(host)" [class.list-item--active]="isHostActive(host)" draggable="true" (dragstart)="onDragStart(host, $event)" (dragend)="onDragEnd($event)" [class.drag-over]="dragOverHostId === host.id" (dragover)="onDragOverHost($event, host.id)" (dragleave)="onDragLeave()" (drop)="onDropOnHost(host)" (click)="onHostClick(host, $event)" (contextmenu)="onHostContextMenu(host, $event)" (dblclick)="onHostDoubleClick(host, $event)"><span class="status-dot" [attr.title]="getHostStatus(host) !== 'unknown' ? 'Status: ' + getHostStatus(host) : null" [ngClass]="{'status-online': getHostStatus(host) === 'online', 'status-offline': getHostStatus(host) === 'offline', 'status-checking': getHostStatus(host) === 'checking'}"></span><span class="icon" [style.color]="getHostIconColor(host)"><i [class]="getHostIcon(host)"></i></span>
+            <div class="list-body"><span class="list-title"><span class="group-dot group-dot--inline" *ngIf="!selectedGroup &amp;&amp; getHostGroupColor(host)" [style.background]="getHostGroupColor(host)" [title]="getHostGroup(host)?.name"></span>{{ host.name }}</span><span class="list-sub">{{ getHostDescription(host) }}</span><div class="host-tags" *ngIf="getHostTagChips(host).length"><span class="host-tag" *ngFor="let c of getHostTagChips(host)" [class.host-tag--group]="c.fromGroup" [class.host-tag--match]="c.match" [title]="c.fromGroup ? 'Tag from group ' + c.group : 'Tag'"><i class="fas fa-folder" *ngIf="c.fromGroup"></i>{{ c.tag }}</span></div></div>
+            <div class="card-options" ngbDropdown placement="bottom-end top-end" (openChange)="submenuKey = null">
+              <button class="btn-dots" ngbDropdownToggle title="Actions" aria-label="Actions" (click)="$event.stopPropagation()"><i class="fas fa-ellipsis-v"></i></button>
+              <div class="dropdown-menu" ngbDropdownMenu>
+                <button class="dropdown-item" ngbDropdownItem (click)="connect(host); $event.stopPropagation()"><i class="fas fa-play me-2"></i>Connect</button>
+                <div class="dropdown-divider"></div>
+                <button class="dropdown-item" ngbDropdownItem (click)="duplicateHost(host, $event)"><i class="fas fa-copy me-2"></i>Duplicate</button><button class="dropdown-item" ngbDropdownItem *ngIf="getMoveScope(host).length === 1" (click)="copySshCommands([host]); $event.stopPropagation()"><i class="fas fa-terminal me-2"></i>Copy SSH command</button>
+                <button class="cm-submenu-toggle" type="button" (click)="toggleSubmenu('move:' + host.id, $event)" [attr.aria-expanded]="submenuKey === 'move:' + host.id"><i class="fas fa-folder-open me-2"></i>Move to{{ getMoveScope(host).length > 1 ? ' (' + getMoveScope(host).length + ')' : '' }}<i class="fas cm-submenu-chevron" [class.fa-chevron-down]="submenuKey === 'move:' + host.id" [class.fa-chevron-right]="submenuKey !== 'move:' + host.id"></i></button><div class="cm-submenu" *ngIf="submenuKey === 'move:' + host.id"><button class="dropdown-item" ngbDropdownItem *ngFor="let g of groupsByName" [disabled]="isMoveTargetCurrent(host, g.id)" [title]="g.name" (click)="moveToGroup(host, g.id, $event)"><i class="fas fa-folder me-2"></i><span class="cm-submenu-label">{{ g.name }}</span><i class="fas fa-check ms-auto" *ngIf="isMoveTargetCurrent(host, g.id)"></i></button><div class="cm-submenu-empty" *ngIf="!groupsByName.length">No groups</div><button class="dropdown-item" ngbDropdownItem *ngIf="canMoveToNoGroup(host)" (click)="moveToGroup(host, null, $event)"><i class="fas fa-times-circle me-2"></i>No group</button></div><button class="dropdown-item" ngbDropdownItem (click)="editHost(host, $event)"><i class="fas fa-pencil-alt me-2"></i>Edit</button>
+                <button class="dropdown-item text-danger" ngbDropdownItem (click)="deleteHost(host, $event)"><i class="fas fa-trash me-2"></i>Delete</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+      <!-- Groups-->
+      <ng-container *ngIf="visibleGroups.length || !searchQuery">
+        <div class="group-title"><span>Groups</span>
+          <button class="btn-new" (click)="addGroup()"><i class="fas fa-plus"></i>New Group</button>
+        </div>
+        <!-- Grid-->
+        <div class="connection-group" *ngIf="viewMode !== 'list'">
+          <div class="card" *ngFor="let group of visibleGroups" [style.box-shadow]="getGroupColor(group) ? 'inset 3px 0 0 ' + getGroupColor(group) : null" [class.drag-over]="dragOverGroupId === group.id" (dragover)="onDragOverGroup($event, group.id)" (dragleave)="onDragLeave()" (drop)="onDropOnGroup(group)" (click)="openGroup(group)">
+            <div class="card-body">
+              <div class="card-top"><span class="icon" [style.color]="getGroupColor(group)"><i class="fas fa-folder"></i></span>
+                <h6 [title]="group.name">{{ group.name }}</h6>
+              </div><div class="host-tags" *ngIf="getGroupTags(group).length"><span class="host-tag" *ngFor="let t of getGroupTags(group)" title="Group tag — every host in the group has it">{{ t }}</span></div>
+              <div class="info-text">
+                <p>{{ hostCountInGroup(group.id) }} host{{ hostCountInGroup(group.id) !== 1 ? 's' : '' }}</p>
+              </div>
+            </div>
+            <div class="card-options" ngbDropdown placement="bottom-end top-end" (openChange)="submenuKey = null">
+              <button class="btn-dots" ngbDropdownToggle title="Actions" aria-label="Actions" (click)="$event.stopPropagation()"><i class="fas fa-ellipsis-v"></i></button>
+              <div class="dropdown-menu" ngbDropdownMenu>
+                <button class="cm-submenu-toggle" type="button" (click)="toggleSubmenu('color:' + group.id, $event)" [attr.aria-expanded]="submenuKey === 'color:' + group.id"><i class="fas fa-palette me-2"></i>Color<i class="fas cm-submenu-chevron" [class.fa-chevron-down]="submenuKey === 'color:' + group.id" [class.fa-chevron-right]="submenuKey !== 'color:' + group.id"></i></button><div class="cm-color-row" *ngIf="submenuKey === 'color:' + group.id" role="radiogroup" aria-label="Group color"><button class="cm-swatch" type="button" role="radio" *ngFor="let c of groupPalette" [class.cm-swatch--on]="group.color === c.key" [attr.aria-checked]="group.color === c.key" [style.background]="c.css" [title]="c.label" [attr.aria-label]="c.label" (click)="setGroupColor(group, c.key, $event)"><i class="fas fa-check" *ngIf="group.color === c.key"></i></button><button class="cm-swatch cm-swatch--none" type="button" role="radio" [class.cm-swatch--on]="!getGroupColor(group)" [attr.aria-checked]="!getGroupColor(group)" title="No color" aria-label="No color" (click)="setGroupColor(group, '', $event)"><i class="fas fa-ban"></i></button></div><button class="dropdown-item" ngbDropdownItem (click)="editGroup(group, $event)"><i class="fas fa-pencil-alt me-2"></i>Edit</button>
+                <button class="dropdown-item text-danger" ngbDropdownItem (click)="deleteGroup(group, $event)"><i class="fas fa-trash me-2"></i>Delete</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- List-->
+        <div class="list-group" *ngIf="viewMode === 'list'">
+          <div class="list-item" *ngFor="let group of visibleGroups" [style.box-shadow]="getGroupColor(group) ? 'inset 3px 0 0 ' + getGroupColor(group) : null" [class.drag-over]="dragOverGroupId === group.id" (dragover)="onDragOverGroup($event, group.id)" (dragleave)="onDragLeave()" (drop)="onDropOnGroup(group)" (click)="openGroup(group)"><span class="icon" [style.color]="getGroupColor(group)"><i class="fas fa-folder"></i></span>
+            <div class="list-body"><span class="list-title">{{ group.name }}</span><span class="list-sub">{{ hostCountInGroup(group.id) }} host{{ hostCountInGroup(group.id) !== 1 ? 's' : '' }}</span><div class="host-tags" *ngIf="getGroupTags(group).length"><span class="host-tag" *ngFor="let t of getGroupTags(group)" title="Group tag — every host in the group has it">{{ t }}</span></div></div>
+            <div class="card-options" ngbDropdown placement="bottom-end top-end" (openChange)="submenuKey = null">
+              <button class="btn-dots" ngbDropdownToggle title="Actions" aria-label="Actions" (click)="$event.stopPropagation()"><i class="fas fa-ellipsis-v"></i></button>
+              <div class="dropdown-menu" ngbDropdownMenu>
+                <button class="cm-submenu-toggle" type="button" (click)="toggleSubmenu('color:' + group.id, $event)" [attr.aria-expanded]="submenuKey === 'color:' + group.id"><i class="fas fa-palette me-2"></i>Color<i class="fas cm-submenu-chevron" [class.fa-chevron-down]="submenuKey === 'color:' + group.id" [class.fa-chevron-right]="submenuKey !== 'color:' + group.id"></i></button><div class="cm-color-row" *ngIf="submenuKey === 'color:' + group.id" role="radiogroup" aria-label="Group color"><button class="cm-swatch" type="button" role="radio" *ngFor="let c of groupPalette" [class.cm-swatch--on]="group.color === c.key" [attr.aria-checked]="group.color === c.key" [style.background]="c.css" [title]="c.label" [attr.aria-label]="c.label" (click)="setGroupColor(group, c.key, $event)"><i class="fas fa-check" *ngIf="group.color === c.key"></i></button><button class="cm-swatch cm-swatch--none" type="button" role="radio" [class.cm-swatch--on]="!getGroupColor(group)" [attr.aria-checked]="!getGroupColor(group)" title="No color" aria-label="No color" (click)="setGroupColor(group, '', $event)"><i class="fas fa-ban"></i></button></div><button class="dropdown-item" ngbDropdownItem (click)="editGroup(group, $event)"><i class="fas fa-pencil-alt me-2"></i>Edit</button>
+                <button class="dropdown-item text-danger" ngbDropdownItem (click)="deleteGroup(group, $event)"><i class="fas fa-trash me-2"></i>Delete</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+      <!-- Hosts-->
+      <ng-container *ngIf="rootHosts.length || !searchQuery">
+        <div class="group-title"><span>Hosts</span>
+          <div class="d-flex gap-2">
+            <ng-container *ngIf="!selectionMode">
+              <ng-container *ngIf="rootHosts.length">
+                <button class="btn-new" (click)="toggleSelectionMode()" ngbTooltip="Select hosts to connect" [openDelay]="40" container="body"><i class="fas fa-check-square me-1"></i>Select</button>
+              </ng-container>
+              <button class="btn-new" (click)="addHost()"><i class="fas fa-plus"></i>New Host</button>
+            </ng-container>
+            <ng-container *ngIf="selectionMode"><span class="selection-count">{{ selectedHosts.length }} selected</span>
+              <button class="btn-new" (click)="selectAll()"><i class="fas fa-check-double me-1"></i>All</button>
+              <button class="btn-new" (click)="deselectAll()" *ngIf="selectedHosts.length"><i class="fas fa-times me-1"></i>None</button>
+              <button class="btn-new btn-new--primary" (click)="connectSelected()" *ngIf="selectedHosts.length" ngbTooltip="Open selected in tabs" [openDelay]="40" container="body"><i class="fas fa-play-circle me-1"></i>Connect</button>
+              <button class="btn-new" (click)="bulkEditSelected(selectedHosts)" *ngIf="selectedHosts.length" ngbTooltip="Edit credentials for selected hosts" [openDelay]="40" container="body"><i class="fas fa-pencil-alt me-1"></i>Edit</button>
+              <button class="btn-new btn-new--primary" (click)="openMultiExecView(selectedHosts)" *ngIf="selectedHosts.length" ngbTooltip="Open MultiExec view with selected hosts" [openDelay]="40" container="body"><i class="fas fa-broadcast-tower me-1"></i>MultiExec</button>
+              <button class="btn-new" (click)="toggleSelectionMode()"><i class="fas fa-times"></i>Cancel</button>
+            </ng-container>
+          </div>
+        </div>
+        <!-- Grid-->
+        <div class="connection-group" *ngIf="viewMode !== 'list'">
+          <div class="card" *ngFor="let host of rootHosts" [class.card--selected]="isHostSelected(host)" [class.card--active]="isHostActive(host)" [class.card--selectable]="selectionMode" [attr.draggable]="selectionMode ? null : true" (dragstart)="!selectionMode &amp;&amp; onDragStart(host, $event)" (dragend)="onDragEnd($event)" [class.drag-over]="dragOverHostId === host.id" (dragover)="!selectionMode &amp;&amp; onDragOverHost($event, host.id)" (dragleave)="onDragLeave()" (drop)="!selectionMode &amp;&amp; onDropOnHost(host)" (click)="onHostClick(host, $event)" (contextmenu)="onHostContextMenu(host, $event)" (dblclick)="onHostDoubleClick(host, $event)">
+            <label class="host-checkbox" *ngIf="selectionMode" (click)="$event.stopPropagation()" (dblclick)="$event.stopPropagation()">
+              <input type="checkbox" [checked]="isHostSelected(host)" (click)="toggleHostSelection(host, $event)">
+            </label>
+            <div class="card-body">
+              <div class="card-top"><span class="icon" [style.color]="getHostIconColor(host)"><i [class]="getHostIcon(host)"></i></span><span class="group-dot" *ngIf="!selectedGroup &amp;&amp; getHostGroupColor(host)" [style.background]="getHostGroupColor(host)" [title]="getHostGroup(host)?.name"></span>
+                <h6 [title]="host.name">{{ host.name }}</h6>
+              </div><div class="host-tags" *ngIf="getHostTagChips(host).length"><span class="host-tag" *ngFor="let c of getHostTagChips(host)" [class.host-tag--group]="c.fromGroup" [class.host-tag--match]="c.match" [title]="c.fromGroup ? 'Tag from group ' + c.group : 'Tag'"><i class="fas fa-folder" *ngIf="c.fromGroup"></i>{{ c.tag }}</span></div>
+              <div class="info-text">
+                <p [title]="getHostDescription(host)">{{ getHostDescription(host) }}</p>
+              </div>
+            </div><span class="status-dot card-status-dot" [attr.title]="getHostStatus(host) !== 'unknown' ? 'Status: ' + getHostStatus(host) : null" [ngClass]="{'status-online': getHostStatus(host) === 'online', 'status-offline': getHostStatus(host) === 'offline', 'status-checking': getHostStatus(host) === 'checking'}"></span>
+            <div class="card-options" ngbDropdown placement="bottom-end top-end" (openChange)="submenuKey = null">
+              <button class="btn-dots" ngbDropdownToggle title="Actions" aria-label="Actions" (click)="$event.stopPropagation()"><i class="fas fa-ellipsis-v"></i></button>
+              <div class="dropdown-menu" ngbDropdownMenu>
+                <button class="dropdown-item" ngbDropdownItem (click)="connect(host); $event.stopPropagation()"><i class="fas fa-play me-2"></i>Connect</button>
+                <div class="dropdown-divider"></div>
+                <button class="dropdown-item" ngbDropdownItem (click)="duplicateHost(host, $event)"><i class="fas fa-copy me-2"></i>Duplicate</button><button class="dropdown-item" ngbDropdownItem *ngIf="getMoveScope(host).length === 1" (click)="copySshCommands([host]); $event.stopPropagation()"><i class="fas fa-terminal me-2"></i>Copy SSH command</button>
+                <button class="cm-submenu-toggle" type="button" (click)="toggleSubmenu('move:' + host.id, $event)" [attr.aria-expanded]="submenuKey === 'move:' + host.id"><i class="fas fa-folder-open me-2"></i>Move to{{ getMoveScope(host).length > 1 ? ' (' + getMoveScope(host).length + ')' : '' }}<i class="fas cm-submenu-chevron" [class.fa-chevron-down]="submenuKey === 'move:' + host.id" [class.fa-chevron-right]="submenuKey !== 'move:' + host.id"></i></button><div class="cm-submenu" *ngIf="submenuKey === 'move:' + host.id"><button class="dropdown-item" ngbDropdownItem *ngFor="let g of groupsByName" [disabled]="isMoveTargetCurrent(host, g.id)" [title]="g.name" (click)="moveToGroup(host, g.id, $event)"><i class="fas fa-folder me-2"></i><span class="cm-submenu-label">{{ g.name }}</span><i class="fas fa-check ms-auto" *ngIf="isMoveTargetCurrent(host, g.id)"></i></button><div class="cm-submenu-empty" *ngIf="!groupsByName.length">No groups</div><button class="dropdown-item" ngbDropdownItem *ngIf="canMoveToNoGroup(host)" (click)="moveToGroup(host, null, $event)"><i class="fas fa-times-circle me-2"></i>No group</button></div><button class="dropdown-item" ngbDropdownItem (click)="editHost(host, $event)"><i class="fas fa-pencil-alt me-2"></i>Edit</button>
+                <button class="dropdown-item text-danger" ngbDropdownItem (click)="deleteHost(host, $event)"><i class="fas fa-trash me-2"></i>Delete</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- List-->
+        <div class="list-group" *ngIf="viewMode === 'list'">
+          <div class="list-item" *ngFor="let host of rootHosts" [class.list-item--selected]="isHostSelected(host)" [class.list-item--active]="isHostActive(host)" [attr.draggable]="selectionMode ? null : true" (dragstart)="!selectionMode &amp;&amp; onDragStart(host, $event)" (dragend)="onDragEnd($event)" [class.drag-over]="dragOverHostId === host.id" (dragover)="!selectionMode &amp;&amp; onDragOverHost($event, host.id)" (dragleave)="onDragLeave()" (drop)="!selectionMode &amp;&amp; onDropOnHost(host)" (click)="onHostClick(host, $event)" (contextmenu)="onHostContextMenu(host, $event)" (dblclick)="onHostDoubleClick(host, $event)">
+            <input class="list-checkbox" *ngIf="selectionMode" type="checkbox" [checked]="isHostSelected(host)" (click)="toggleHostSelection(host, $event)" (dblclick)="$event.stopPropagation()"><span class="status-dot" [attr.title]="getHostStatus(host) !== 'unknown' ? 'Status: ' + getHostStatus(host) : null" [ngClass]="{'status-online': getHostStatus(host) === 'online', 'status-offline': getHostStatus(host) === 'offline', 'status-checking': getHostStatus(host) === 'checking'}"></span><span class="icon" [style.color]="getHostIconColor(host)"><i [class]="getHostIcon(host)"></i></span>
+            <div class="list-body"><span class="list-title"><span class="group-dot group-dot--inline" *ngIf="!selectedGroup &amp;&amp; getHostGroupColor(host)" [style.background]="getHostGroupColor(host)" [title]="getHostGroup(host)?.name"></span>{{ host.name }}</span><span class="list-sub">{{ getHostDescription(host) }}</span><div class="host-tags" *ngIf="getHostTagChips(host).length"><span class="host-tag" *ngFor="let c of getHostTagChips(host)" [class.host-tag--group]="c.fromGroup" [class.host-tag--match]="c.match" [title]="c.fromGroup ? 'Tag from group ' + c.group : 'Tag'"><i class="fas fa-folder" *ngIf="c.fromGroup"></i>{{ c.tag }}</span></div></div>
+            <div class="card-options" ngbDropdown placement="bottom-end top-end" (openChange)="submenuKey = null">
+              <button class="btn-dots" ngbDropdownToggle title="Actions" aria-label="Actions" (click)="$event.stopPropagation()"><i class="fas fa-ellipsis-v"></i></button>
+              <div class="dropdown-menu" ngbDropdownMenu>
+                <button class="dropdown-item" ngbDropdownItem (click)="connect(host); $event.stopPropagation()"><i class="fas fa-play me-2"></i>Connect</button>
+                <div class="dropdown-divider"></div>
+                <button class="dropdown-item" ngbDropdownItem (click)="duplicateHost(host, $event)"><i class="fas fa-copy me-2"></i>Duplicate</button><button class="dropdown-item" ngbDropdownItem *ngIf="getMoveScope(host).length === 1" (click)="copySshCommands([host]); $event.stopPropagation()"><i class="fas fa-terminal me-2"></i>Copy SSH command</button>
+                <button class="cm-submenu-toggle" type="button" (click)="toggleSubmenu('move:' + host.id, $event)" [attr.aria-expanded]="submenuKey === 'move:' + host.id"><i class="fas fa-folder-open me-2"></i>Move to{{ getMoveScope(host).length > 1 ? ' (' + getMoveScope(host).length + ')' : '' }}<i class="fas cm-submenu-chevron" [class.fa-chevron-down]="submenuKey === 'move:' + host.id" [class.fa-chevron-right]="submenuKey !== 'move:' + host.id"></i></button><div class="cm-submenu" *ngIf="submenuKey === 'move:' + host.id"><button class="dropdown-item" ngbDropdownItem *ngFor="let g of groupsByName" [disabled]="isMoveTargetCurrent(host, g.id)" [title]="g.name" (click)="moveToGroup(host, g.id, $event)"><i class="fas fa-folder me-2"></i><span class="cm-submenu-label">{{ g.name }}</span><i class="fas fa-check ms-auto" *ngIf="isMoveTargetCurrent(host, g.id)"></i></button><div class="cm-submenu-empty" *ngIf="!groupsByName.length">No groups</div><button class="dropdown-item" ngbDropdownItem *ngIf="canMoveToNoGroup(host)" (click)="moveToGroup(host, null, $event)"><i class="fas fa-times-circle me-2"></i>No group</button></div><button class="dropdown-item" ngbDropdownItem (click)="editHost(host, $event)"><i class="fas fa-pencil-alt me-2"></i>Edit</button>
+                <button class="dropdown-item text-danger" ngbDropdownItem (click)="deleteHost(host, $event)"><i class="fas fa-trash me-2"></i>Delete</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+      <!-- Empty-->
+      <div class="empty-state" *ngIf="!visibleGroups.length &amp;&amp; !rootHosts.length &amp;&amp; !searchQuery"><i class="fas fa-server fa-3x mb-3"></i>
+        <p>No connections yet</p>
+        <div class="d-flex gap-2 mt-2">
+          <button class="btn-new" (click)="addGroup()"><i class="fas fa-folder-plus me-1"></i>New Group</button>
+          <button class="btn-new" (click)="addHost()"><i class="fas fa-plus me-1"></i>New Host</button>
+        </div>
+      </div>
+    </ng-container>
+    <!-- GROUP DRILL-DOWN-->
+    <ng-container *ngIf="selectedGroup &amp;&amp; !searchQuery">
+      <div class="group-title"><span>Hosts</span>
+        <div class="d-flex gap-2">
+          <ng-container *ngIf="!selectionMode">
+            <ng-container *ngIf="groupHosts.length">
+              <button class="btn-new" (click)="toggleSelectionMode()" ngbTooltip="Select hosts to connect" [openDelay]="40" container="body"><i class="fas fa-check-square me-1"></i>Select</button>
+            </ng-container>
+            <button class="btn-new" (click)="addHost(selectedGroup.id)"><i class="fas fa-plus"></i>New Host</button>
+          </ng-container>
+          <ng-container *ngIf="selectionMode"><span class="selection-count">{{ selectedHosts.length }} selected</span>
+            <button class="btn-new" (click)="selectAll()"><i class="fas fa-check-double me-1"></i>All</button>
+            <button class="btn-new" (click)="deselectAll()" *ngIf="selectedHosts.length"><i class="fas fa-times me-1"></i>None</button>
+            <button class="btn-new btn-new--primary" (click)="connectSelected()" *ngIf="selectedHosts.length" ngbTooltip="Open selected in tabs" [openDelay]="40" container="body"><i class="fas fa-play-circle me-1"></i>Connect</button>
+            <button class="btn-new" (click)="bulkEditSelected(selectedHosts)" *ngIf="selectedHosts.length" ngbTooltip="Edit credentials for selected hosts" [openDelay]="40" container="body"><i class="fas fa-pencil-alt me-1"></i>Edit</button>
+              <button class="btn-new btn-new--primary" (click)="openMultiExecView(selectedHosts)" *ngIf="selectedHosts.length" ngbTooltip="Open MultiExec view with selected hosts" [openDelay]="40" container="body"><i class="fas fa-broadcast-tower me-1"></i>MultiExec</button>
+            <button class="btn-new" (click)="toggleSelectionMode()"><i class="fas fa-times"></i>Cancel</button>
+          </ng-container>
+        </div>
+      </div>
+      <!-- Grid-->
+      <div class="connection-group" *ngIf="viewMode !== 'list'">
+        <div class="card" *ngFor="let host of groupHosts" [class.card--selected]="isHostSelected(host)" [class.card--active]="isHostActive(host)" [class.card--selectable]="selectionMode" [attr.draggable]="selectionMode ? null : true" (dragstart)="!selectionMode &amp;&amp; onDragStart(host, $event)" (dragend)="onDragEnd($event)" [class.drag-over]="dragOverHostId === host.id" (dragover)="!selectionMode &amp;&amp; onDragOverHost($event, host.id)" (dragleave)="onDragLeave()" (drop)="!selectionMode &amp;&amp; onDropOnHost(host)" (click)="onHostClick(host, $event)" (contextmenu)="onHostContextMenu(host, $event)" (dblclick)="onHostDoubleClick(host, $event)">
+          <label class="host-checkbox" *ngIf="selectionMode" (click)="$event.stopPropagation()" (dblclick)="$event.stopPropagation()">
+            <input type="checkbox" [checked]="isHostSelected(host)" (click)="toggleHostSelection(host, $event)">
+          </label>
+          <div class="card-body">
+            <div class="card-top"><span class="icon" [style.color]="getHostIconColor(host)"><i [class]="getHostIcon(host)"></i></span><span class="group-dot" *ngIf="!selectedGroup &amp;&amp; getHostGroupColor(host)" [style.background]="getHostGroupColor(host)" [title]="getHostGroup(host)?.name"></span>
+              <h6 [title]="host.name">{{ host.name }}</h6>
+            </div><div class="host-tags" *ngIf="getHostTagChips(host).length"><span class="host-tag" *ngFor="let c of getHostTagChips(host)" [class.host-tag--group]="c.fromGroup" [class.host-tag--match]="c.match" [title]="c.fromGroup ? 'Tag from group ' + c.group : 'Tag'"><i class="fas fa-folder" *ngIf="c.fromGroup"></i>{{ c.tag }}</span></div>
+            <div class="info-text">
+              <p [title]="getHostDescription(host)">{{ getHostDescription(host) }}</p>
+            </div>
+          </div><span class="status-dot card-status-dot" [attr.title]="getHostStatus(host) !== 'unknown' ? 'Status: ' + getHostStatus(host) : null" [ngClass]="{'status-online': getHostStatus(host) === 'online', 'status-offline': getHostStatus(host) === 'offline', 'status-checking': getHostStatus(host) === 'checking'}"></span>
+          <div class="card-options" ngbDropdown placement="bottom-end top-end" (openChange)="submenuKey = null">
+            <button class="btn-dots" ngbDropdownToggle title="Actions" aria-label="Actions" (click)="$event.stopPropagation()"><i class="fas fa-ellipsis-v"></i></button>
+            <div class="dropdown-menu" ngbDropdownMenu>
+              <button class="dropdown-item" ngbDropdownItem (click)="connect(host); $event.stopPropagation()"><i class="fas fa-play me-2"></i>Connect</button>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-item" ngbDropdownItem (click)="duplicateHost(host, $event)"><i class="fas fa-copy me-2"></i>Duplicate</button><button class="dropdown-item" ngbDropdownItem *ngIf="getMoveScope(host).length === 1" (click)="copySshCommands([host]); $event.stopPropagation()"><i class="fas fa-terminal me-2"></i>Copy SSH command</button>
+              <button class="cm-submenu-toggle" type="button" (click)="toggleSubmenu('move:' + host.id, $event)" [attr.aria-expanded]="submenuKey === 'move:' + host.id"><i class="fas fa-folder-open me-2"></i>Move to{{ getMoveScope(host).length > 1 ? ' (' + getMoveScope(host).length + ')' : '' }}<i class="fas cm-submenu-chevron" [class.fa-chevron-down]="submenuKey === 'move:' + host.id" [class.fa-chevron-right]="submenuKey !== 'move:' + host.id"></i></button><div class="cm-submenu" *ngIf="submenuKey === 'move:' + host.id"><button class="dropdown-item" ngbDropdownItem *ngFor="let g of groupsByName" [disabled]="isMoveTargetCurrent(host, g.id)" [title]="g.name" (click)="moveToGroup(host, g.id, $event)"><i class="fas fa-folder me-2"></i><span class="cm-submenu-label">{{ g.name }}</span><i class="fas fa-check ms-auto" *ngIf="isMoveTargetCurrent(host, g.id)"></i></button><div class="cm-submenu-empty" *ngIf="!groupsByName.length">No groups</div><button class="dropdown-item" ngbDropdownItem *ngIf="canMoveToNoGroup(host)" (click)="moveToGroup(host, null, $event)"><i class="fas fa-times-circle me-2"></i>No group</button></div><button class="dropdown-item" ngbDropdownItem (click)="editHost(host, $event)"><i class="fas fa-pencil-alt me-2"></i>Edit</button>
+              <button class="dropdown-item text-danger" ngbDropdownItem (click)="deleteHost(host, $event)"><i class="fas fa-trash me-2"></i>Delete</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- List-->
+      <div class="list-group" *ngIf="viewMode === 'list'">
+        <div class="list-item" *ngFor="let host of groupHosts" [class.list-item--selected]="isHostSelected(host)" [class.list-item--active]="isHostActive(host)" [attr.draggable]="selectionMode ? null : true" (dragstart)="!selectionMode &amp;&amp; onDragStart(host, $event)" (dragend)="onDragEnd($event)" [class.drag-over]="dragOverHostId === host.id" (dragover)="!selectionMode &amp;&amp; onDragOverHost($event, host.id)" (dragleave)="onDragLeave()" (drop)="!selectionMode &amp;&amp; onDropOnHost(host)" (click)="onHostClick(host, $event)" (contextmenu)="onHostContextMenu(host, $event)" (dblclick)="onHostDoubleClick(host, $event)">
+          <input class="list-checkbox" *ngIf="selectionMode" type="checkbox" [checked]="isHostSelected(host)" (click)="toggleHostSelection(host, $event)" (dblclick)="$event.stopPropagation()"><span class="status-dot" [attr.title]="getHostStatus(host) !== 'unknown' ? 'Status: ' + getHostStatus(host) : null" [ngClass]="{'status-online': getHostStatus(host) === 'online', 'status-offline': getHostStatus(host) === 'offline', 'status-checking': getHostStatus(host) === 'checking'}"></span><span class="icon" [style.color]="getHostIconColor(host)"><i [class]="getHostIcon(host)"></i></span>
+          <div class="list-body"><span class="list-title"><span class="group-dot group-dot--inline" *ngIf="!selectedGroup &amp;&amp; getHostGroupColor(host)" [style.background]="getHostGroupColor(host)" [title]="getHostGroup(host)?.name"></span>{{ host.name }}</span><span class="list-sub">{{ getHostDescription(host) }}</span><div class="host-tags" *ngIf="getHostTagChips(host).length"><span class="host-tag" *ngFor="let c of getHostTagChips(host)" [class.host-tag--group]="c.fromGroup" [class.host-tag--match]="c.match" [title]="c.fromGroup ? 'Tag from group ' + c.group : 'Tag'"><i class="fas fa-folder" *ngIf="c.fromGroup"></i>{{ c.tag }}</span></div></div>
+          <div class="card-options" ngbDropdown placement="bottom-end top-end" (openChange)="submenuKey = null">
+            <button class="btn-dots" ngbDropdownToggle title="Actions" aria-label="Actions" (click)="$event.stopPropagation()"><i class="fas fa-ellipsis-v"></i></button>
+            <div class="dropdown-menu" ngbDropdownMenu>
+              <button class="dropdown-item" ngbDropdownItem (click)="connect(host); $event.stopPropagation()"><i class="fas fa-play me-2"></i>Connect</button>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-item" ngbDropdownItem (click)="duplicateHost(host, $event)"><i class="fas fa-copy me-2"></i>Duplicate</button><button class="dropdown-item" ngbDropdownItem *ngIf="getMoveScope(host).length === 1" (click)="copySshCommands([host]); $event.stopPropagation()"><i class="fas fa-terminal me-2"></i>Copy SSH command</button>
+              <button class="cm-submenu-toggle" type="button" (click)="toggleSubmenu('move:' + host.id, $event)" [attr.aria-expanded]="submenuKey === 'move:' + host.id"><i class="fas fa-folder-open me-2"></i>Move to{{ getMoveScope(host).length > 1 ? ' (' + getMoveScope(host).length + ')' : '' }}<i class="fas cm-submenu-chevron" [class.fa-chevron-down]="submenuKey === 'move:' + host.id" [class.fa-chevron-right]="submenuKey !== 'move:' + host.id"></i></button><div class="cm-submenu" *ngIf="submenuKey === 'move:' + host.id"><button class="dropdown-item" ngbDropdownItem *ngFor="let g of groupsByName" [disabled]="isMoveTargetCurrent(host, g.id)" [title]="g.name" (click)="moveToGroup(host, g.id, $event)"><i class="fas fa-folder me-2"></i><span class="cm-submenu-label">{{ g.name }}</span><i class="fas fa-check ms-auto" *ngIf="isMoveTargetCurrent(host, g.id)"></i></button><div class="cm-submenu-empty" *ngIf="!groupsByName.length">No groups</div><button class="dropdown-item" ngbDropdownItem *ngIf="canMoveToNoGroup(host)" (click)="moveToGroup(host, null, $event)"><i class="fas fa-times-circle me-2"></i>No group</button></div><button class="dropdown-item" ngbDropdownItem (click)="editHost(host, $event)"><i class="fas fa-pencil-alt me-2"></i>Edit</button>
+              <button class="dropdown-item text-danger" ngbDropdownItem (click)="deleteHost(host, $event)"><i class="fas fa-trash me-2"></i>Delete</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="empty-state" *ngIf="!groupHosts.length &amp;&amp; !searchQuery"><i class="fas fa-server fa-2x mb-2"></i>
+        <p>No hosts in this group</p>
+        <button class="btn-new mt-2" (click)="addHost(selectedGroup.id)"><i class="fas fa-plus me-1"></i>Add Host</button>
+      </div>
+    </ng-container>
+  </div>
+</div>

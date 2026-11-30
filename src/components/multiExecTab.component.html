@@ -1,0 +1,48 @@
+
+<div class="me-layout" (dragover)="onLayoutDragOver($event)" (dragleave)="onLayoutDragLeave($event)" (drop)="onLayoutDrop($event)" [class.me-layout--drag-over]="isDragOver">
+  <!-- Loading state-->
+  <div class="me-loading" *ngIf="isConnecting"><i class="fas fa-circle-notch fa-spin fa-2x mb-3"></i>
+    <p>Connecting to {{ hosts.length }} host{{ hosts.length !== 1 ? 's' : '' }}...</p>
+  </div>
+  <!-- Drop hint when no panes-->
+  <div class="me-drop-hint" *ngIf="!isConnecting &amp;&amp; panes.length === 0"><i class="fas fa-arrow-down fa-2x mb-2"></i>
+    <p>Drop a host here or use Add button below</p>
+  </div>
+  <!-- Drag over overlay-->
+  <div class="me-drag-overlay" *ngIf="isDragOver"><i class="fas fa-plus-circle me-2"></i>Drop to add host</div>
+  <!-- Panes grid-->
+  <div class="me-panes" *ngIf="!isConnecting &amp;&amp; panes.length &gt; 0" [ngStyle]="gridStyle">
+    <div class="me-pane" *ngFor="let pane of panes; let i = index; trackBy: trackByPane" [class.me-pane--active]="isTarget(pane.host)" [class.me-pane--drag-over]="dragOverPaneIndex === i" (dragover)="onPaneDragOver($event, i)" (dragleave)="onPaneDragLeave()" (drop)="onPaneDrop($event, i)">
+      <div class="me-pane-header" draggable="true" (dragstart)="onPaneHeaderDragStart($event, i)" (dragend)="onPaneDragEnd()" ngbTooltip="Drag to reorder" [openDelay]="40" container="body"><i class="me-1" [class]="getHostIcon(pane.host)"></i><span class="me-pane-title">{{ pane.host.name }}</span>
+        <button class="me-pane-close" (mousedown)="$event.stopPropagation()" (click)="$event.stopPropagation(); removePane(pane)" ngbTooltip="Remove host" [openDelay]="40" container="body"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="me-pane-body" #paneBody></div>
+    </div>
+  </div>
+  <!-- Command bar-->
+  <div class="me-cmdbar" *ngIf="!isConnecting">
+    <div class="me-broadcast-row" #broadcastCapture tabindex="0" (keydown)="onBroadcastKeyDown($event)" (focus)="broadcastFocused = true" (blur)="broadcastFocused = false" [class.me-broadcast-row--active]="broadcastFocused &amp;&amp; targetIds.size &gt; 0" [class.me-broadcast-row--empty]="targetIds.size === 0"><i class="fas fa-keyboard me-broadcast-icon"></i><span class="me-broadcast-hint" *ngIf="targetIds.size === 0">Select targets below...</span><span class="me-broadcast-hint" *ngIf="targetIds.size &gt; 0 &amp;&amp; !broadcastFocused">Click to broadcast to {{ targetIds.size }} terminal{{ targetIds.size !== 1 ? 's' : '' }}...</span><span class="me-broadcast-typing" *ngIf="targetIds.size &gt; 0 &amp;&amp; broadcastFocused">Broadcasting to {{ targetIds.size }} terminal{{ targetIds.size !== 1 ? 's' : '' }}<span class="me-broadcast-cursor">▌</span></span></div>
+    <div class="me-cmdbar-top"><span class="me-cmdbar-label"><i class="fas fa-broadcast-tower me-1"></i>Broadcast</span>
+      <div class="me-chips">
+        <div class="me-chip-wrap" *ngFor="let pane of panes; trackBy: trackByPane">
+          <button class="me-chip" [class.me-chip--on]="isTarget(pane.host)" (click)="toggleTarget(pane.host)"><i class="fas fa-check me-1" *ngIf="isTarget(pane.host)"></i><span class="me-group-dot" *ngIf="getHostGroupColor(pane.host)" [style.background]="getHostGroupColor(pane.host)" [title]="getHostGroupName(pane.host)"></span>{{ pane.host.name }}</button>
+          <button class="me-chip-remove" (mousedown)="$event.stopPropagation()" (click)="$event.stopPropagation(); removePane(pane)" title="Remove host" aria-label="Remove host"><i class="fas fa-times"></i></button>
+        </div>
+      </div>
+      <div class="ms-auto d-flex gap-1">
+        <button class="me-btn" (click)="toggleToolbar()" [ngbTooltip]="toolbarPinned ? &quot;Hide toolbar&quot; : &quot;Show toolbar&quot;" [openDelay]="40" container="body"><i class="fas fa-thumbtack me-1"></i>{{ toolbarPinned ? 'Unpin' : 'Pin' }}</button>
+        <button class="me-btn" (click)="selectAll()">All</button>
+        <button class="me-btn" (click)="deselectAll()">None</button>
+        <div class="me-addhost-wrap">
+          <div class="me-addhost-input-wrap"><i class="fas fa-plus me-addhost-icon"></i>
+            <input class="me-addhost-input" type="text" placeholder="Add host..." [(ngModel)]="addHostQuery" (focus)="addHostFocused = true" (blur)="onAddHostBlur()" (keydown)="onAddHostKeyDown($event)"><i class="fas fa-times me-addhost-clear" *ngIf="addHostQuery" (mousedown)="$event.preventDefault()" (click)="addHostQuery = &quot;&quot;; addHostFocused = true"></i>
+          </div>
+          <div class="me-addhost-results" *ngIf="addHostFocused &amp;&amp; addHostQuery">
+            <button class="me-addhost-item" *ngFor="let h of addHostResults; let i = index" [class.me-addhost-item--active]="i === addHostHighlightIndex" (mousedown)="$event.preventDefault()" (click)="selectAddHost(h)"><i class="me-2" [class]="getHostIcon(h)"></i>{{ h.name }}</button>
+            <div class="me-addhost-empty" *ngIf="addHostResults.length === 0">No matches</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
