@@ -1,5 +1,5 @@
 import { Component, OnInit, AfterViewInit, Injector, ViewChild, ElementRef, NgZone, HostListener } from '@angular/core'
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap'
+import { NgbDropdown, NgbModal } from '@ng-bootstrap/ng-bootstrap'
 import { AppService, BaseTabComponent, HotkeysService } from 'tabby-core'
 import { ConnectionManagerService } from '../services/connectionManager.service'
 import { HostGroup, ManagedHost, normalizeTags } from '../api'
@@ -138,6 +138,7 @@ export class ConnectionPanelComponent extends BaseTabComponent implements OnInit
 
     // ─── Recent / submenus ─────────────────────────────────────────────────────
     recentExpanded = false
+    private openGroupMenu: NgbDropdown | null = null
     submenuKey: string | null = null
 
     // ─── Home search focus / tab hotkeys ───────────────────────────────────────
@@ -523,7 +524,10 @@ export class ConnectionPanelComponent extends BaseTabComponent implements OnInit
     }
 
     onSearchBlur (): void {
-        setTimeout(() => { this.showSuggestions = false }, 150)
+        // close only if the focus really left the search box (a click on a suggestion brings it back)
+        setTimeout(() => {
+            if (document.activeElement !== this.searchInput?.nativeElement) this.showSuggestions = false
+        }, 150)
     }
 
     applySuggestion (s: SearchSuggestion): void {
@@ -1016,9 +1020,20 @@ export class ConnectionPanelComponent extends BaseTabComponent implements OnInit
         this.connect(host)
     }
 
+    /** Right click on a group opens the same menu as its ⋮ button */
+    onGroupContextMenu (menu: NgbDropdown, event: MouseEvent): void {
+        event.preventDefault()
+        event.stopPropagation()
+        this.hideContextMenu()
+        if (this.openGroupMenu && this.openGroupMenu !== menu) this.openGroupMenu.close()
+        menu.open()
+        this.openGroupMenu = menu
+    }
+
     onHostContextMenu (host: ManagedHost, event: MouseEvent): void {
         event.preventDefault()
         event.stopPropagation()
+        this.openGroupMenu?.close()
         if (!this.selectedHostIds.has(host.id)) {
             this.selectOnly(host.id)
         } else {

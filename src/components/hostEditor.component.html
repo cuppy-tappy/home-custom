@@ -64,10 +64,10 @@
       <ng-container *ngIf="credentials.authType === 'privateKey'">
         <div class="col-12">
           <label class="form-label">Private Key File</label>
-          <input class="form-control" type="file" name="privateKeyFile" (change)="onPrivateKeyFileChange($event)" [disabled]="!vaultEnabled" *ngIf="!credentials.privateKey"><input class="form-control" type="text" value="Key loaded" readonly *ngIf="credentials.privateKey"><small class="text-secondary mt-1 d-block" *ngIf="credentials.privateKey"><i class="fas fa-check-circle text-success me-1"></i>Key loaded</small>
+          <input class="form-control" type="file" name="privateKeyFile" (change)="onPrivateKeyFileChange($event)" [disabled]="!vaultEnabled" *ngIf="!credentials.privateKey"><input class="form-control" type="text" value="Key loaded" readonly *ngIf="credentials.privateKey"><small style="color: color-mix(in srgb, var(--bs-body-color) 70%, transparent)" class="mt-1 d-block" *ngIf="credentials.privateKey"><i class="fas fa-check-circle text-success me-1"></i>Key loaded</small>
         </div>
         <div class="col-12">
-          <label class="form-label">Passphrase</label><small class="text-secondary ms-2">(optional)</small>
+          <label class="form-label">Passphrase</label><small style="color: color-mix(in srgb, var(--bs-body-color) 70%, transparent)" class="ms-2">(optional)</small>
           <div class="input-group">
             <input class="form-control" [type]="showPassphrase ? &quot;text&quot; : &quot;password&quot;" [(ngModel)]="credentials.passphrase" name="hostPassphrase" placeholder="Leave empty if key has no passphrase" [disabled]="!vaultEnabled">
             <button class="btn btn-outline-secondary" type="button" (click)="showPassphrase = !showPassphrase" [title]="showPassphrase ? &quot;Hide passphrase&quot; : &quot;Show passphrase&quot;"><i [class]="showPassphrase ? &quot;fas fa-eye-slash&quot; : &quot;fas fa-eye&quot;"></i></button>
@@ -75,7 +75,7 @@
         </div>
       </ng-container>
     </div>
-    <div class="text-secondary small" *ngIf="host.type !== 'ssh'"><i class="fas fa-info-circle me-1"></i>Authentication applies to SSH only.</div>
+    <div style="color: color-mix(in srgb, var(--bs-body-color) 70%, transparent)" class="small" *ngIf="host.type !== 'ssh'"><i class="fas fa-info-circle me-1"></i>Authentication applies to SSH only.</div>
     <hr class="my-3" *ngIf="bulkHosts.length <= 1">
     <div class="row g-3" *ngIf="bulkHosts.length <= 1">
       <div class="col-md-6">
@@ -86,9 +86,9 @@
         </select>
       </div>
       <div class="col-md-6">
-        <label class="form-label">Tags<small class="text-secondary ms-2">(comma separated)</small></label>
+        <label class="form-label">Tags<small style="color: color-mix(in srgb, var(--bs-body-color) 70%, transparent)" class="ms-2">(comma separated)</small></label>
         <input class="form-control" type="text" [(ngModel)]="tagsText" name="hostTags" placeholder="production, linux, web">
-        <small class="text-secondary d-block mt-1" *ngIf="groupTags.length"><i class="fas fa-folder me-1"></i>From group: {{ groupTags.join(', ') }}</small>
+        <small style="color: color-mix(in srgb, var(--bs-body-color) 70%, transparent)" class="d-block mt-1" *ngIf="groupTags.length"><i class="fas fa-folder me-1"></i>From group: {{ groupTags.join(', ') }}</small>
       </div>
       <div class="col-12">
         <label class="form-label">Notes</label>

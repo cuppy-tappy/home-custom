@@ -14,9 +14,9 @@
       <div class="d-flex flex-wrap align-items-center gap-2" role="radiogroup" aria-label="Group color"><button class="btn p-0 d-inline-flex align-items-center justify-content-center" type="button" role="radio" *ngFor="let c of palette" [title]="c.label" [attr.aria-label]="c.label" [attr.aria-checked]="group.color === c.key" (click)="group.color = c.key" style="width:26px;height:26px;border-radius:50%;border:2px solid transparent" [style.background]="c.css" [style.border-color]="group.color === c.key ? 'var(--bs-body-color)' : 'transparent'"><i class="fas fa-check" style="font-size:.7rem;color:var(--bs-body-bg)" *ngIf="group.color === c.key"></i></button><button class="btn btn-sm btn-outline-secondary ms-1" type="button" role="radio" [attr.aria-checked]="!isPaletteColor(group.color)" [class.active]="!isPaletteColor(group.color)" (click)="group.color = ''">No color</button></div>
     </div>
     <div class="mb-3">
-      <label class="form-label">Tags<small class="text-secondary ms-2">(comma separated)</small></label>
+      <label class="form-label">Tags<small style="color: color-mix(in srgb, var(--bs-body-color) 70%, transparent)" class="ms-2">(comma separated)</small></label>
       <input class="form-control" type="text" [(ngModel)]="tagsText" name="groupTags" placeholder="prod, linux">
-      <small class="text-secondary d-block mt-1">Every host in this group gets these tags in search (<code>tag:</code>), on top of its own tags.</small>
+      <small style="color: color-mix(in srgb, var(--bs-body-color) 70%, transparent)" class="d-block mt-1">Every host in this group gets these tags in search (<code>tag:</code>), on top of its own tags.</small>
     </div>
   </form>
 </div>

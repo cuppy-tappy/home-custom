@@ -6,6 +6,18 @@
 
 A home tab for [Tabby](https://tabby.sh) with all your SSH, Telnet and Serial connections in one place: groups with colors, fast search, MultiExec across several servers and jump hosts.
 
+## What's new in 1.4.1
+
+A small update with fixes after 1.4.0.
+
+- **Tag suggestions stay open when you use the mouse** — type `/` and click `tag:` (or `group:`, `user:`, `type:`) in the list: the existing values now stay on screen so you can pick one. Before, the list flashed for a moment and disappeared — only `Tab` / `Enter` worked.
+- **Readable hints in the editors** — the small grey hints in the host and group editors (`(comma separated)`, `From group: …`, `(optional)`, the key and "SSH only" notes) were almost invisible in dark themes. Now they are as readable as the jump host hints.
+- **Right-click on a group** — opens the group menu (Color, Edit, Delete), the same as the ⋮ button. Before, only hosts had a right-click menu.
+- **Menus in Recent are no longer cut off** — the ⋮ menu of a host in the collapsed Recent row was clipped by the row; now it opens in full.
+- **New demo** — the video and screenshots below show tags on cards, search suggestions and a jump host chain: adding a second hop and swapping the order.
+
+Updating from 1.3.x or earlier? Read the 1.4.0 notes below first.
+
 ## What's new in 1.4.0
 
 > [!WARNING]
@@ -61,7 +73,7 @@ cd %APPDATA%\tabby\plugins && npm install tabby-home-custom
 
 | Feature | What it does |
 |---|---|
-| **Groups** | Folders for hosts: click a group to open it, `Backspace` or the mouse back button goes back |
+| **Groups** | Folders for hosts: click a group to open it, `Backspace` or the mouse back button goes back; right-click or ⋮ for Color, Edit, Delete |
 | **Tags** | Comma-separated tags on hosts and groups (`prod, web`); a host also gets the tags of its group. Shown on cards and in lists (group tags with a dashed outline); find them with `tag:` |
 | **Group colors** | 8 palette colors (Blue, Teal, Red, Amber, Purple, Pink, Green, Gray): a colored folder and stripe on the group, a matching dot on its hosts in Recent, search and MultiExec |
 | **Move to** | **⋮ → Move to** moves a host — or every selected host — to another group or out of any group |
