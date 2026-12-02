@@ -55,6 +55,24 @@ export function resolveJumpStep (owner: Pick<ManagedHost, 'id' | 'jumpHost'>, ho
 }
 
 /**
+ * The jump hosts of `host` in connection order (the first one is connected to first), as `user@host:port`.
+ * Same rules as connecting; stops where the chain breaks (not picked, not found, loop, empty address).
+ */
+export function describeJumpHops (host: ManagedHost, hosts: ManagedHost[]): string[] {
+    const hops: string[] = []
+    const visited = new Set<string>([host.id])
+    const label = (h: ManagedHost) => `${h.username ? `${h.username}@` : ''}${h.host}${h.port && Number(h.port) !== 22 ? `:${h.port}` : ''}`
+    const collect = (h: ManagedHost): void => {
+        const step = resolveJumpStep(h, hosts, visited)
+        if (step?.kind !== 'hop' || !step.node.host) return
+        collect(step.node)
+        hops.push(label(step.node))
+    }
+    collect(host)
+    return hops
+}
+
+/**
  * `ssh …` command for the host, with `-J hop1,hop2` for jump hosts. Returns null when a value
  * would do more than intended once pasted into a terminal (see below). Never includes credentials.
  */

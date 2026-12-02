@@ -1,6 +1,6 @@
 {
   "name": "tabby-home-custom",
-  "version": "1.4.1",
+  "version": "1.5.0",
   "description": "Home tab for Tabby: SSH, Telnet and Serial connections with groups, tags, search, MultiExec and jump host chains. Extended fork of tabby-home. Screenshots and docs: github.com/cuppy-tappy/home-custom",
   "keywords": [
     "tabby-plugin"

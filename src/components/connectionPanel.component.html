@@ -109,7 +109,7 @@
         </div>
         <!-- Grid-->
         <div class="connection-group" *ngIf="viewMode !== 'list'">
-          <div class="card" *ngFor="let group of visibleGroups" [style.box-shadow]="getGroupColor(group) ? 'inset 3px 0 0 ' + getGroupColor(group) : null" [class.drag-over]="dragOverGroupId === group.id" (dragover)="onDragOverGroup($event, group.id)" (dragleave)="onDragLeave()" (drop)="onDropOnGroup(group)" (click)="openGroup(group)" (contextmenu)="onGroupContextMenu(groupMenu, $event)">
+          <div class="card" *ngFor="let group of visibleGroups" [style.box-shadow]="getGroupColor(group) ? 'inset 3px 0 0 ' + getGroupColor(group) : null" [style.--card-glow]="getGroupColor(group)" [class.card--colored]="!!getGroupColor(group)" [class.drag-over]="dragOverGroupId === group.id" (dragover)="onDragOverGroup($event, group.id)" (dragleave)="onDragLeave()" (drop)="onDropOnGroup(group)" (click)="openGroup(group)" (contextmenu)="onGroupContextMenu(groupMenu, $event)">
             <div class="card-body">
               <div class="card-top"><span class="icon" [style.color]="getGroupColor(group)"><i class="fas fa-folder"></i></span>
                 <h6 [title]="group.name">{{ group.name }}</h6>

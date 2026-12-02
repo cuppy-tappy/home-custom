@@ -6,44 +6,31 @@
 
 A home tab for [Tabby](https://tabby.sh) with all your SSH, Telnet and Serial connections in one place: groups with colors, fast search, MultiExec across several servers and jump hosts.
 
-## What's new in 1.4.1
-
-A small update with fixes after 1.4.0.
-
-- **Tag suggestions stay open when you use the mouse** — type `/` and click `tag:` (or `group:`, `user:`, `type:`) in the list: the existing values now stay on screen so you can pick one. Before, the list flashed for a moment and disappeared — only `Tab` / `Enter` worked.
-- **Readable hints in the editors** — the small grey hints in the host and group editors (`(comma separated)`, `From group: …`, `(optional)`, the key and "SSH only" notes) were almost invisible in dark themes. Now they are as readable as the jump host hints.
-- **Right-click on a group** — opens the group menu (Color, Edit, Delete), the same as the ⋮ button. Before, only hosts had a right-click menu.
-- **Menus in Recent are no longer cut off** — the ⋮ menu of a host in the collapsed Recent row was clipped by the row; now it opens in full.
-- **New demo** — the video and screenshots below show tags on cards, search suggestions and a jump host chain: adding a second hop and swapping the order.
-
-Updating from 1.3.x or earlier? Read the 1.4.0 notes below first.
-
-## What's new in 1.4.0
-
-> [!WARNING]
-> **Updating from 1.3.x or earlier.** Older versions saved every jump host as a "… (jump)" profile in Tabby's `config.yaml` — a separate copy for each host behind it, and **with the jump host password in plain text** if the password was stored in the Vault.
->
-> - On the first start, 1.4.0 removes these copies (profile ids starting with `connection-manager:jump:`). Your hosts, groups, Vault credentials and your own Tabby profiles are not touched. A "(jump)" profile that one of your own profiles uses as its jump host is kept.
-> - **Change those jump host passwords** if your `config.yaml` was synced (Config sync), backed up or shared: the old file still contains them.
-> - Older versions also put the host password and key passphrase into the tab data Tabby keeps for "restore tabs on start" (plain local storage). On the first start 1.4.0 moves them into Tabby's own encrypted SSH password storage and removes them from there.
-> - Tabs restored from the previous session keep working, everything else carries over as is — no action needed.
-
-- **No more "(jump)" profiles in config.yaml** — jump host profiles now live in memory only, one per jump host, grouped under "Tabby Home · jump hosts" in Settings → Profiles and hidden from the profile selector. They are never written to `config.yaml`, the Config file editor or Config sync.
-- **Passwords stay in the Vault** — passwords and key passphrases are no longer put into the tab profile (which Tabby keeps in plain local storage to restore tabs). They go to Tabby's own SSH password storage in the Vault, so restored and duplicated tabs log in without asking. **Key passphrases now actually work** — before, Tabby ignored the saved passphrase and asked for it every time.
-- **Compact view** — a third view mode next to Grid and List: smaller cards, more hosts on one screen, long names wrap instead of being cut off. The chosen view is saved and restored after a restart. Thanks to [@bumfuzzleme](https://github.com/bumfuzzleme) ([#2](https://github.com/cuppy-tappy/home-custom/pull/2)).
-- **Tab hotkeys in the search box** — the search box is focused when Home opens, and Tabby's tab hotkeys now work while you type in it ([#2](https://github.com/cuppy-tappy/home-custom/pull/2)).
-- **Tags are back** — the host editor has the **Tags** field again, so `tag:` search works for hosts you create or edit. Tags saved as a plain string in older configs are recognized too.
-- **Group tags** — give a group tags (e.g. `prod`) and every host in it gets them in search, on top of its own tags. The host editor shows which tags come from the group.
-- **Several jump hosts** — **Connection Type → Via Jump Host** now has a list: **+ Add jump host**, reorder with the arrows, remove with ×. Each hop is a host from your list or entered manually (with its own login). Below the list you see the whole path, e.g. `You → ops@edge → admin@bastion:2200 → deploy@app-01`, exactly as the plugin connects; loops are flagged.
-- **Tags are visible** — tags are shown on host and group cards, in the list view and in search results; tags that come from the group have a dashed outline and a folder icon, the tag you search for is highlighted.
-- **Smarter search suggestions** — type `/` and keep typing to filter commands (`/ta` → `tag:`, `Tab` inserts it). After `tag:`, `group:`, `user:` or `type:` you get the existing values with host counts.
-- **Keyboard shortcuts fixed** — `Esc`, `Ctrl/Cmd + A`, `Enter`, `Delete` and `Backspace` now work after clicking a card or empty space, not only while something inside the panel has focus.
-- **Safer import** — re-importing a backup no longer duplicates hosts and groups (identical ones are skipped and reported), jump host links survive the import, and a broken file changes nothing.
-- **Open source build** — the plugin is now built from the TypeScript sources in `src/`, so fixes and pull requests are made in readable code instead of the bundled `dist/index.js`.
+- **All connections in one tab** — SSH, Telnet and Serial hosts in groups with colors and tags; Grid, Compact or List view.
+- **Find anything fast** — type a name or `tag:prod`, `group:`, `user:`, `type:`; suggestions show what exists.
+- **Jump host chains** — any number of hops, the full path in the editor and a ready `ssh -J` command.
+- **MultiExec** — type once, run on several servers at the same time.
+- **Passwords stay encrypted** — in Tabby's Vault, never in `config.yaml`.
 
 ## Demo
 
 [![Tabby Home Custom demo — click to watch the full-quality video](https://raw.githubusercontent.com/cuppy-tappy/home-custom/main/docs/home-custom-demo-en.gif)](https://github.com/cuppy-tappy/home-custom/blob/main/docs/home-custom-demo-en.mp4)
+
+## What's new in 1.5.0
+
+Connections through jump hosts are more reliable, passwords stay in sync with Tabby, and the home tab got a fresh look.
+
+- **No more frozen tabs** — every tab now opens its own SSH connection, like `ssh` or MobaXterm. Before, tabs to the same host (and all hosts behind one jump host) shared one connection: if it stalled, every tab on it froze, new tabs stayed empty with a red dot, and only restarting Tabby helped.
+- **Connection timeout** — a host or jump host that does not answer now ends with a clear **Connection timeout** error instead of an empty tab, and **Reconnect** works without restarting Tabby.
+- **The path is shown while connecting** — a tab that goes through jump hosts starts with `Tabby Home  Jump path: You → ops@bastion → deploy@app-01`, so you can see which hop it stopped at.
+- **Passwords saved in Tabby are kept** — a password you type in Tabby's own prompt with **Save password** is no longer overwritten by the plugin; after a successful login it is also copied into the host's settings in Tabby Home. Saving a host in the editor updates Tabby's copy. The passwords of a jump host chain are written to the Vault in one go, so one of them no longer gets lost.
+- **See the password Tabby keeps** — with **Auth type: None** the host editor shows whether Tabby already has a saved password for this login (it is used when you connect), with a **Forget** button.
+- **Tabs in group colors** — a host from a colored group opens in a tab with a bar in the group color, on inactive tabs too, so you see at a glance which group each open tab belongs to.
+- **Fresh look** — cards have a soft gradient and glow on hover; groups glow in their own color; the editor dialogs glow softly as well.
+
+Good to know: every tab is now a separate login, so a server that limits logins per user counts each tab.
+
+Updating from 1.3.x or earlier? Read the [1.4.0 release notes](https://github.com/cuppy-tappy/home-custom/releases/tag/v1.4.0) first. Earlier versions: [all releases](https://github.com/cuppy-tappy/home-custom/releases).
 
 ## Installation
 
@@ -65,6 +52,8 @@ cd %APPDATA%\tabby\plugins && npm install tabby-home-custom
 
 </details>
 
+**Moving from MobaXterm, Xshell, Termius or another client?** See the [migration guide](https://github.com/cuppy-tappy/home-custom/blob/main/MIGRATION.md) — your sessions can be converted to an import file without sending your real addresses anywhere.
+
 ## Features
 
 ### Organize
@@ -75,7 +64,7 @@ cd %APPDATA%\tabby\plugins && npm install tabby-home-custom
 |---|---|
 | **Groups** | Folders for hosts: click a group to open it, `Backspace` or the mouse back button goes back; right-click or ⋮ for Color, Edit, Delete |
 | **Tags** | Comma-separated tags on hosts and groups (`prod, web`); a host also gets the tags of its group. Shown on cards and in lists (group tags with a dashed outline); find them with `tag:` |
-| **Group colors** | 8 palette colors (Blue, Teal, Red, Amber, Purple, Pink, Green, Gray): a colored folder and stripe on the group, a matching dot on its hosts in Recent, search and MultiExec |
+| **Group colors** | 8 palette colors (Blue, Teal, Red, Amber, Purple, Pink, Green, Gray): a colored folder, stripe and glow on the group, a matching dot on its hosts in Recent, search and MultiExec, and a bar in that color on the tabs of its hosts |
 | **Move to** | **⋮ → Move to** moves a host — or every selected host — to another group or out of any group |
 | **Drag & drop** | Reorder hosts, drop them into a group or into an open MultiExec tab |
 | **Grid / Compact / List** | Three view modes; Compact fits more hosts on screen and wraps long names. The choice is remembered |
@@ -123,10 +112,11 @@ Checked boxes, highlighted cards and the hosts sent to MultiExec are always the 
 | Feature | What it does |
 |---|---|
 | **Connection status** | One click pings every host: `online` / `offline` / `checking` |
-| **Jump host** | **Connection Type → Via Jump Host** → **+ Add jump host** for every hop, in connection order (↑ ↓ to reorder). A hop is a host from the list or entered manually; the full path is shown below |
+| **Jump host** | **Connection Type → Via Jump Host** → **+ Add jump host** for every hop, in connection order (↑ ↓ to reorder). A hop is a host from the list or entered manually; the full path is shown below and at the top of the tab while it connects |
 | **Copy SSH command** | A ready command, with `-J 'hop1,hop2'` for jump hosts; credentials are never included |
-| **Vault** | Password, private key path and passphrase are stored encrypted in Tabby's vault; at connect time they are handed to Tabby's own SSH password storage, never written in plain text |
+| **Vault** | Password, private key path and passphrase are stored encrypted in Tabby's vault; at connect time they are handed to Tabby's own SSH password storage, never written in plain text. With Auth type None the editor shows whether Tabby itself has a saved password for the login |
 | **Bulk edit** | Select several hosts → **Edit** to change the username and/or password on all of them |
+| **Own connection per tab** | Every tab connects on its own (20 s timeout), so one stalled connection does not freeze the others |
 | **One Home tab** | The toolbar button and the hotkey focus the existing tab; no empty tabs after a restart |
 
 ```bash
@@ -157,6 +147,8 @@ npm ci
 npm run build   # writes dist/index.js and dist/index.js.map
 npm test        # unit tests: search, jump host chains, Copy SSH command, import
 ```
+
+Want to change something? Read [AGENTS.md](https://github.com/cuppy-tappy/home-custom/blob/main/AGENTS.md) first: project structure, rules, which files a pull request may change and how to try a build without touching your own Tabby.
 
 ## License
 

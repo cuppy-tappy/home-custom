@@ -102,3 +102,49 @@
   font-weight: 400;
   color: color-mix(in srgb, var(--bs-body-color) 70%, transparent);
 }
+
+// Close button of the editor dialogs: an icon in the theme's text color. Bootstrap's .btn-close is a
+// black image that Tabby does not recolor, so it was invisible in dark themes.
+.modal-close {
+  margin-left: auto;
+  padding: 4px 8px;
+  line-height: 1;
+  font-size: 1.15rem;
+  color: color-mix(in srgb, var(--bs-body-color) 80%, transparent);
+  background: transparent;
+  border: 1px solid transparent;
+}
+
+.modal-close:hover, .modal-close:focus-visible {
+  color: var(--bs-body-color);
+  background: color-mix(in srgb, var(--bs-body-color) 10%, transparent);
+}
+
+// Inputs and selects: a visible border and background in every theme (in light themes Tabby's own
+// form controls have neither, so the fields blended into the dialog)
+.form-control, .form-select {
+  border: 1px solid color-mix(in srgb, var(--bs-body-color) 28%, transparent);
+  background-color: color-mix(in srgb, var(--bs-body-color) 4%, var(--bs-body-bg));
+  color: var(--bs-body-color);
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--bs-primary);
+  box-shadow: 0 0 0 0.2rem rgba(var(--bs-primary-rgb), 0.15);
+}
+
+.form-control::placeholder {
+  color: color-mix(in srgb, var(--bs-body-color) 55%, transparent);
+}
+
+.form-control:disabled, .form-control[readonly] {
+  background-color: color-mix(in srgb, var(--bs-body-color) 8%, var(--bs-body-bg));
+}
+
+// Soft glow around the dialog in the accent color (the group editor uses the picked group color)
+:host {
+  display: block;
+  border-radius: var(--bs-modal-border-radius, 0.5rem);
+  box-shadow: 0 0 48px -10px color-mix(in srgb, var(--dialog-glow, var(--bs-primary)) 45%, transparent), 0 24px 60px -28px color-mix(in srgb, var(--dialog-glow, var(--bs-primary)) 60%, transparent);
+  transition: box-shadow 0.25s ease;
+}

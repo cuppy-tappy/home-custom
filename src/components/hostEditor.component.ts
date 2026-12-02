@@ -40,6 +40,9 @@ export class HostEditorComponent implements OnInit {
     vaultEnabled = false
     showPassword = false
     showPassphrase = false
+    /** Password Tabby itself has saved for this login (used when Auth type is None), see refreshTabbyPassword */
+    tabbyPassword: 'host' | 'default' | null | undefined = undefined
+    private tabbyPasswordTimer: any = null
     bulkUsernameMixed = false
     jumpHostCandidates: ManagedHost[] = []
     /** All hosts, to follow jump hosts that have their own jump host */
@@ -80,6 +83,33 @@ export class HostEditorComponent implements OnInit {
         }
         this.jumpHops = this.hopsFromConfig(this.host.jumpHost, this.credentials.jumpHost)
         if (!this.jumpHops.length) this.jumpHops = [this.newHop()]
+        this.refreshTabbyPassword()
+    }
+
+    /** user@host:port as Tabby keys saved passwords */
+    get tabbyLoginLabel (): string {
+        return `${this.host.username}@${this.host.host}:${this.host.port ?? 22}`
+    }
+
+    /** Looks up (again, after the address / port / user changed) whether Tabby has a saved password */
+    refreshTabbyPassword (): void {
+        clearTimeout(this.tabbyPasswordTimer)
+        this.tabbyPasswordTimer = setTimeout(async () => {
+            if (this.host.type !== 'ssh' || !this.vaultEnabled || this.bulkHosts.length > 1) {
+                this.tabbyPassword = null
+                return
+            }
+            try {
+                this.tabbyPassword = await this.manager.getTabbyPasswordState({ host: this.host.host, port: this.host.port ?? 22, user: this.host.username })
+            } catch {
+                this.tabbyPassword = null
+            }
+        }, 300)
+    }
+
+    async forgetTabbyPassword (): Promise<void> {
+        await this.manager.forgetTabbyPassword({ host: this.host.host, port: this.host.port ?? 22, user: this.host.username })
+        this.refreshTabbyPassword()
     }
 
     // ─── Jump hosts ────────────────────────────────────────────────────────────

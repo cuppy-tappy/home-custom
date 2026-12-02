@@ -60,3 +60,21 @@ test('broken files throw before anything is planned', () => {
     const empty = planImport('{}', [], [], ids())
     assert.equal(empty.hostsAdded + empty.groupsAdded, 0)
 })
+
+test('the import format example in both migration guides imports as described', () => {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const fs = require('fs'), path = require('path')
+    for (const readme of ['MIGRATION.md', 'MIGRATION.ru.md']) {
+        const text: string = fs.readFileSync(path.join(__dirname, '..', '..', readme), 'utf8')
+        const m = /<!-- import-example[^>]*-->\s*```json\n([\s\S]*?)```/.exec(text)
+        assert.ok(m, `${readme}: import example not found`)
+        const plan = planImport(m![1], [], [], ids())
+        assert.equal(plan.groupsAdded, 1, readme)
+        assert.equal(plan.hostsAdded, 4, readme)
+        const bastion = plan.hosts.find(h => h.name === 'bastion')!
+        const app = plan.hosts.find(h => h.name === 'app-01')!
+        assert.equal(app.groupId, plan.groups[0].id, `${readme}: host is in the imported group`)
+        assert.equal(app.jumpHost?.hostId, bastion.id, `${readme}: jump host link follows the new id`)
+        assert.deepEqual(plan.hosts.map(h => h.type).sort(), ['serial', 'ssh', 'ssh', 'telnet'])
+    }
+})

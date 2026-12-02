@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import * as assert from 'node:assert/strict'
 import { ManagedHost } from '../src/api'
-import { buildSshCommand, resolveJumpStep } from '../src/jumpChain'
+import { buildSshCommand, describeJumpHops, resolveJumpStep } from '../src/jumpChain'
 
 const ssh = (id: string, extra: Partial<ManagedHost> = {}): ManagedHost => ({ id, name: id, type: 'ssh', host: `${id}.example.com`, username: 'admin', ...extra })
 
@@ -98,4 +98,14 @@ test('resolveJumpStep: unselected and missing', () => {
     assert.deepEqual(resolveJumpStep({ id: 'a', jumpHost: { enabled: true, mode: 'existing' } }, [], new Set()), { kind: 'unselected' })
     assert.deepEqual(resolveJumpStep({ id: 'a', jumpHost: { enabled: true, mode: 'existing', hostId: 'z' } }, [], new Set()), { kind: 'missing', hostId: 'z' })
     assert.equal(resolveJumpStep({ id: 'a' }, [], new Set()), null)
+})
+
+test('describeJumpHops: hops in connection order, chain stops where it breaks', () => {
+    const edge = ssh('edge', { username: 'ops' })
+    const bastion = ssh('bastion', { port: 2200, jumpHost: { enabled: true, mode: 'existing', hostId: 'edge' } })
+    const app = ssh('app', { jumpHost: { enabled: true, mode: 'existing', hostId: 'bastion' } })
+    assert.deepEqual(describeJumpHops(app, [edge, bastion, app]), ['ops@edge.example.com', 'admin@bastion.example.com:2200'])
+    assert.deepEqual(describeJumpHops(ssh('plain'), []), [])
+    const missing = ssh('m', { jumpHost: { enabled: true, mode: 'existing', hostId: 'gone' } })
+    assert.deepEqual(describeJumpHops(missing, [missing]), [])
 })

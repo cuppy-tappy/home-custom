@@ -1,7 +1,7 @@
 
 <div class="modal-header">
   <h5 class="modal-title"><i class="fas fa-server me-2"></i>{{ bulkHosts.length > 1 ? 'Edit Credentials' : (editMode ? 'Edit Host' : 'Add New Host') }}</h5>
-  <button class="btn-close" (click)="cancel()"></button>
+  <button class="btn modal-close" type="button" title="Close" aria-label="Close" (click)="cancel()"><i class="fas fa-times"></i></button>
 </div>
 <div class="modal-body">
   <div class="alert alert-warning" *ngIf="!vaultEnabled"><i class="fas fa-exclamation-triangle me-2"></i>Vault is not enabled, so passwords and private keys will not be saved.
@@ -29,15 +29,15 @@
       </div>
       <div class="col-md-5">
         <label class="form-label">{{ hostLabel }} *</label>
-        <input class="form-control" type="text" [(ngModel)]="host.host" name="hostAddr" [placeholder]="host.type === 'serial' ? 'COM3 or /dev/ttyUSB0' : '192.168.1.1'" required>
+        <input class="form-control" type="text" [(ngModel)]="host.host" (ngModelChange)="refreshTabbyPassword()" name="hostAddr" [placeholder]="host.type === 'serial' ? 'COM3 or /dev/ttyUSB0' : '192.168.1.1'" required>
       </div>
       <div class="col-md-3">
         <label class="form-label">{{ portLabel }}</label>
-        <input class="form-control" type="number" [(ngModel)]="host.port" name="hostPort" min="1">
+        <input class="form-control" type="number" [(ngModel)]="host.port" (ngModelChange)="refreshTabbyPassword()" name="hostPort" min="1">
       </div>
       <div class="col-12">
         <label class="form-label">Username</label>
-        <input class="form-control" type="text" [(ngModel)]="host.username" name="hostUser" [placeholder]="usernamePlaceholder">
+        <input class="form-control" type="text" [(ngModel)]="host.username" (ngModelChange)="refreshTabbyPassword()" name="hostUser" [placeholder]="usernamePlaceholder">
       </div>
     </div>
     <hr class="my-3" *ngIf="host.type === 'ssh' && bulkHosts.length <= 1">
@@ -53,6 +53,11 @@
           <option value="privateKey">Private Key</option>
           <option value="agent">Agent</option>
         </select>
+        <ng-container *ngIf="credentials.authType === 'none' && bulkHosts.length <= 1 && vaultEnabled && host.host && host.username">
+          <small class="d-block mt-1" style="color: color-mix(in srgb, var(--bs-body-color) 70%, transparent)" *ngIf="tabbyPassword === 'host'"><i class="fas fa-check-circle text-success me-1"></i>Tabby has a saved password for {{ tabbyLoginLabel }} (Tabby's own password storage in the Vault) — Tabby uses it when you connect.<button class="btn btn-link btn-sm p-0 ms-2 align-baseline text-danger" type="button" title="Delete the password Tabby saved for this login" (click)="forgetTabbyPassword()">Forget</button></small>
+          <small class="d-block mt-1" style="color: color-mix(in srgb, var(--bs-body-color) 70%, transparent)" *ngIf="tabbyPassword === 'default'"><i class="fas fa-check-circle text-success me-1"></i>Tabby has a default password for user "{{ host.username }}" (Vault) — it is used when you connect.</small>
+          <small class="d-block mt-1" style="color: color-mix(in srgb, var(--bs-body-color) 70%, transparent)" *ngIf="tabbyPassword === null"><i class="fas fa-info-circle me-1"></i>No password saved in Tabby for {{ tabbyLoginLabel }}: Tabby asks when you connect. Tick "Save password" there to keep it.</small>
+        </ng-container>
       </div>
       <div class="col-12" *ngIf="credentials.authType === 'password'">
         <label class="form-label">Password</label>

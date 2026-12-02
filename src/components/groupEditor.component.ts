@@ -1,38 +1,31 @@
-import { Component, OnInit } from '@angular/core'
+import { Component, HostBinding, OnInit } from '@angular/core'
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap'
 import { ConnectionManagerService } from '../services/connectionManager.service'
 import { HostGroup, normalizeTags } from '../api'
 
-export interface CmGroupPaletteColor {
-    key: string
-    label: string
-    base: string
-    css?: string
-}
-
-// Палитра цветов групп: в group.color хранится ключ палитры; оттенок подстраивается
-// под тему смешиванием с цветом текста темы. Пустое / неизвестное значение = без цвета.
-export const CM_GROUP_PALETTE: CmGroupPaletteColor[] = [
-    { key: 'blue', label: 'Blue', base: '#3b82f6' },
-    { key: 'teal', label: 'Teal', base: '#0d9488' },
-    { key: 'red', label: 'Red', base: '#ef4444' },
-    { key: 'amber', label: 'Amber', base: '#d97706' },
-    { key: 'purple', label: 'Purple', base: '#a855f7' },
-    { key: 'pink', label: 'Pink', base: '#ec4899' },
-    { key: 'green', label: 'Green', base: '#16a34a' },
-    { key: 'gray', label: 'Gray', base: '#8b93a1' },
-].map(c => Object.assign(c, { css: `color-mix(in srgb, ${c.base} 75%, var(--bs-body-color))` }))
-
-export function cmGroupColor (key: string | null | undefined): string | null {
-    const c = CM_GROUP_PALETTE.find(p => p.key === key)
-    return c ? c.css : null
-}
+// the palette moved to ../groupColors (the service needs it too); re-exported so imports stay the same
+import { CM_GROUP_PALETTE, cmGroupColor } from '../groupColors'
+export { CM_GROUP_PALETTE, CmGroupPaletteColor, cmGroupColor } from '../groupColors'
 
 @Component({
     selector: 'group-editor',
     template: require('./groupEditor.component.html'),
+    // the same close button as the host editor (see .modal-close in hostEditor.component.scss)
+    styles: [`
+        .modal-close { margin-left: auto; padding: 4px 8px; line-height: 1; font-size: 1.15rem; color: color-mix(in srgb, var(--bs-body-color) 80%, transparent); background: transparent; border: 1px solid transparent; }
+        .modal-close:hover, .modal-close:focus-visible { color: var(--bs-body-color); background: color-mix(in srgb, var(--bs-body-color) 10%, transparent); }
+        .form-control, .form-select { border: 1px solid color-mix(in srgb, var(--bs-body-color) 28%, transparent); background-color: color-mix(in srgb, var(--bs-body-color) 4%, var(--bs-body-bg)); color: var(--bs-body-color); }
+        .form-control:focus, .form-select:focus { border-color: var(--bs-primary); box-shadow: 0 0 0 0.2rem rgba(var(--bs-primary-rgb), 0.15); }
+        .form-control::placeholder { color: color-mix(in srgb, var(--bs-body-color) 55%, transparent); }
+        :host { display: block; border-radius: var(--bs-modal-border-radius, 0.5rem); box-shadow: 0 0 48px -10px color-mix(in srgb, var(--dialog-glow, var(--bs-primary)) 45%, transparent), 0 24px 60px -28px color-mix(in srgb, var(--dialog-glow, var(--bs-primary)) 60%, transparent); transition: box-shadow 0.25s ease; }
+    `],
 })
 export class GroupEditorComponent implements OnInit {
+    /** The dialog glows in the picked group color (accent color when none) */
+    @HostBinding('style.--dialog-glow') get dialogGlow (): string | null {
+        return cmGroupColor(this.group.color)
+    }
+
     editMode = false
     group: Partial<HostGroup> = {
         name: '',

@@ -2,14 +2,28 @@ import { Injectable, Inject, Injector } from '@angular/core'
 import { ConfigService, ProfilesService, ProfileProvider, Profile, PartialProfile, VaultService, AppService, TabsService, SplitTabComponent, BaseTabComponent } from 'tabby-core'
 import { v4 as uuidv4 } from 'uuid'
 import { HostGroup, ManagedHost, HostCredentials } from '../api'
-import { resolveJumpStep } from '../jumpChain'
+import { describeJumpHops, resolveJumpStep } from '../jumpChain'
 import { planImport } from '../importMerge'
+import { cmGroupColorHex } from '../groupColors'
+import { mergeSshSecrets, passwordsSavedInTabby, sshPasswordKey, SSH_PASSWORD_SECRET, SSH_PASSPHRASE_SECRET, tabbyPasswordState, WantedSshSecret, withoutSshPassword } from '../sshSecrets'
 
 declare const __non_webpack_require__: NodeRequire
 
 const VAULT_TYPE = 'connection-manager:credentials'
 const JUMP_PROFILE_PREFIX = 'connection-manager:jump:'
 const JUMP_PROFILE_GROUP = 'Tabby Home · jump hosts'
+/** A host or jump host that does not answer fails with an error instead of an empty tab */
+const CONNECT_TIMEOUT_MS = 20000
+
+/** SSH login secrets of one hop, collected while a profile is built and written to the Vault at once */
+interface SshSecretSource {
+    options: Record<string, any>
+    creds: { password?: string, privateKey?: string, passphrase?: string }
+    /** the credentials come from the host's own settings (not from another host of the list) */
+    own: boolean
+    /** the plugin's credentials object these came from (from the credentials cache), to sync a changed password back */
+    ref?: HostCredentials
+}
 
 @Injectable({ providedIn: 'root' })
 export class ConnectionManagerService {
@@ -19,6 +33,13 @@ export class ConnectionManagerService {
     private cacheReady = false
     /** ids of the jump profiles this plugin keeps in memory only (never written to config.yaml) */
     private readonly runtimeJumpProfileIds = new Set<string>()
+    /**
+     * Vault writes of this plugin, one after another. Every Vault write is "decrypt all → change →
+     * encrypt all", so two writes at once lose one of the changes.
+     */
+    private vaultQueue: Promise<unknown> = Promise.resolve()
+    /** logins of the chain of each profile built for a tab (see watchTab) */
+    private readonly profileSecrets = new WeakMap<object, SshSecretSource[]>()
 
     constructor (
         private config: ConfigService,
@@ -247,12 +268,30 @@ export class ConnectionManagerService {
     async saveCredentials (hostId: string, creds: HostCredentials): Promise<void> {
         if (!this.vault.isEnabled()) return
         await this.ensureCache()
-        await this.vault.addSecret({
+        await this.withVaultLock(() => this.vault.addSecret({
             type: VAULT_TYPE,
             key: { hostId },
             value: JSON.stringify(creds),
-        })
+        }))
         this.credentialsCache.set(hostId, creds)
+        // saved in the editor: this host's own password / passphrase replace the ones in Tabby's SSH storage
+        const host = this.getHosts().find(h => h.id === hostId)
+        if (host?.type === 'ssh') {
+            try {
+                const secrets: SshSecretSource[] = []
+                await this.buildProfileOptions(host, creds, new Set<string>([host.id]), true, creds, secrets)
+                await this.writeSshSecrets(secrets, true)
+            } catch (e) {
+                console.error('[ConnectionManager] Could not update SSH credentials in the vault', e)
+            }
+        }
+    }
+
+    /** Runs a Vault write after the previous ones of this plugin */
+    private withVaultLock<T> (fn: () => Promise<T>): Promise<T> {
+        const run = this.vaultQueue.then(fn, fn)
+        this.vaultQueue = run.catch(() => null)
+        return run
     }
 
     async getCredentials (hostId: string): Promise<HostCredentials | null> {
@@ -263,7 +302,7 @@ export class ConnectionManagerService {
 
     async deleteCredentials (hostId: string): Promise<void> {
         if (!this.vault.isEnabled()) return
-        await this.vault.removeSecret(VAULT_TYPE, { hostId })
+        await this.withVaultLock(() => this.vault.removeSecret(VAULT_TYPE, { hostId }))
         this.credentialsCache.delete(hostId)
     }
 
@@ -275,6 +314,7 @@ export class ConnectionManagerService {
         const params = await this.profilesService.newTabParametersForProfile(profile)
         if (!params) return null
         const tab = this.tabsService.create(params)
+        this.watchTab(host, tab, profile)
         this.app.addTabRaw(tab)
         this.app.selectTab(tab)
         this.updateHost(host.id, { lastConnected: Date.now() })
@@ -300,6 +340,7 @@ export class ConnectionManagerService {
             const params = await this.profilesService.newTabParametersForProfile(profile)
             if (!params) continue
             const tab = this.tabsService.create(params)
+            this.watchTab(host, tab, profile)
             this.updateHost(host.id, { lastConnected: Date.now() })
             await splitTab.addTab(tab, prevTab, 'r')
             this.trackTab(host.id, tab)
@@ -336,6 +377,7 @@ export class ConnectionManagerService {
         const params = await this.profilesService.newTabParametersForProfile(profile)
         if (!params) return null
         const tab = this.tabsService.create(params)
+        this.watchTab(host, tab, profile)
         this.updateHost(host.id, { lastConnected: Date.now() })
         this.trackTab(host.id, tab)
         return tab
@@ -364,13 +406,97 @@ export class ConnectionManagerService {
         }
 
         const credentials = await this.getCredentials(host.id)
-        return {
+        // the logins of the whole chain go to Tabby's SSH storage in one Vault write, before the tab starts
+        const secrets: SshSecretSource[] = []
+        const options = await this.buildProfileOptions(host, credentials, undefined, true, credentials, secrets)
+        await this.writeSshSecrets(secrets, false)
+        if (host.type === 'ssh') {
+            // Every tab gets its own SSH connection (like MobaXterm / `ssh`): with Tabby's shared one a
+            // second tab to the same host waited on a stalled connection with an empty window
+            options.reuseSession = false
+            options.readyTimeout = CONNECT_TIMEOUT_MS
+        }
+        const profile: PartialProfile<Profile> = {
             id: `connection-manager:temp:${host.id}`,
             type: host.type,
             name: host.name,
             group: '',
-            options: await this.buildProfileOptions(host, credentials),
+            options,
         }
+        // the tab gets the color of the host's group: Tabby draws it as a bar under the tab title,
+        // on inactive tabs too, so it is easy to see which group each open tab belongs to
+        const groupColor = cmGroupColorHex(this.getGroups().find(g => g.id === host.groupId)?.color)
+        if (groupColor) profile.color = groupColor
+        this.profileSecrets.set(profile, secrets)
+        return profile
+    }
+
+    /**
+     * For a tab of a plugin host: shows the jump host path while connecting (Tabby itself only prints
+     * "Connecting to …" for each hop), and after a successful login takes over passwords the user typed
+     * and saved in Tabby's own prompt, so the plugin and Tabby keep the same password.
+     */
+    private watchTab (host: ManagedHost, tab: BaseTabComponent, profile: PartialProfile<Profile>): void {
+        const t = tab as any
+        if (!String(profile.id ?? '').startsWith('connection-manager:temp:')) return
+        try {
+            const hops = host.type === 'ssh' ? describeJumpHops(host, this.getHosts()) : []
+            if (hops.length && t.frontendReady$ && typeof t.write === 'function') {
+                const target = `${host.username ? `${host.username}@` : ''}${host.host}${host.port && Number(host.port) !== 22 ? `:${host.port}` : ''}`
+                const line = `\r\n\x1b[30m\x1b[47m Tabby Home \x1b[0m Jump path: You → ${[...hops, target].join(' → ')}\r\n`
+                const sub = t.frontendReady$.subscribe(() => {
+                    sub?.unsubscribe()
+                    t.write(line).catch(() => null)
+                })
+            }
+            const passwords = (this.profileSecrets.get(profile) ?? []).filter(s => s.ref?.authType === 'password' && s.options.user)
+            if (passwords.length && t.sessionChanged$) {
+                const sub = t.sessionChanged$.subscribe((session: unknown) => {
+                    if (!session) return
+                    sub?.unsubscribe()
+                    // Tabby saves a password typed in its prompt right after the login, without waiting for the write
+                    setTimeout(() => {
+                        this.syncPasswordsFromTabby(passwords).catch(e => console.error('[ConnectionManager] Could not sync passwords', e))
+                    }, 3000)
+                })
+                tab.destroyed$.subscribe(() => sub?.unsubscribe())
+            }
+        } catch (e) {
+            console.error('[ConnectionManager] watchTab', e)
+        }
+    }
+
+    /** After a login: a password saved in Tabby's SSH storage that differs from the plugin's one replaces it */
+    private async syncPasswordsFromTabby (sources: SshSecretSource[]): Promise<void> {
+        if (!this.vault.isEnabled()) return
+        const vault = await this.vault.load()
+        if (!vault) return
+        const updates = passwordsSavedInTabby(vault.secrets, sources.map(s => ({ key: sshPasswordKey(s.options), password: s.ref?.password })))
+        const owners = new Set<string>()
+        updates.forEach((password, i) => {
+            const ref = sources[i].ref
+            if (password == null || !ref) return
+            const owner = this.findCredentialsOwner(ref)
+            if (!owner) return
+            ref.password = password
+            owners.add(owner)
+        })
+        for (const hostId of owners) {
+            const creds = this.credentialsCache.get(hostId)
+            if (!creds) continue
+            await this.withVaultLock(() => this.vault.addSecret({ type: VAULT_TYPE, key: { hostId }, value: JSON.stringify(creds) }))
+            console.info(`[ConnectionManager] Password of ${hostId} updated from Tabby's SSH storage`)
+        }
+    }
+
+    /** Id of the host whose saved credentials contain this object (the host itself or one of its manual hops) */
+    private findCredentialsOwner (ref: HostCredentials): string | null {
+        for (const [hostId, root] of this.credentialsCache) {
+            for (let c: HostCredentials | undefined = root; c; c = c.jumpHost) {
+                if (c === ref) return hostId
+            }
+        }
+        return null
     }
 
     getAvailableProviders (): ProfileProvider<Profile>[] {
@@ -412,26 +538,70 @@ export class ConnectionManagerService {
         }
     }
 
+    /**
+     * Whether Tabby's own SSH password storage (Vault) has a password for this login — Tabby uses it
+     * when the plugin has no password for the host. 'default' — a password saved for this user with no host.
+     */
+    async getTabbyPasswordState (login: { host?: string, port?: number, user?: string }): Promise<'host' | 'default' | null> {
+        if (!login.host || !login.user || !this.vault.isEnabled() || !this.getPasswordStorage()) return null
+        const vault = await this.vault.load()
+        return vault ? tabbyPasswordState(vault.secrets, sshPasswordKey(login)) : null
+    }
+
+    /** Removes the password saved in Tabby's SSH storage for exactly this login */
+    async forgetTabbyPassword (login: { host?: string, port?: number, user?: string }): Promise<void> {
+        if (!login.host || !login.user || !this.vault.isEnabled()) return
+        await this.withVaultLock(async () => {
+            const vault = await this.vault.load()
+            if (!vault) return
+            const left = withoutSshPassword(vault.secrets, sshPasswordKey(login))
+            if (left.length === vault.secrets.length) return
+            vault.secrets = left as typeof vault.secrets
+            await this.vault.save(vault)
+        })
+    }
+
     /** Puts a host's password / key passphrase into Tabby's SSH password storage (Vault) */
     async storeSshSecrets (options: Record<string, any>, creds: { password?: string, privateKey?: string, passphrase?: string } | null): Promise<void> {
-        if (!creds || !this.vault.isEnabled()) return
-        const storage = this.getPasswordStorage()
-        if (!storage) return
+        if (!creds) return
+        await this.writeSshSecrets([{ options, creds, own: true }], true)
+    }
+
+    /**
+     * Writes the logins of a connection chain into Tabby's SSH password storage (where Tabby's SSH
+     * session looks them up by user/host/port and by key hash) in ONE Vault write, after the previous
+     * Vault writes of this plugin. tabby-ssh's own savePassword does not wait for its write, so
+     * calling it for every hop made the writes overlap and lose each other's secrets.
+     * A value already in Tabby's storage (e.g. typed and saved in Tabby's password prompt) is kept,
+     * unless `overwriteOwn` is set — the host has just been saved in the editor.
+     */
+    private async writeSshSecrets (sources: SshSecretSource[], overwriteOwn: boolean): Promise<void> {
+        if (!sources.length || !this.vault.isEnabled() || !this.getPasswordStorage()) return
         try {
-            if (creds.password && options.user) {
-                const profile = { type: 'ssh', options: { host: options.host, port: options.port ?? 22, user: options.user } }
-                if ((await storage.loadPassword(profile)) !== creds.password) {
-                    await storage.savePassword(profile, creds.password)
+            const wanted: WantedSshSecret[] = []
+            for (const { options, creds, own } of sources) {
+                if (creds.password && options.user) {
+                    wanted.push({ type: SSH_PASSWORD_SECRET, key: sshPasswordKey(options), value: creds.password, own })
+                }
+                if (creds.passphrase && creds.privateKey) {
+                    try {
+                        // the same id Tabby uses: sha512 of the key file contents
+                        const contents = (await __non_webpack_require__('fs').promises.readFile(creds.privateKey)).toString()
+                        const hash = __non_webpack_require__('crypto').createHash('sha512').update(contents).digest('hex')
+                        wanted.push({ type: SSH_PASSPHRASE_SECRET, key: { hash }, value: creds.passphrase, own })
+                    } catch (e) {
+                        console.error('[ConnectionManager] Could not read the private key file', e)
+                    }
                 }
             }
-            if (creds.passphrase && creds.privateKey) {
-                // the same id Tabby uses: sha512 of the key file contents
-                const contents = (await __non_webpack_require__('fs').promises.readFile(creds.privateKey)).toString()
-                const hash = __non_webpack_require__('crypto').createHash('sha512').update(contents).digest('hex')
-                if ((await storage.loadPrivateKeyPassword(hash)) !== creds.passphrase) {
-                    await storage.savePrivateKeyPassword(hash, creds.passphrase)
+            if (!wanted.length) return
+            await this.withVaultLock(async () => {
+                const vault = await this.vault.load()
+                if (!vault) return
+                if (mergeSshSecrets(vault.secrets, wanted, overwriteOwn)) {
+                    await this.vault.save(vault)
                 }
-            }
+            })
         } catch (e) {
             console.error('[ConnectionManager] Could not store SSH credentials in the vault', e)
         }
@@ -542,7 +712,7 @@ export class ConnectionManagerService {
         }
     }
 
-    private async resolveJumpHostProfile (host: ManagedHost, creds: HostCredentials | null, visited: Set<string>, useVault = true): Promise<PartialProfile<Profile> | null> {
+    private async resolveJumpHostProfile (host: ManagedHost, creds: HostCredentials | null, visited: Set<string>, useVault = true, secrets: SshSecretSource[] | null = null, own = true): Promise<PartialProfile<Profile> | null> {
         // hop rules: see resolveJumpStep (the same rules for Copy SSH command and the editor)
         const step = resolveJumpStep(host, this.getHosts(), visited)
         if (step?.kind === 'loop') {
@@ -556,12 +726,22 @@ export class ConnectionManagerService {
         // chainCreds: where the credentials of the next hop are
         let jumpCreds: HostCredentials | null = creds?.jumpHost ?? null
         let chainCreds: HostCredentials | null = jumpCreds
+        // whether these credentials come from the same settings as `creds` (`own`) or from another host of the list
+        let jumpOwn = own
+        let chainOwn = own
         if (step.existing) {
             jumpCreds = useVault ? await this.getCredentials(step.existing.id) : null
             // own list of hops: the next hop's credentials are in this host's tree, otherwise in the jump host's own
             chainCreds = step.ownList ? (creds?.jumpHost ?? null) : jumpCreds
+            jumpOwn = false
+            chainOwn = step.ownList ? own : false
         }
-        const jumpOptions = await this.buildProfileOptions(jumpHost, jumpCreds, visited, useVault, chainCreds)
+        const jumpOptions = await this.buildProfileOptions(jumpHost, jumpCreds, visited, useVault, chainCreds, secrets, jumpOwn, chainOwn)
+        // Every tab gets its own connection to the jump host (like `ssh -J`): with Tabby's shared
+        // connection one stalled or silently dropped jump connection hung all tabs behind it, and new
+        // tabs waited on it forever (empty tab) until Tabby was restarted.
+        jumpOptions.reuseSession = false
+        jumpOptions.readyTimeout = CONNECT_TIMEOUT_MS
         // One profile per jump host (not per target host): hosts behind the same bastion share it.
         // Inline jump configs belong to their host, their id ("inline:<host id>") is unique already.
         const profile: PartialProfile<Profile> = {
@@ -575,7 +755,11 @@ export class ConnectionManagerService {
         return profile
     }
 
-    private async buildProfileOptions (host: ManagedHost, creds: HostCredentials | null, visited = new Set<string>(), useVault = true, chainCreds: HostCredentials | null = creds): Promise<Record<string, any>> {
+    /**
+     * `secrets` collects the logins to put into Tabby's SSH storage (see writeSshSecrets); without it they
+     * are written right away. `own` / `chainOwn`: `creds` / `chainCreds` come from the edited host's own settings.
+     */
+    private async buildProfileOptions (host: ManagedHost, creds: HostCredentials | null, visited = new Set<string>(), useVault = true, chainCreds: HostCredentials | null = creds, secrets: SshSecretSource[] | null = null, own = true, chainOwn = own): Promise<Record<string, any>> {
         if (host.type === 'ssh') {
             if (host.id) {
                 visited.add(host.id)
@@ -589,13 +773,20 @@ export class ConnectionManagerService {
             }
             this.applySshCredentials(options, creds)
             if (useVault && creds && (creds.authType === 'password' || creds.authType === 'privateKey')) {
-                await this.storeSshSecrets(options, {
-                    password: creds.authType === 'password' ? creds.password : undefined,
-                    privateKey: creds.authType === 'privateKey' ? creds.privateKey : undefined,
-                    passphrase: creds.authType === 'privateKey' ? creds.passphrase : undefined,
-                })
+                const source: SshSecretSource = {
+                    options,
+                    creds: {
+                        password: creds.authType === 'password' ? creds.password : undefined,
+                        privateKey: creds.authType === 'privateKey' ? creds.privateKey : undefined,
+                        passphrase: creds.authType === 'privateKey' ? creds.passphrase : undefined,
+                    },
+                    own,
+                    ref: creds,
+                }
+                if (secrets) secrets.push(source)
+                else await this.writeSshSecrets([source], false)
             }
-            const jumpProfile = await this.resolveJumpHostProfile(host, chainCreds, visited, useVault)
+            const jumpProfile = await this.resolveJumpHostProfile(host, chainCreds, visited, useVault, secrets, chainOwn)
             if (jumpProfile) {
                 options.jumpHost = jumpProfile.id
             }
