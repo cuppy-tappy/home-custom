@@ -1,5 +1,5 @@
 import { Component, OnInit, AfterViewInit, OnDestroy, Input, ViewChild, ViewChildren, ElementRef, QueryList, Injector, ViewContainerRef } from '@angular/core'
-import { BaseTabComponent } from 'tabby-core'
+import { BaseTabComponent, HostAppService, HotkeysService, Platform, PlatformService } from 'tabby-core'
 import { Subscription } from 'rxjs'
 import { ConnectionManagerService } from '../services/connectionManager.service'
 import { ManagedHost } from '../api'
@@ -44,6 +44,17 @@ export class MultiExecTabComponent extends BaseTabComponent implements OnInit, A
     private autoScrollTimer: ReturnType<typeof setInterval> | null = null
     private resizeTimer: ReturnType<typeof setTimeout> | null = null
 
+    // ─── Keyboard focus of the embedded terminals ──────────────────────────────
+    private hotkeys: HotkeysService
+    private platform: PlatformService
+    private hostApp: HostAppService
+    private focusSubs: Subscription[] = []
+    private onDocumentFocusChange = (): void => { setTimeout(() => this.syncPaneFocus(), 0) }
+    /** A broadcast paste (its confirmation) is in progress — extra paste hotkeys are ignored */
+    private pasting = false
+    /** When the last broadcast paste started: the same keystroke can arrive both as our own keydown and as Tabby's paste hotkey */
+    private lastPasteAt = 0
+
     constructor (
         injector: Injector,
         public manager: ConnectionManagerService,
@@ -51,6 +62,9 @@ export class MultiExecTabComponent extends BaseTabComponent implements OnInit, A
         super(injector)
         this.title = 'MultiExec'
         this.icon = 'fas fa-broadcast-tower'
+        this.hotkeys = injector.get(HotkeysService)
+        this.platform = injector.get(PlatformService)
+        this.hostApp = injector.get(HostAppService)
     }
 
     async ngOnInit (): Promise<void> {
@@ -72,6 +86,20 @@ export class MultiExecTabComponent extends BaseTabComponent implements OnInit, A
             this.attachTerminals()
         }
         MultiExecTabComponent.instances.push(this)
+        // The embedded terminals are not Tabby tabs, so Tabby never blurs them. Tabby's terminal
+        // reacts to hotkeys (paste, Ctrl+C, copy…) whenever its hasFocus is set, so a pane gets it
+        // only while this tab is active and the caret is in that pane's terminal.
+        document.addEventListener('focusin', this.onDocumentFocusChange)
+        document.addEventListener('focusout', this.onDocumentFocusChange)
+        this.focusSubs.push(
+            this.focused$.subscribe(() => this.syncPaneFocus()),
+            this.blurred$.subscribe(() => this.syncPaneFocus()),
+            this.hotkeys.hotkey$.subscribe(hotkey => {
+                if (hotkey === 'paste' && this.hasFocus && this.broadcastFocused && !this.panes.some(p => p.tab.hasFocus)) {
+                    this.broadcastPaste()
+                }
+            }),
+        )
         this.autoScrollTimer = setInterval(() => {
             this.panes.forEach(pane => {
                 try {
@@ -140,6 +168,7 @@ export class MultiExecTabComponent extends BaseTabComponent implements OnInit, A
             if (frontendReady?.subscribe) {
                 frontendReady.subscribe(() => {
                     if (!this.panes.includes(pane)) return
+                    this.syncPaneFocus()
                     pane.tab.emitVisibility(true)
                     this.normalizePaneLayout(pane)
                     this.setupScrollTracking(pane)
@@ -149,6 +178,7 @@ export class MultiExecTabComponent extends BaseTabComponent implements OnInit, A
             setTimeout(() => {
                 if (!this.panes.includes(pane)) return
                 pane.tab.emitFocused()
+                this.syncPaneFocus()
                 pane.tab.emitVisibility(true)
                 this.normalizePaneLayout(pane)
                 this.setupScrollTracking(pane)
@@ -329,6 +359,9 @@ export class MultiExecTabComponent extends BaseTabComponent implements OnInit, A
 
     ngOnDestroy (): void {
         MultiExecTabComponent.instances = MultiExecTabComponent.instances.filter(i => i !== this)
+        document.removeEventListener('focusin', this.onDocumentFocusChange)
+        document.removeEventListener('focusout', this.onDocumentFocusChange)
+        this.focusSubs.forEach(s => s.unsubscribe())
         if (this.autoScrollTimer) clearInterval(this.autoScrollTimer)
         if (this.resizeTimer) clearTimeout(this.resizeTimer)
         this.paneBodySub?.unsubscribe()
@@ -569,12 +602,23 @@ export class MultiExecTabComponent extends BaseTabComponent implements OnInit, A
     onBroadcastKeyDown (event: KeyboardEvent): void {
         if (this.targetIds.size === 0) return
 
+        // Ctrl+V pastes on Windows / Linux like in any other app (Tabby's own paste hotkeys there are
+        // Ctrl+Shift+V and Shift+Insert, which come through hotkey$). Without this Ctrl+V went out as ^V.
+        if (this.hostApp.platform !== Platform.macOS && event.ctrlKey && !event.altKey && !event.shiftKey && !event.metaKey
+            && event.key.toLowerCase() === 'v') {
+            event.preventDefault()
+            this.broadcastPaste()
+            return
+        }
+
         let data: string | null = null
 
         if (event.ctrlKey && !event.altKey) {
             const k = event.key.toLowerCase()
             if (k.length === 1 && k >= 'a' && k <= 'z') {
-                data = String.fromCharCode(k.charCodeAt(0) - 96)  // Ctrl+A=\x01 … Ctrl+Z=\x1a
+                // Ctrl+Shift+letter is a Tabby hotkey on Windows / Linux (Ctrl+Shift+V paste, Ctrl+Shift+C copy),
+                // not a control character — do not broadcast it
+                if (!event.shiftKey) data = String.fromCharCode(k.charCodeAt(0) - 96)  // Ctrl+A=\x01 … Ctrl+Z=\x1a
             } else if (k === '[') { data = '\x1b' }
             else if (k === '\\') { data = '\x1c' }
             else if (k === ']') { data = '\x1d' }
@@ -617,6 +661,75 @@ export class MultiExecTabComponent extends BaseTabComponent implements OnInit, A
         if (data !== null) {
             event.preventDefault()
             this.sendToTargets(data)
+        }
+    }
+
+    /** hasFocus of each embedded terminal = this tab is active and the caret is in that terminal */
+    private syncPaneFocus (): void {
+        const active = document.activeElement
+        for (const pane of this.panes) {
+            const xtermEl = (pane.tab as any).frontend?.xterm?.element as HTMLElement | undefined
+            // Tabby attaches the terminal only once it has focus — leave a pane alone until then
+            if (!xtermEl) continue
+            pane.tab.hasFocus = this.hasFocus && !!active && xtermEl.contains(active)
+        }
+    }
+
+    /** Right click on the broadcast row: paste or a menu with Paste, as the terminal "Right click" setting says */
+    async onBroadcastContextMenu (event: MouseEvent): Promise<void> {
+        event.preventDefault()
+        if (this.targetIds.size === 0) return
+        ;(event.currentTarget as HTMLElement | null)?.focus()
+        if (this.config.store.terminal.rightClick === 'menu') {
+            this.platform.popupContextMenu([{ label: 'Paste', click: () => this.broadcastPaste() }], event)
+        } else {
+            this.broadcastPaste()
+        }
+    }
+
+    /** Paste the clipboard once into every targeted terminal; multi-line text needs one confirmation */
+    private async broadcastPaste (): Promise<void> {
+        if (this.pasting) return
+        if (Date.now() - this.lastPasteAt < 300) return
+        this.lastPasteAt = Date.now()
+        const targets = (): MultiExecPane[] => this.panes.filter(p => this.targetIds.has(p.host.id) && (p.tab as any).session?.open)
+        if (!targets().length) return
+        let data = this.platform.readClipboard()
+        if (!data) return
+        // Same newline handling as Tabby's own paste
+        data = this.hostApp.platform === Platform.Windows ? data.replaceAll('\r\n', '\r') : data.replaceAll('\n', '\r')
+        const terminalConfig = this.config.store.terminal
+        if (terminalConfig.replaceNewlinesWithSpacesOnPaste) {
+            data = data.replace(/[\r\n]+/g, ' ')
+        }
+        if (terminalConfig.trimWhitespaceOnPaste && data.indexOf('\r') === data.length - 1) {
+            data = data.substring(0, data.length - 1)
+        }
+        this.pasting = true
+        try {
+            if (data.includes('\r') || data.includes('\n')) {
+                const lines = data.split(/\r\n|\r|\n/).filter(l => l.length > 0).length
+                const count = targets().length
+                const result = (await this.platform.showMessageBox({
+                    type: 'warning',
+                    message: `Paste ${lines} line${lines !== 1 ? 's' : ''} into ${count} terminal${count !== 1 ? 's' : ''}?`,
+                    detail: data.slice(0, 1000),
+                    buttons: ['Paste', 'Cancel'],
+                    defaultId: 0,
+                    cancelId: 1,
+                })).response
+                if (result === 1) return
+            }
+            for (const pane of targets()) {
+                let paneData = data
+                const frontend = (pane.tab as any).frontend
+                if (terminalConfig.bracketedPaste && frontend?.supportsBracketedPaste?.()) {
+                    paneData = `\x1b[200~${paneData}\x1b[201~`
+                }
+                ;(pane.tab as any).sendInput(paneData)
+            }
+        } finally {
+            this.pasting = false
         }
     }
 

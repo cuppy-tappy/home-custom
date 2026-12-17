@@ -598,6 +598,10 @@
   cursor: grabbing;
 }
 
+.card--dragging {
+  opacity: 0.5;
+}
+
 .card.drag-over, .list-item.drag-over {
   border-color: var(--bs-primary) !important;
   background: rgba(var(--bs-primary-rgb), 0.12) !important;

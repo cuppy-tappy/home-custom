@@ -4,6 +4,7 @@ import { v4 as uuidv4 } from 'uuid'
 import { HostGroup, ManagedHost, HostCredentials } from '../api'
 import { describeJumpHops, resolveJumpStep } from '../jumpChain'
 import { planImport } from '../importMerge'
+import { moveNextTo } from '../reorder'
 import { cmGroupColorHex } from '../groupColors'
 import { mergeSshSecrets, passwordsSavedInTabby, sshPasswordKey, SSH_PASSWORD_SECRET, SSH_PASSPHRASE_SECRET, tabbyPasswordState, WantedSshSecret, withoutSshPassword } from '../sshSecrets'
 
@@ -115,6 +116,15 @@ export class ConnectionManagerService {
         this.config.store.connectionManager.hosts = hosts
         this.config.store.connectionManager.groups =
             this.config.store.connectionManager.groups.filter((g: HostGroup) => g.id !== id)
+        this.config.save()
+    }
+
+    /** Puts group `draggedId` next to `targetId` (see moveNextTo) and saves the new order */
+    reorderGroup (draggedId: string, targetId: string): void {
+        const groups: HostGroup[] = this.config.store.connectionManager.groups
+        const moved = moveNextTo(groups, draggedId, targetId)
+        if (moved === groups) return
+        this.config.store.connectionManager.groups = moved
         this.config.save()
     }
 

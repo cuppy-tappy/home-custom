@@ -1,9 +1,10 @@
 import { Component, OnInit, AfterViewInit, Injector, ViewChild, ElementRef, NgZone, HostListener } from '@angular/core'
 import { NgbDropdown, NgbModal } from '@ng-bootstrap/ng-bootstrap'
-import { AppService, BaseTabComponent, HotkeysService } from 'tabby-core'
+import { AppService, BaseTabComponent, HotkeysService, MessageBoxOptions, PlatformService } from 'tabby-core'
 import { ConnectionManagerService } from '../services/connectionManager.service'
 import { HostGroup, ManagedHost, normalizeTags } from '../api'
-import { buildSshCommand } from '../jumpChain'
+import { buildSshCommand, hostsLosingJumpHost } from '../jumpChain'
+import { neighbourId } from '../reorder'
 import { hostMatchesQuery, mergeHostTags } from '../search'
 import { HostEditorComponent } from './hostEditor.component'
 import { GroupEditorComponent, CM_GROUP_PALETTE, CmGroupPaletteColor, cmGroupColor } from './groupEditor.component'
@@ -133,6 +134,8 @@ export class ConnectionPanelComponent extends BaseTabComponent implements OnInit
 
     // ─── Drag & drop ───────────────────────────────────────────────────────────
     draggedHost: ManagedHost | null = null
+    /** Group being dragged to a new place among the groups */
+    draggedGroup: HostGroup | null = null
     dragOverHostId: string | null = null
     dragOverGroupId: string | null = null
 
@@ -143,6 +146,7 @@ export class ConnectionPanelComponent extends BaseTabComponent implements OnInit
 
     // ─── Home search focus / tab hotkeys ───────────────────────────────────────
     private hotkeys: HotkeysService
+    private platform: PlatformService
     private homeSearchKeyEvent: KeyboardEvent | null = null
     private homeSearchCommandHandled = false
     private homeSearchFocusTimer: ReturnType<typeof setTimeout> | undefined
@@ -157,6 +161,7 @@ export class ConnectionPanelComponent extends BaseTabComponent implements OnInit
     ) {
         super(injector)
         this.hotkeys = injector.get(HotkeysService)
+        this.platform = injector.get(PlatformService)
         this.viewMode = this.loadViewMode()
         this.title = 'Tabby Home'
         this.icon = 'fas fa-server'
@@ -848,16 +853,52 @@ export class ConnectionPanelComponent extends BaseTabComponent implements OnInit
     }
 
     onDragOverGroup (event: DragEvent, groupId: string): void {
-        if (!this.draggedHost) return
+        if (!this.draggedHost && !this.draggedGroup) return
+        if (this.draggedGroup?.id === groupId) return
         event.preventDefault()
         this.dragOverGroupId = groupId
         this.dragOverHostId = null
     }
 
     onDropOnGroup (group: HostGroup): void {
+        if (this.draggedGroup) {
+            this.manager.reorderGroup(this.draggedGroup.id, group.id)
+            this.onGroupDragEnd()
+            this.refresh()
+            return
+        }
         if (!this.draggedHost) return
         this.manager.updateHost(this.draggedHost.id, { groupId: group.id })
         this.onDragEnd()
+        this.refresh()
+    }
+
+    onGroupDragStart (group: HostGroup, event: DragEvent): void {
+        this.draggedHost = null
+        this.draggedGroup = group
+        if (event.dataTransfer) {
+            event.dataTransfer.effectAllowed = 'move'
+            // Not text/plain: a MultiExec tab reads that as a host id
+            event.dataTransfer.setData('application/x-cm-group', group.id)
+        }
+    }
+
+    onGroupDragEnd (): void {
+        this.draggedGroup = null
+        this.dragOverGroupId = null
+    }
+
+    /** Is there a visible group above (-1) / below (1) to swap places with */
+    canMoveGroup (group: HostGroup, direction: -1 | 1): boolean {
+        return neighbourId(this.visibleGroups, group.id, direction) !== null
+    }
+
+    /** Move up / Move down from the group menu */
+    moveGroup (group: HostGroup, direction: -1 | 1, event?: Event): void {
+        event?.stopPropagation()
+        const targetId = neighbourId(this.visibleGroups, group.id, direction)
+        if (!targetId) return
+        this.manager.reorderGroup(group.id, targetId)
         this.refresh()
     }
 
@@ -1348,8 +1389,13 @@ export class ConnectionPanelComponent extends BaseTabComponent implements OnInit
         return buildSshCommand(host, this.hosts)
     }
 
+    /** "Copy SSH command" is offered for one SSH host only: Telnet / Serial have no ssh command */
+    canCopySshCommand (host: ManagedHost): boolean {
+        return host.type === 'ssh' && this.getMoveScope(host).length === 1
+    }
+
     copySshCommands (hosts: ManagedHost[] = this.selectedHosts): void {
-        if (hosts.length !== 1) return
+        if (hosts.length !== 1 || hosts[0].type !== 'ssh') return
         const commands = hosts.map(h => this.buildSshCommand(h))
         const rejected = hosts.filter((h, i) => commands[i] === null)
         if (rejected.length) {
@@ -1406,7 +1452,7 @@ export class ConnectionPanelComponent extends BaseTabComponent implements OnInit
         item('Open tabs', 'fas fa-columns', () => this.connectHosts(hosts))
         divider()
         item('Export', 'fas fa-file-export', () => this.exportSelected(hosts))
-        if (!isBulk) item('Copy SSH command', 'fas fa-terminal', () => this.copySshCommands(hosts))
+        if (!isBulk && hosts[0]?.type === 'ssh') item('Copy SSH command', 'fas fa-terminal', () => this.copySshCommands(hosts))
         item(isBulk ? 'Bulk edit' : 'Edit', 'fas fa-pencil-alt', () => this.bulkEditSelected(hosts))
         item('Duplicate', 'fas fa-copy', () => this.duplicateSelected(hosts))
         divider()
@@ -1430,6 +1476,7 @@ export class ConnectionPanelComponent extends BaseTabComponent implements OnInit
     private prepareForHostDelete (): void {
         this.hideContextMenu()
         this.draggedHost = null
+        this.draggedGroup = null
         this.dragOverHostId = null
         this.dragOverGroupId = null
         ;(document.activeElement as HTMLElement | null)?.blur?.()
@@ -1468,15 +1515,74 @@ export class ConnectionPanelComponent extends BaseTabComponent implements OnInit
         } catch { /* dismissed */ }
     }
 
-    deleteGroup (group: HostGroup, event: Event): void {
+    /**
+     * Deletes the group. Its hosts stay (moved out of the group) unless "Also delete its hosts" is
+     * ticked — then a second confirmation lists them and the hosts that use them as a jump host.
+     */
+    async deleteGroup (group: HostGroup, event: Event): Promise<void> {
         event.stopPropagation()
-        if (confirm(`Delete group "${group.name}"?\nHosts will be moved to root.`)) {
-            this.manager.deleteGroup(group.id)
-            if (this.selectedGroup?.id === group.id) {
-                this.selectedGroup = null
-            }
-            this.refresh()
+        this.prepareForHostDelete()
+        // let the menu close before the dialog
+        await new Promise(resolve => setTimeout(resolve, 0))
+        const allHosts = this.manager.getHosts()
+        const groupHosts = allHosts.filter(h => h.groupId === group.id)
+        const count = groupHosts.length
+        const hostsLabel = (n: number) => `${n} host${n !== 1 ? 's' : ''}`
+
+        // checkboxLabel / checkboxChecked go straight to Electron's message box (not in Tabby's typings)
+        const first = await this.platform.showMessageBox({
+            type: 'warning',
+            message: `Delete group "${group.name}"?`,
+            detail: count
+                ? `Its ${hostsLabel(count)} stay and move out of the group, unless you tick the box below.`
+                : 'The group is empty.',
+            buttons: ['Delete', 'Cancel'],
+            defaultId: 0,
+            cancelId: 1,
+            ...count ? { checkboxLabel: `Also delete its ${hostsLabel(count)}`, checkboxChecked: false } : {},
+        } as MessageBoxOptions) as { response: number, checkboxChecked?: boolean }
+        if (first.response !== 0) {
+            this.restorePanelFocus()
+            return
         }
+
+        if (count && first.checkboxChecked === true) {
+            const shown = 10
+            const names = groupHosts.slice(0, shown).map(h => `• ${h.name}`).join('\n') +
+                (count > shown ? `\n… and ${count - shown} more` : '')
+            const brokenChains = hostsLosingJumpHost(allHosts, new Set(groupHosts.map(h => h.id)))
+            let detail = `${names}\n\nTheir saved passwords are removed from the Vault. This cannot be undone.`
+            if (brokenChains.length) {
+                const users = brokenChains.slice(0, 5).map(h => h.name).join(', ') + (brokenChains.length > 5 ? ', …' : '')
+                detail += brokenChains.length === 1
+                    ? `\n\n${users} (outside the group) uses one of them as a jump host and will not connect until you pick another jump host.`
+                    : `\n\n${hostsLabel(brokenChains.length)} outside the group use them as a jump host (${users}) and will not connect until you pick another jump host.`
+            }
+            const second = await this.platform.showMessageBox({
+                type: 'warning',
+                message: `Delete ${hostsLabel(count)} of group "${group.name}"?`,
+                detail,
+                buttons: [`Delete ${hostsLabel(count)}`, 'Cancel'],
+                defaultId: 1,
+                cancelId: 1,
+            })
+            if (second.response !== 0) {
+                this.restorePanelFocus()
+                return
+            }
+            for (const host of groupHosts) {
+                await this.manager.deleteHost(host.id)
+                this.selectedHostIds.delete(host.id)
+            }
+        }
+
+        this.manager.deleteGroup(group.id)
+        if (this.selectedGroup?.id === group.id) {
+            this.selectedGroup = null
+        }
+        this.prepareForHostDelete()
+        this.refresh()
+        this.restorePanelFocus()
     }
 
     // ─── Import / Export ───────────────────────────────────────────────────────

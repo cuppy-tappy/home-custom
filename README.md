@@ -16,19 +16,11 @@ A home tab for [Tabby](https://tabby.sh) with all your SSH, Telnet and Serial co
 
 [![Tabby Home Custom demo — click to watch the full-quality video](https://raw.githubusercontent.com/cuppy-tappy/home-custom/main/docs/home-custom-demo-en.gif)](https://github.com/cuppy-tappy/home-custom/blob/main/docs/home-custom-demo-en.mp4)
 
-## What's new in 1.5.0
+## What's new in 1.6.0
 
-Connections through jump hosts are more reliable, passwords stay in sync with Tabby, and the home tab got a fresh look.
-
-- **No more frozen tabs** — every tab now opens its own SSH connection, like `ssh` or MobaXterm. Before, tabs to the same host (and all hosts behind one jump host) shared one connection: if it stalled, every tab on it froze, new tabs stayed empty with a red dot, and only restarting Tabby helped.
-- **Connection timeout** — a host or jump host that does not answer now ends with a clear **Connection timeout** error instead of an empty tab, and **Reconnect** works without restarting Tabby.
-- **The path is shown while connecting** — a tab that goes through jump hosts starts with `Tabby Home  Jump path: You → ops@bastion → deploy@app-01`, so you can see which hop it stopped at.
-- **Passwords saved in Tabby are kept** — a password you type in Tabby's own prompt with **Save password** is no longer overwritten by the plugin; after a successful login it is also copied into the host's settings in Tabby Home. Saving a host in the editor updates Tabby's copy. The passwords of a jump host chain are written to the Vault in one go, so one of them no longer gets lost.
-- **See the password Tabby keeps** — with **Auth type: None** the host editor shows whether Tabby already has a saved password for this login (it is used when you connect), with a **Forget** button.
-- **Tabs in group colors** — a host from a colored group opens in a tab with a bar in the group color, on inactive tabs too, so you see at a glance which group each open tab belongs to.
-- **Fresh look** — cards have a soft gradient and glow on hover; groups glow in their own color; the editor dialogs glow softly as well.
-
-Good to know: every tab is now a separate login, so a server that limits logins per user counts each tab.
+- **MultiExec paste fixed** — pasting in another tab no longer pops up a confirmation for every MultiExec pane and no longer pastes into the MultiExec terminals. In MultiExec itself the text is pasted once, with one confirmation for several lines, and only into the hosts that are switched on.
+- **Reorder groups** — drag a group card onto another, or use **Move up** / **Move down** in the group menu. The order is saved.
+- **Delete a group together with its hosts** — deleting a group still keeps its hosts by default. Tick **Also delete its N hosts** to delete them too; a second confirmation lists the hosts and warns if another host uses one of them as a jump host.
 
 Updating from 1.3.x or earlier? Read the [1.4.0 release notes](https://github.com/cuppy-tappy/home-custom/releases/tag/v1.4.0) first. Earlier versions: [all releases](https://github.com/cuppy-tappy/home-custom/releases).
 
@@ -62,7 +54,7 @@ cd %APPDATA%\tabby\plugins && npm install tabby-home-custom
 
 | Feature | What it does |
 |---|---|
-| **Groups** | Folders for hosts: click a group to open it, `Backspace` or the mouse back button goes back; right-click or ⋮ for Color, Edit, Delete |
+| **Groups** | Folders for hosts: click a group to open it, `Backspace` or the mouse back button goes back; drag a group to change the order, or use **Move up** / **Move down**; right-click or ⋮ for Color, Edit, Move up / down, Delete. Deleting a group keeps its hosts; tick **Also delete its hosts** to remove them too (asked once more, with the hosts listed) |
 | **Tags** | Comma-separated tags on hosts and groups (`prod, web`); a host also gets the tags of its group. Shown on cards and in lists (group tags with a dashed outline); find them with `tag:` |
 | **Group colors** | 8 palette colors (Blue, Teal, Red, Amber, Purple, Pink, Green, Gray): a colored folder, stripe and glow on the group, a matching dot on its hosts in Recent, search and MultiExec, and a bar in that color on the tabs of its hosts |
 | **Move to** | **⋮ → Move to** moves a host — or every selected host — to another group or out of any group |

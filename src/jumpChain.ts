@@ -73,6 +73,30 @@ export function describeJumpHops (host: ManagedHost, hosts: ManagedHost[]): stri
 }
 
 /**
+ * Hosts left after deleting `removedIds` whose jump host chain then breaks because it goes
+ * through one of the deleted hosts (directly or through a jump host's own jump host).
+ * A chain that was already broken before is not counted.
+ */
+export function hostsLosingJumpHost (hosts: ManagedHost[], removedIds: Set<string>): ManagedHost[] {
+    const remaining = hosts.filter(h => !removedIds.has(h.id))
+    const brokenBy = (host: ManagedHost): string | null => {
+        const visited = new Set<string>([host.id])
+        let current: ManagedHost = host
+        for (;;) {
+            const step = resolveJumpStep(current, remaining, visited)
+            if (!step) return null
+            if (step.kind === 'missing') return step.hostId
+            if (step.kind !== 'hop') return null
+            current = step.node
+        }
+    }
+    return remaining.filter(h => {
+        const missing = brokenBy(h)
+        return missing !== null && removedIds.has(missing)
+    })
+}
+
+/**
  * `ssh …` command for the host, with `-J hop1,hop2` for jump hosts. Returns null when a value
  * would do more than intended once pasted into a terminal (see below). Never includes credentials.
  */

@@ -32,7 +32,7 @@ Every change is merged only after the maintainer's review.
 | `src/components/` | UI: `connectionPanel` (the home tab), `hostEditor`, `groupEditor`, `multiExecTab` — `.ts` + `.html` + `.scss` each |
 | `src/jumpChain.ts` | Jump host chain rules — shared by connecting, "Copy SSH command" and the editor's path |
 | `src/sshSecrets.ts` | Entries of Tabby's own SSH password storage in the Vault |
-| `src/search.ts`, `src/importMerge.ts`, `src/groupColors.ts` | Search queries, merging an imported JSON file, the group color palette |
+| `src/search.ts`, `src/importMerge.ts`, `src/groupColors.ts`, `src/reorder.ts` | Search queries, merging an imported JSON file, the group color palette, the order of groups |
 | `src/api.ts` | Shared types (`ManagedHost`, `HostGroup`, `JumpHostConfig`, `HostCredentials`) |
 | `test/*.test.ts` | Unit tests for the files above that have no Angular / Tabby imports |
 | `dist/` | Built bundle that npm publishes (maintainer only) |

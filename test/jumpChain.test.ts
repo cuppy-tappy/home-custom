@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import * as assert from 'node:assert/strict'
 import { ManagedHost } from '../src/api'
-import { buildSshCommand, describeJumpHops, resolveJumpStep } from '../src/jumpChain'
+import { buildSshCommand, describeJumpHops, hostsLosingJumpHost, resolveJumpStep } from '../src/jumpChain'
 
 const ssh = (id: string, extra: Partial<ManagedHost> = {}): ManagedHost => ({ id, name: id, type: 'ssh', host: `${id}.example.com`, username: 'admin', ...extra })
 
@@ -108,4 +108,24 @@ test('describeJumpHops: hops in connection order, chain stops where it breaks', 
     assert.deepEqual(describeJumpHops(ssh('plain'), []), [])
     const missing = ssh('m', { jumpHost: { enabled: true, mode: 'existing', hostId: 'gone' } })
     assert.deepEqual(describeJumpHops(missing, [missing]), [])
+})
+
+test('hostsLosingJumpHost: direct and indirect users of a deleted host', () => {
+    const edge = ssh('edge')
+    const bastion = ssh('bastion', { jumpHost: { enabled: true, mode: 'existing', hostId: 'edge' } })
+    const app = ssh('app', { jumpHost: { enabled: true, mode: 'existing', hostId: 'bastion' } })
+    const own = ssh('own', { jumpHost: { enabled: true, mode: 'existing', hostId: 'other', next: { enabled: true, mode: 'existing', hostId: 'edge' } } })
+    const other = ssh('other')
+    const plain = ssh('plain')
+    const manual = ssh('manual', { jumpHost: { enabled: true, mode: 'manual', host: 'jump.example.com' } })
+    const hosts = [edge, bastion, app, own, other, plain, manual]
+    const names = (list: ManagedHost[]) => list.map(h => h.id).sort().join(',')
+    assert.equal(names(hostsLosingJumpHost(hosts, new Set(['edge']))), 'app,bastion,own')
+    assert.equal(names(hostsLosingJumpHost(hosts, new Set(['bastion']))), 'app')
+    // deleted together with its users: nothing left to warn about
+    assert.equal(names(hostsLosingJumpHost(hosts, new Set(['bastion', 'app']))), '')
+    assert.equal(names(hostsLosingJumpHost(hosts, new Set(['plain']))), '')
+    // already broken before the delete
+    const stale = ssh('stale', { jumpHost: { enabled: true, mode: 'existing', hostId: 'gone' } })
+    assert.equal(names(hostsLosingJumpHost([...hosts, stale], new Set(['plain']))), '')
 })
